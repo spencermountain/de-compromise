@@ -4,7 +4,7 @@
   (global = typeof globalThis !== 'undefined' ? globalThis : global || self, global.deCompromise = factory());
 })(this, (function () { 'use strict';
 
-  const methods$n = {
+  const methods$o = {
     one: {},
     two: {},
     three: {},
@@ -19,7 +19,7 @@
   const compute$8 = {};
   const hooks = [];
 
-  var tmpWrld = { methods: methods$n, model: model$8, compute: compute$8, hooks };
+  var tmpWrld = { methods: methods$o, model: model$8, compute: compute$8, hooks };
 
   const fns$4 = {
     /** add metadata to term objects */
@@ -285,10 +285,10 @@
   utils.lastTerm = utils.lastTerms;
   utils.firstTerm = utils.firstTerms;
 
-  const methods$m = { ...utils, ...fns$4, ...loops };
+  const methods$n = { ...utils, ...fns$4, ...loops };
 
   // aliases
-  methods$m.get = methods$m.eq;
+  methods$n.get = methods$n.eq;
 
   class View {
     constructor(document, pointer, groups = {}) {
@@ -410,7 +410,7 @@
       return m
     }
   }
-  Object.assign(View.prototype, methods$m);
+  Object.assign(View.prototype, methods$n);
   // subclasses set their own name on their prototype
   View.prototype.viewType = 'View';
 
@@ -896,13 +896,13 @@
     return cache
   };
 
-  var methods$l = {
+  var methods$m = {
     one: {
       cacheDoc: createCache,
     },
   };
 
-  const methods$k = {
+  const methods$l = {
     /** */
     cache: function () {
       this._cache = this.methods.one.cacheDoc(this.document);
@@ -915,7 +915,7 @@
     },
   };
   const addAPI$3 = function (View) {
-    Object.assign(View.prototype, methods$k);
+    Object.assign(View.prototype, methods$l);
   };
 
   var compute$7 = {
@@ -927,7 +927,7 @@
   var cache$3 = {
     api: addAPI$3,
     compute: compute$7,
-    methods: methods$l,
+    methods: methods$m,
   };
 
   // visit every term of a nested document: fn(term, terms, t, n)
@@ -1579,7 +1579,7 @@
     return ptrs.filter(ptr => ptr[2] - ptr[1] > 0)
   };
 
-  const methods$j = {
+  const methods$k = {
     // {agree: false} skips moving any capitals or punctuation
     remove: function (reg, opts) {
       const { indexN } = this.methods.one.pointer;
@@ -1628,7 +1628,7 @@
   };
 
   // aliases
-  methods$j.delete = methods$j.remove;
+  methods$k.delete = methods$k.remove;
 
   // set or append the pre/post of the first/last term of each match
   const setSide = function (view, side, str, concat) {
@@ -1653,7 +1653,7 @@
     return view
   };
 
-  const methods$i = {
+  const methods$j = {
     /** add this punctuation or whitespace before each match: */
     pre: function (str, concat) {
       if (str === undefined && this.found) {
@@ -1723,8 +1723,8 @@
   };
 
   // aliases
-  methods$i.deHyphenate = methods$i.dehyphenate;
-  methods$i.toQuotation = methods$i.toQuotations;
+  methods$j.deHyphenate = methods$j.dehyphenate;
+  methods$j.toQuotation = methods$j.toQuotations;
 
   /** alphabetical order */
   const alpha = (a, b) => {
@@ -1758,7 +1758,7 @@
     return arr
   };
 
-  var methods$h = { alpha, length, wordCount: wordCount$1, sequential, byFreq };
+  var methods$i = { alpha, length, wordCount: wordCount$1, sequential, byFreq };
 
   // aliases
   const seqNames = new Set(['index', 'sequence', 'seq', 'sequential', 'chron', 'chronological']);
@@ -1804,12 +1804,12 @@
     }
     // sort by frequency
     if (freqNames.has(input)) {
-      arr = methods$h.byFreq(arr);
+      arr = methods$i.byFreq(arr);
       return this.update(arr.map(o => o.pointer))
     }
     // apply sort method on each phrase
-    if (typeof methods$h[input] === 'function') {
-      arr = arr.sort(methods$h[input]);
+    if (typeof methods$i[input] === 'function') {
+      arr = arr.sort(methods$i[input]);
       return this.update(arr.map(o => o.pointer))
     }
     return this
@@ -1919,10 +1919,10 @@
   };
   var harden$1 = { harden, soften };
 
-  const methods$g = { ...caseFns, ...fns$3, ...fns$2, ...methods$j, ...methods$i, ...sort$1, ...concat, ...harden$1 };
+  const methods$h = { ...caseFns, ...fns$3, ...fns$2, ...methods$k, ...methods$j, ...sort$1, ...concat, ...harden$1 };
 
   const addAPI$2 = function (View) {
-    Object.assign(View.prototype, methods$g);
+    Object.assign(View.prototype, methods$h);
   };
 
   const compute$6 = {
@@ -1939,7 +1939,7 @@
   };
 
   // one 'word:out words' per line - decoded once into { [key]: word, out: [...] }
-  const parse$3 = (str, key) =>
+  const parse$4 = (str, key) =>
     str
       .trim()
       .split('\n')
@@ -1952,7 +1952,7 @@
     // that's and let's are decided here, before any tagging
     // (step 1 of the 's decision - the list is in 2-two/contraction-two/compute/index.js)
     // simple mappings
-    ...parse$3(
+    ...parse$4(
       `
 @:at
 arent:are not
@@ -1996,7 +1996,7 @@ o'er:over
       'word'
     ),
     // contraction-part mappings
-    ...parse$3(
+    ...parse$4(
       `
 ll:will
 ve:have
@@ -2006,7 +2006,7 @@ m:am
       'after'
     ),
     // french contractions - t'aime
-    ...parse$3(
+    ...parse$4(
       `
 c:ce
 m:me
@@ -2018,7 +2018,7 @@ t:tu
       'before'
     ),
     // missing apostrophes, apostrophe-d
-    ...parse$3(
+    ...parse$4(
       `
 shouldnt:should not
 couldnt:could not
@@ -2643,7 +2643,7 @@ er
     return { lex, _multi }
   };
 
-  var methods$f = {
+  var methods$g = {
     one: {
       expandLexicon: expand$1,
     }
@@ -2694,7 +2694,7 @@ er
 
   var lexicon$3 = {
     model: model$6,
-    methods: methods$f,
+    methods: methods$g,
     compute: compute$3,
     lib: lib$5,
     hooks: ['lexicon'],
@@ -3199,14 +3199,14 @@ er
     return view.update(res)
   };
 
-  const methods$e = {};
+  const methods$f = {};
   // [before], [match], [after]
-  methods$e.splitOn = function (m, group) {
+  methods$f.splitOn = function (m, group) {
     return split(this, m, group, all => all.flatMap(o => [o.passthrough, o.before, o.match, o.after]))
   };
 
   // [before], [match after]
-  methods$e.splitBefore = function (m, group) {
+  methods$f.splitBefore = function (m, group) {
     return split(this, m, group, all => {
       // repair matches to favor [match, after]
       // - instead of [before, match]
@@ -3232,7 +3232,7 @@ er
   };
 
   // [before match], [after]
-  methods$e.splitAfter = function (m, group) {
+  methods$f.splitAfter = function (m, group) {
     return split(this, m, group, all => all.flatMap(o => {
       if (o.before && o.match) {
         return [o.passthrough, combine(o.before, o.match), o.after]
@@ -3240,7 +3240,7 @@ er
       return [o.passthrough, o.before, o.match, o.after]
     }))
   };
-  methods$e.split = methods$e.splitAfter;
+  methods$f.split = methods$f.splitAfter;
 
   // check if two pointers are perfectly consecutive
   const isNeighbour = function (ptrL, ptrR) {
@@ -3287,7 +3287,7 @@ er
     return doc.update(res)
   };
 
-  const methods$d = {
+  const methods$e = {
     //  merge only if conditions are met
     joinIf: function (lMatch, rMatch) {
       return mergeIf(this, lMatch, rMatch)
@@ -3298,17 +3298,17 @@ er
     },
   };
 
-  const methods$c = { ...match$2, ...lookaround$1, ...methods$e, ...methods$d };
+  const methods$d = { ...match$2, ...lookaround$1, ...methods$f, ...methods$e };
   // aliases
-  methods$c.lookBehind = methods$c.before;
-  methods$c.lookBefore = methods$c.before;
+  methods$d.lookBehind = methods$d.before;
+  methods$d.lookBefore = methods$d.before;
 
-  methods$c.lookAhead = methods$c.after;
-  methods$c.lookAfter = methods$c.after;
+  methods$d.lookAhead = methods$d.after;
+  methods$d.lookAfter = methods$d.after;
 
-  methods$c.notIf = methods$c.ifNo;
+  methods$d.notIf = methods$d.ifNo;
   const matchAPI = function (View) {
-    Object.assign(View.prototype, methods$c);
+    Object.assign(View.prototype, methods$d);
   };
 
   // Split parenthesized match blocks without retrying long rejected prefixes or
@@ -3425,7 +3425,7 @@ er
   };
 
   // any whitespace separates terms, the same as the tokenizer
-  const byWord = /\s+/;
+  const byWord$1 = /\s+/;
 
   const isBlock = str => {
     return /^[![^]*(<[^<]*>)?!?\(/.test(str) && /\)[?\]+*$~{},0-9]*$/.test(str)
@@ -3461,7 +3461,7 @@ er
       if (isBlock(str) || isRegex(str)) {
         return str
       }
-      return str.split(byWord)
+      return str.split(byWord$1)
     });
     return cleanUp(final)
   };
@@ -4086,7 +4086,7 @@ er
   /** search the term's 'pre' punctuation  */
   // const hasPre = (term, punct) => term.pre.indexOf(punct) !== -1
 
-  const methods$b = {
+  const methods$c = {
     /** does it have a quotation symbol?  */
     hasQuote: term => startQuote.test(term.pre) || endQuote.test(term.post),
     /** does it have a comma?  */
@@ -4121,7 +4121,7 @@ er
     isUpperCase: term => /^\p{Lu}+$/u.test(term.text),
   };
   // aliases
-  methods$b.hasQuotation = methods$b.hasQuote;
+  methods$c.hasQuotation = methods$c.hasQuote;
 
   //declare it up here
   let wrapMatch = function () { };
@@ -4176,7 +4176,7 @@ er
     }
     //support @method
     if (reg.method !== undefined) {
-      if (typeof methods$b[reg.method] === 'function' && methods$b[reg.method](term) === true) {
+      if (typeof methods$c[reg.method] === 'function' && methods$c[reg.method](term) === true) {
         return true
       }
       return false
@@ -5014,9 +5014,9 @@ er
     return results
   };
 
-  const methods$a = {
+  const methods$b = {
     one: {
-      termMethods: methods$b,
+      termMethods: methods$c,
       parseMatch: syntax,
       match: runMatch$1,
     },
@@ -5036,7 +5036,7 @@ er
 
   var match = {
     api: matchAPI,
-    methods: methods$a,
+    methods: methods$b,
     lib: lib$3,
   };
 
@@ -5382,7 +5382,7 @@ er
     })
   };
 
-  const methods$9 = {
+  const methods$a = {
     /** return data */
     json: function (n) {
       const res = toJSON(this, n);
@@ -5392,7 +5392,7 @@ er
       return res
     },
   };
-  methods$9.data = methods$9.json;
+  methods$a.data = methods$a.json;
 
   // Output the requested format, or the default tags view
   const debug$1 = function (fmt) {
@@ -5570,7 +5570,7 @@ er
     return this.text()
   };
 
-  const methods$8 = {
+  const methods$9 = {
     /** */
     debug: debug$1,
     /** */
@@ -5618,10 +5618,10 @@ er
     },
   };
 
-  const methods$7 = { ...methods$8, ...text, ...methods$9, ...html$1 };
+  const methods$8 = { ...methods$9, ...text, ...methods$a, ...html$1 };
 
   const addAPI$1 = function (View) {
-    Object.assign(View.prototype, methods$7);
+    Object.assign(View.prototype, methods$8);
   };
 
   /* eslint-disable no-console */
@@ -6170,7 +6170,7 @@ er
   // flat list of terms from nested document
   const termList = docs => docs.flat();
 
-  var methods$6 = {
+  var methods$7 = {
     one: {
       termList,
       getDoc,
@@ -6291,26 +6291,26 @@ er
     return toView(this, fn(this.fullPointer, m.fullPointer))
   };
 
-  const methods$5 = {};
+  const methods$6 = {};
 
   // all parts, minus duplicates
-  methods$5.union = setOp(getUnion);
-  methods$5.and = methods$5.union;
+  methods$6.union = setOp(getUnion);
+  methods$6.and = methods$6.union;
 
   // only parts they both have
-  methods$5.intersection = setOp(getIntersection);
+  methods$6.intersection = setOp(getIntersection);
 
   // only parts of a that b does not have
-  methods$5.not = setOp(subtract);
-  methods$5.difference = methods$5.not;
+  methods$6.not = setOp(subtract);
+  methods$6.difference = methods$6.not;
 
   // get opposite of a match
-  methods$5.complement = function () {
+  methods$6.complement = function () {
     return toView(this, subtract(this.all().fullPointer, this.fullPointer))
   };
 
   // remove overlaps
-  methods$5.settle = function () {
+  methods$6.settle = function () {
     let ptrs = this.fullPointer;
     ptrs.forEach(ptr => {
       ptrs = getUnion(ptrs, [ptr]);
@@ -6321,11 +6321,11 @@ er
 
   const addAPI = function (View) {
     // add set/intersection/union
-    Object.assign(View.prototype, methods$5);
+    Object.assign(View.prototype, methods$6);
   };
 
   var pointers = {
-    methods: methods$6,
+    methods: methods$7,
     api: addAPI,
   };
 
@@ -6525,7 +6525,7 @@ er
     return { wants, count }
   };
 
-  const parse$2 = function (matches, world) {
+  const parse$3 = function (matches, world) {
     const parseMatch = world.methods.one.parseMatch;
     matches.forEach(obj => {
       resolveAliases(obj, world.model.one.tagAliases);
@@ -6602,7 +6602,7 @@ er
   // do some indexing on the list of matches
   const buildNet = function (matches, world) {
     // turn match-syntax into json
-    matches = parse$2(matches, world);
+    matches = parse$3(matches, world);
 
     // collect by wants and needs
     const hooks = {};
@@ -6904,7 +6904,7 @@ er
     })
   };
 
-  var methods$4 = {
+  var methods$5 = {
     buildNet,
     bulkMatch: sweep$1,
     bulkTagger: tagger$3
@@ -6914,7 +6914,7 @@ er
     lib: lib$2,
     api: api$d,
     methods: {
-      one: methods$4,
+      one: methods$5,
     }
   };
 
@@ -7166,7 +7166,7 @@ er
     }, false);
   };
 
-  const toArray$5 = function (json) {
+  const toArray$6 = function (json) {
     // The tag formatter only reads these graph-owned nodes.
     const nodes = byDepth(json);
     // should we show the root?
@@ -7199,7 +7199,7 @@ er
     // the graph's nodes, parents first
     toArray() {
       // fillDown changes properties, so the cached graph relationships still hold.
-      return toArray$5(this.json)
+      return toArray$6(this.json)
     }
   }
 
@@ -7466,7 +7466,7 @@ er
     return res
   };
 
-  var methods$3 = {
+  var methods$4 = {
     one: {
       setTag,
       unTag,
@@ -7587,7 +7587,7 @@ er
     compute: {
       tagRank
     },
-    methods: methods$3,
+    methods: methods$4,
     api: tagAPI,
     lib: lib$1
   };
@@ -8001,7 +8001,7 @@ er
   //we have slightly different rules for start/end - like #hashtags.
   const isLetter = /\p{Letter}/u;
   const isMark = /\p{Mark}/u;
-  const isNumber = /[\p{Number}\p{Currency_Symbol}]/u;
+  const isNumber$1 = /[\p{Number}\p{Currency_Symbol}]/u;
   const hasAcronym = /^[a-z]\.([a-z]\.)+/i;
   const chillin = /[sn]['’]$/;
   // a leading apostrophe that stands for letters - 'tis, 'em, 'cause
@@ -8051,7 +8051,7 @@ er
         break//done
       }
       // start of word
-      if (isLetter.test(c) || isNumber.test(c)) {
+      if (isLetter.test(c) || isNumber$1.test(c)) {
         break //done
       }
       // keep an elided apostrophe - 'tis
@@ -8070,7 +8070,7 @@ er
         break//keep it
       }
       // start of word
-      if (isLetter.test(c) || isNumber.test(c)) {
+      if (isLetter.test(c) || isNumber$1.test(c)) {
         break //done
       }
       // Keep marks attached to letters, but not variation selectors after symbols.
@@ -8209,7 +8209,7 @@ er
   };
 
   // turn a string input into a 'document' json format
-  const parse$1 = function (input, world) {
+  const parse$2 = function (input, world) {
     const { methods, model } = world;
     const { splitSentences, splitTerms, splitWhitespace } = methods.one.tokenize;
     input ||= '';
@@ -8269,7 +8269,7 @@ er
     return true
   };
 
-  var methods$2 = {
+  var methods$3 = {
     one: {
       killUnicode,
       tokenize: {
@@ -8277,7 +8277,7 @@ er
         isSentence,
         splitTerms: splitWords,
         splitWhitespace: parseTerm,
-        fromString: parse$1,
+        fromString: parse$2,
       },
     },
   };
@@ -8560,7 +8560,7 @@ yb
   // dashed prefixes that are not independent words
   //  'mid-century', 'pre-history', 'out-lived', 'ex-wife'
   // (not counter, mid, non, over, post, semi, super, ultra, under, whole)
-  var prefixes$3 = toHash(toList(`
+  var prefixes$4 = toHash(toList(`
 anti
 bi
 co
@@ -8670,7 +8670,7 @@ designate
     one: {
       aliases: aliases$1,
       abbreviations: abbreviations$1,
-      prefixes: prefixes$3,
+      prefixes: prefixes$4,
       suffixes: suffixes$3,
       prePunctuation,
       postPunctuation,
@@ -8789,7 +8789,7 @@ designate
   // cheat-method for a quick loop
   const termLoop = (view, fn) => eachTerm(view.docs, term => fn(term, view.world));
 
-  const methods$1 = {
+  const methods$2 = {
     alias: (view) => termLoop(view, addAliases),
     machine: (view) => termLoop(view, doMachine),
     normal: (view) => termLoop(view, normalize),
@@ -8800,8 +8800,8 @@ designate
   };
 
   var tokenize = {
-    compute: methods$1,
-    methods: methods$2,
+    compute: methods$2,
+    methods: methods$3,
     model: model$5,
     hooks: ['alias', 'machine', 'index', 'id'],
   };
@@ -9532,7 +9532,7 @@ designate
     return m
   };
 
-  const parse = function (m) {
+  const parse$1 = function (m) {
     const res = {};
     res.firstName = m.match('#First+');
     res.lastName = m.match('#Last+');
@@ -9644,14 +9644,14 @@ designate
      */
     class People extends View {
       parse(n) {
-        return this.getNth(n).map(parse, [])
+        return this.getNth(n).map(parse$1, [])
       }
       json(n) {
         return jsonWith(this, n, 'person', p => {
           // read the names from a copy, without its possessive - "Biden's" → 'biden'
           const tmp = p.clone();
           tmp.possessives().strip();
-          const parsed = parse(tmp);
+          const parsed = parse$1(tmp);
           return {
             firstName: parsed.firstName.text('normal'),
             lastName: parsed.lastName.text('normal'),
@@ -10770,7 +10770,7 @@ designate
     });
   });
 
-  const prefixes$2 = [
+  const prefixes$3 = [
     'dazwischen',
     'zusammen',
     'entgegen',
@@ -11107,8 +11107,8 @@ designate
     if (m && irregulars.hasOwnProperty(str.substring(m[0].length))) {
       return { base: irregulars[str.substring(m[0].length)], prefix: m[0], separable: false }
     }
-    for (let i = 0; i < prefixes$2.length; i += 1) {
-      const p = prefixes$2[i];
+    for (let i = 0; i < prefixes$3.length; i += 1) {
+      const p = prefixes$3[i];
       if (str.startsWith(p) && irregulars.hasOwnProperty(str.substring(p.length))) {
         return { base: irregulars[str.substring(p.length)], prefix: p, separable: true }
       }
@@ -11161,9 +11161,9 @@ designate
       return str
     }
     // put a 'ge' somewhere
-    for (let i = 0; i < prefixes$2.length; i += 1) {
-      if (str.startsWith(prefixes$2[i])) {
-        return prefixes$2[i] + 'ge' + str.substring(prefixes$2[i].length)
+    for (let i = 0; i < prefixes$3.length; i += 1) {
+      if (str.startsWith(prefixes$3[i])) {
+        return prefixes$3[i] + 'ge' + str.substring(prefixes$3[i].length)
       }
     }
     if (inseperable.test(str)) {
@@ -11286,9 +11286,9 @@ designate
 
   const doPrefix = function (str) {
     // remove 'ge-' off the front
-    for (let i = 0; i < prefixes$2.length; i += 1) {
-      if (str.startsWith(prefixes$2[i] + 'ge')) {
-        return prefixes$2[i] + str.substring(prefixes$2[i].length + 2)
+    for (let i = 0; i < prefixes$3.length; i += 1) {
+      if (str.startsWith(prefixes$3[i] + 'ge')) {
+        return prefixes$3[i] + str.substring(prefixes$3[i].length + 2)
       }
     }
     str = str.replace(/^ge/, '');
@@ -11749,7 +11749,7 @@ designate
   const allAdj = (inf) => Object.values(inflectAdj(inf));
   const allNoun = (sing) => [sing, toPlural(sing).one];
 
-  var methods = {
+  var methods$1 = {
     verb: {
       all,
       toPresent,
@@ -11785,14 +11785,14 @@ designate
 
   // generated in ./lib/lexicon
   var lexData = {
-    "Adjective": "true¦:!1:#$%&()*+-./<=>?@[]^_`~:re,hc,eg,ie,ne,nu,ts,ni,cs,ar,er,na,el,al,eb,ua,et,le,dn,ro,ed,ir;0:082;1:077;2:08R;3:07U;4:01B;5:08U;6:07O;7:07A;8:05N;9:039;A:07N;B:08O;C:07G;D:08M;E:04Y;F:RA;G:08C;H:06W;I:059;J:09F;K:09B;b09Lci$,d07Le06Gf05Og04Zh023&rf016k00HlTKmRTnNHpNGrJ7sFOt2Ru2Dv0Jx0GyxEz0CßL;a05ek,iZorgXäm%NüsL;!brJ#L;ttib,@s;d+k,$Sm5CnRr09JsMtL;h3R&z7;e08LgNtL;f~$srG&hL;nhow0rhaw;aTV)L;nd_,rhaf6s&w,traw6ztas;>p,im#t,+s;aLs)w;f,s7;!]028(se~,#Ls(b=YS;bü,temillim;eMw%L;),s%eis;hMwL;!ee01H;!^L;.b,ehülg;lbOnLrk;!e$stap,$stLl9N;aLilk;lk,p;!(L;$&l,tot;lo2rMtL;iBün4;aw$sLuk;!feit;>,=pMif,odL;.ap,oht_7;m4U#p;a1DiL;an,s0VtLx=f9;a08i02kQpO_BsMuL;b~tZkexe,+m`;.03D%gusL;!otC;ezLursid;/,#p;aSeOif,+X1uL;dLrUJ;`,+,orpL;!.036/,);ffNjLlErid;bL+,rus;o,us;a,eW8;!/,+,oid.,rL;eMtL;ta;grüb,tD;dPmi8nOsMtepLutD;/,m3;nLop;.tW0es;g3if`;da,@;/k,g05izossa,k03l01mXnWrRtNutis,vL;onD#sL;n3ä8;/IYiMlukaf,(LuX3;mugra,särp9;dem,lauq,rLt<uq;ak,otC;appa,eMgY1ipsn3kul,oLran,*nom`;jep,k`;n%e05poLti;!oL*op;c,k;!igami,r06E;iNrL;iffa,oL;fVIn;tlu,xorppa;/,sig=,uL;g9keB;>p,iLude3;dä8)WM;en,orrXN;lup00nVolpxeI3rukUsMulkL;ko,xe;aReL;rMsbo,zL;kus,n3xe;gMpL;eMmi,xe;eLga,o8;d,r;m,p;!/;apxe,eL;fNpxe,tL;+Lxe;!latipak,(*3sX;`,fo;/,mi;kn3rb;aUeL;$sRnPrtL;!%N),sgL;inök,)L;n+s0#IX;ba*ßHr06Psti05Wt_w;!dSGl%anL;!]k)f;ehe,($s(m,r85sLt01E;tiPW;lNn%MrL;!g;!),raI;b,h5;aCCbBYcaBWd<wBSeAOf95g8Eh7Ki75k6Jl5Qm5In3So3Pp3Mr1Ds0Lt0Bu02x>9zRßMäL;ps,s%n6E;e0Suw?L;dl03Q`om,l0QnMrPMsLt0L;e05Gg0Nno004t4Z;eLu;iOV*3;&hFnUrTtL;eOiNuLä$s%GZü6D;drA(Lp%31;b4g4;hWw0;lNsL;%Lt(;d<UNn%%t(;!#vAZ;eh1ükF;aLIeB3;aQeNgMka,losL;ba,/;!),s(067;n6rL;fLtQG;#QN;drNElMrL;%<,g6W;n63rG;aPeL~d,olf,upak,ül;fNk3lMnL;!ürb;oiv,pm3;!blI;lMm(diEsL;!ppap,#mmin;gLp;!lL;aa,eWS;efY$XiVn#UsLubor,üw;eSuw?L;!dl02Q`om,lQnPrOMsNtL;hL]wmu,sN7;cilfp;gLnoZ2t3X;)t_Q1;eiNTu;anUC;rp23;!#ib;/Lrt;d,%uz;uf7YänUL;beiXd<W/XCfpolk,$Vk+rt,]S(Q#OsNßL;i9o2uL;h5k;s02Bt_;ssaw,tLuef;+w,tew;bmob,+$samlüBsL;~k,]f;bib,gMtL;ipak,tas;uk,üb;ok,stur,urb;h,*;h,rba;a1PeThO#A3älkFöL;hM*%L;),seZJße;%4#4;aj5OeNäLürLE;nLw?tla;%8Sr4C;%PAg?LAk#vL]94#vPA;dXO(tiE;d1Afeil#bütla,$äf%t&rb,i0Gklöv?0Fla,mm0DppP4t08ue03wL;hJC(rhe,sL;&8nL;eM#L;^B7mmaj1trö6u60;bWd&VgUhTkSlhRmQnOrNsMt$aLue$sbP2ztäh5ßürg1;?,rA;=,siw;h%1öh;häw6(L@2;k#<,n;haHQrP0;eNUäz6;<d,#m1;-nüw,es;a17äw6;ltim1n1;eLol;il,r*6;h008tL;#bü,sL;%LrLF;fp3mL;m.go8;a029&h4VlaLJsMtL;adrAiN;eiMi%Llop0;?z<t,t(;brA;=1äLükMM;h1l1;n3It5J;b23ca0Demkc30krHl0Bm0An03r01sWtSuQvPzL;a0CiLta0C;filauqMlpmL;okE6;!$oh,);!itomE4;g+*id,qit<,tL;istug,(zka;iNk=f/4lahpsa,(LodO4rZQupma;i_Llat7särp/rMI;mKPsgU7;d/kka,mil4;aOiMsL;e#t+r035ukof;lL_tom,tamora;aizepsDUoV9;lb,r4;akn3EeLt(znokJ0;döf,pm[7B;%4iQnoba,oMrL;ob;iLpsQP;sMtL;ibma,kQ4_S7;(midKNsap;ff.,lAW;mon9r>a;bate,emu.g,liam`log,opLum_fhEE;k<lb;lp`;eif0&n$s%ßHnM_f%fLYu=$sLär0;%01H;iLärK8;heLmrK7;bLg4;h0n#l,#01F;ah1b$an1hLms,ps0zGZ;!lMnL;esKi1;eTWha2lank;aci^MPmo8poMurL;ba,rSS;lk1;rMtL;!+5V;!.fD;a0Se02h01&m%t00nQot?PrNuLörk%s&8;>%Lb,ärb%(DL;!horf,tug;=%Löh0;gid(wsC);slhNA*ul;aLis%h4GüJN;kQmIWn%NrbL;%nL#vnrih,t(tuw;a,u.b;os,tL;sLzt=;&m,#;?L#nHN;!lla,),tL;da2]w;sn6ug;es#ILowIMöw#vsglW4;d09g08i05l02mehAnYrWsTtPuMzL;`,s=oda;qLrgn3;eLn7No];rfCDsnP7;aNeCPin9opMsisL;/,nP5#p;!iOmi;l,p;&t(,ärpL;!iL;nmo;apsPWeffP6ruk9ähL;da,+,ok;amNiL;mLt#pmi;e,mi,o8;mi,#p;avilop,]zxe,uL;brut,pL;o,r3;d#vMziffL;e,usD;$oh,lhow,);ill[+BT+r2#vid;ak`,is9;d01g00kYlWmra$VnTrSsQtOv=/MyobL;m>f;!stL;&h#$is;iLsn3;b_xe,lim;.,iLopmi,s/R4üma;ffüs,rbBK;=otORongi,te(p;%,imLossid;luf,od;!s;ag,uL;bma,k;iLrHs~;fingis,p;=e,iOUorra;ep,_7B;as0hPi2OmMri$s5Zä$srG4ülbL;%,rG3;a*1LehFi*eL;b4VgL;ssim,ßim;äMü#bL;!t]w;l%sttin$s35zF;a0AeZhU&RlMoh%#h4VuL;hZ7kko;e*%Oiw0oNüL;f#LhrHT;bü,m.g,),ssI*g<,ßI;wFzrHR;<FD#ss1;t%MwgnL;>0;&wz,);az?OoYJäMük%L;feit,sK;m#vLzF;),uen;$oh,),rJ5tug;bohFdeis?nUfrüw%nHRgRipsGQkciwtnQmmSOppoPtNzL;n&rAruwL;eF5#vF2;snük0tL;imrHDü$s%(s~k;d,k%kK6m%t]ppod;/IY;eMüL;lf0zF;inhYKrF;nüd;![rVIkLn&2ru;!eUOgisK$sra,sLßan;&,lhKPsan;a05cReN~2löw?t1HnL#mGC;ehYEimLär$s%n&4;$sF;fNrL;idNC_kL;!),rN0;`,#p;aRePiOuLülg?K4;f4Qrd%L;nLttef;&lk;$sXCr*4VwzrA;dFlf?L*%JZ;),tulb;nMrL;trAw4J;!blIk1lO#L;safLtM;!#tL;tilB;`up;pm3r3YtDxe;eMf,+fLsiuqxe,zilpxe;!`,+;$s%WrNwL;!]L(l&m,#temolik,seRNt]w,z;gn.YBmmih;bS?L;!fQg)rBrPsMtLztaRVßN;ra2s(id;be~t1fMsLt$ef0;i60uh5;f~guz,lih;efpo,haf;f~g,pmak;!^I(m@d;!zPS;cN&w%Mu.Län45öhG9ürb3X;%<;dot,);a08eXiQok%PsNuL;aLef,srFYt1;l6rbF;&lf%nKläfrFWnüw#7rL;ink#z,r0P;git#f,$&w,sCtrI;dPeMlLröt;h5llJt(fförFS;lLs;!%=fp,#dL;ef,+k;!llQP),rLtful;essaw;!braf,$UlT),rMsLßuk;nVNsuk;!%LknEl%9),tol;!aaw,d)m,hPli2nOsfrNtL;krHsL;blE~f,)k;ad1;eil80u;caf,eVI;$sQZi2;ok,saw;d1Zm%Mrb%LwEK;<4#htla;suI*FI;a0Ae07iQnLuezFFüng#v$steiuq;iMärd%tL;$id;d?LwhTW;!sL;fDWrW9;dXewz20hu#bsrR6lVtL;$M#ft$Lsnüg?(iPIä*EA;/F;e#bMisLür1;baE7kcürE7;b6dgaj,hPlOmmi2nNsL;gnLtlahrGJ;aH1ugüAJ;how,u;haw,lG;c&lg;&tE0lL;ehDZ;eNluC9ä$seL;b20gL;nrih,röh;i1ElD7;lLw?2J;eLfpFr9V;brG6g<ßorg;lp%eztih,rfFt?7N;aSe53fQ&r*%PnOpL@t0;mLönk%uz;.krEFäkmuL;!ßiJ;as7üf;#uq;iHBohrEBubL;%sC;hMr*eL;brGg4;b0R-rhäw,d0Oee$silk,fpm.k,g0L$0Jk0Hl0Cm0BnYrQsPtOzLßE;#LtaVG;hLmh5;!-;$us,mPAsn6ta2;ob,sE;eMhL;an,=;bPduP0&SUlOnnög,pmü2rh=#bo,tL@d;sLt>f;>,&L;g,m;hef,üh5;eif,@z;eLnH;bVdUgS$räm,i>,ksHlluTAmRnQppup,rhe7sOtNu.MzL;t.f,ziks;f,g;=o8tOQ;.hp,e~,&rg,omim,sL;am,iw0op;omäd,u>,üh;eh5;as,nL#wz,ül;aSEuj;>lab,lJ;ank,ub;a2Iu.t;askcVJeL&tBQ;baf,fNMgnH$&PMip4HkNm_f,pLstär,v/f;lLür;öt;e,no;cLlOBn.k,uB;aPHeSRü*$urb;>,sL;an,t>k,u.;az,nL;awz,uL;rBwh5;ah5libMnL;a2%ut,ik,üs;!n+s;eLu>g;~t,l;d0Cn08rk07tLwtiAV;a03fa$striw0S$X&TlG4raSsOtisTHuNühL;?L;lhow;lf$rudt$il,mrCU;aMiLörtF;rfC1;l?LtA7;),rG;%s#d<,wBA;bra0RlgBXrL;bL?BB;#vL;t&w;aN~L;eLrCJ;gstKX;eLnmu;bLgFO;]iv,);mi7Yr&hL;%<,#vL;!g)j,);n3sidIO;d_%Nffaw?MgL;es0&ST;),#TI;ba,);&lkeVlTm/ft(kBOnNrhäf%L;),sgeiL;*ba;eOuMüL;rgBB;/f?Lw#v7I;!g(;llovLs0;!m_f;em9Dib%Lu$sC4;!$oh,kEQ),ssim,ßim;b4gtug;%N#vL;mma2nLsPRtra;a,=eE;bE6`9h00t]w;psL;%ba;ag?VeQ&l1olPräf%Ou>NürteL;bLg4;feit;g%tot,#;^olb,t)b;%ERrA;ilMwL;%^I;eLrA;bLgAN;!lla,);$oh,)L#d+m;!hL;c.B;bo8ib.,kOlos`,rLvi8;apM`om,ukL;ka;!es;i]d;ei32i30o02#v01sa00ufZöL;iRlPnMpmop,rLt(makBMv#n;en0op;akT6iL;dibil,mLru,ur;o,ulG;ad<ks,uL;baf,ksum;do]m,g0SrPtOzL;aMe8iL(d(t,u+m;lHrpak;pRUrg;kefDu+m;ak,eLuxul;s,*ym;fid,n3;n,rk;id,orNV#p;i2HlLmaf,_g~;b2Ed2Be28f26g1Z$1T&75k1Rl1Km1Gn10r0Us0AtTu/t,vitanrRSzMßL;am,i0D;i9las,nP#OtL;as6es0iMuL;h5n;snhow,w;h,mh5;>g,/ruL;kn3;a00faZhViUkTlaRnD0orb,rQsNtMuLßO;>,m;>b,og;.,blE/,iMort,sLul;uw1;%,rf;ab,ew,ow;hL*0w0;!?rG;at,eGC;ez,teppa;aNcL;a4Druf,uL;rf,z;n,rd;rk,s;miJr;b#w6d<*03gnU$urps03inTkCSlM5mhanSnPsiOtL;$isM&braL;!t&zg<l;kCNsC;mor3A;iz,oiL;gLssefn3;il9;l&t,sC;b%6dCMfrüd1gLY;aSuL;bi9d+BRgPkriw,mOnMssaf,tL;$~,_CQuCO;ffoh,ha,+seLoh5;b,g;mJrCS;eLitfähO7+d1;r,w1;g9Lhn9O;<,r55;aPeNhLomuh,uB;af0eL;!w;d+k,fu,lhef,tL;av,tälb;ah,t(GT;>p,eOhaz,ilN+s,rL;eLih;k,t];pizsid;dVfu2gUkRlPman,rrJsNtLz(rg;aLlaf,s3tis;a2t;sL@p;iw0;eElL;iw,üh;low,nL;aL`1;d0rh5;lof,_s;ang,ob;ah5eMrL;ah,of;l8KtL;a,sys;eNhMiL;eh,*;a3Nüf0;dat,fIRgNiLkHmrä,purks,ttim;pLz;si1;/,üz;cLit~k;aC2ewz,uKMülg;aOsNuL;.,rL;b,%;&lf,)w,uC0;dLrB;bo;aPeOlKYnMrL;a,os;aLuPF;hn8ElBXwz;r,wsC;lk,rL;f,t6;aMVlih,pL;mak,ok;drMhLiBT#P8;e,ur,üm;eig1üw;lMnL;e,urg;%rab,uh5;eLraf;il,l;bud,^.g,ruDJ;eLzäE4;rg,wPC;f,m;a10e0Fh0Eiaf7r0Au09äL;^07i05ke8lu02mi8nTrStL;iN(mL;=pLidur;m3pus;lN<Mr8IsLzif`;.ap,#vi4;muh,s;atot,e;oA1tn3;iQoiL;sOtL;aLka9ulov9;lfL*;`,+;iv,u09;b,d_,gMlpizsidL;!iG1rFT;ami,i_;gMkLpop7;atkeBsum0P;/G5+s;lLt#t;imaf;%=,ukE;p,*;aNiw,üdL;!]L;d+Bpp.;*,zib;aw7äfF;b03d01eYfpat,gVhpi#p,ih5kcUlI4nDsiJtQuMv=c,w$sLßuä;!n%lof,#nFRsZ;asMeL;hFt;!kLCßL;üs;iJ)mztup,sMtLu>4zt=;ib,üh5;+f,uLüd;lli;aw,=,ol;aM[D<w$sL;!$oh;h,m;lLuq;!blIsLtful;tlIA;eiLnos1rG;b,n;akHo,@sL;!),zFW;b00dip>,eZlQmotaP<lOtL;e<lM(meL;];prER;pm3;!bus;aks,kQlOop,uL;c~ruc,dom,kLl]zM;=omLi2Ho,riz,äs;!aCL;e*rEKipaL;k,p;!nLtra2;eLu;nnos;lkun,+l;!b&rtnKd1Sf1Qg1Dh12k0Wl0Om0Ln0Fpp>kn60r03s00tU@TzNßL;af,eL&r#z;!inM8m;&P]HVtL;eLun,äh5;lrAsL;hL#;crud;h0Pr;bba,$s$rud4;e8BfaP$N&lba,laM#3DsL;>1(id,ok;h,ps;a,ef<,iLruf,urf7;s7zr5C;h,rM8;=(+hA4&w1BsLöl31;af,eL;!m;eOhLälk6öh,üB;af0DeMüfL;$rud7sC;!kmu;^RfQiL;b_sOlupinHr*NsMtLz(#AH;ad,k=f;ila9sap;ig9;da;eil,fizt(;os,uw,ärA;e$/1hP&h0U(M#lL;!#;k6rL;b,tL;!ba;`,ow1;hLmi*1_f,uäHI;enLäz;ba,<,rhaw;eQhO&N]*L;nKrLuz4;ad,ov7;h,t;az5Xef4äLüf;w,z;s$ewLttim7;r4FsC;cOnM#mL;!?;ad7eL;d7l;[GDürbrL;?ü4;an4cQeL;g1izNrd,sLt77;ba7#L;bü7hrG;llov05#Lsu.J;#LD;am,/pG2&NsLu.b;aw,rrL@*C;eh1;lgLr6;rAsC;aReOlit,nMüL;frA;ag,iL;d18wz1;iMlrLr6w1;`iw;b,s1;lNrtLs4;!),#L;!bü;hMkL;!nK;-7;.2&rg5NürpL;$an;&Olu$6UnL;ewMiw3Ou1Eäfp,üL;k,zt(;ba,<;$sr51mr1E;mulp,polas,ytoeCW;a3Qe0Hhük0Gi08]znKnüd07o05#RuOä#vuos,ö$sNürgL;!]fL;pa;!dlib,m_f,),#EY;.bLmmi,tr7V;!ßL;un;blis2RdomXfslI$W&lb,lhä2nUsRtLzlV;$üO+MsülLxe;!snoitasnE;!&L;trap;h5nL;!kHO;&Lälg;!ssLßL;ug;&2rLöt;öh;=b,s2Vönk;!$oh,),r8U*op;hpLtonom;ordauq,ylop;!$uI;eMffa,+mef,plaL;!s9J;fPlkeztilk,m%OrL;!nLrKZ*a;eLu;bu2pul,s1;!lla,sG1;!.txe,keip,);!llot;b2Cd1Sf1Lg15he11k0Wl0Tmmo0Pnnos1Or0BsWtMzL;lDLnorb;?Fge#gfC$SlO<9NtL;iLos%trI;n$s0Rr*muL;!),ßiJ;ahFes,oL;g%MhL;-1G;ba4;if,ofL;%<4;eV)d%UsL;eQiNoL;$s%f@59lL;$st1R;brAl$s#z,rL;%,muL;*ef;gr1Wme38rf%lhak,sL;eLrA;g+J0;!fC;lMw%L;ad;?,#L;!sC;hVoM_L;wrA;b%Qg%s3A$s%PrfL;%MrL;ev7;feLtrI;it;lhak,);nM#deiw,tLuen;ot,s6;a,u;afLpozJH;e0B#L;),z;kllMn%n&L;_v7;iwLov7;$oh,);hLlo$46;amLot45;%n&f;cM)rtLrib;faFXllG;ab%$s~f,orL;$sLt;#4;il0s%L;nM#hL;_v4;a43r0;eWnRoL;h9ClPmoh,#OtNzeL;bsfLg4;ur1;of,@;!tJ;ah,f%*&m,rA;aNuL;rd%ton,seLwzF;b]iv;f1Zh#vL;!(klow;id0lL;eLt(;gLt;ba,ehan,);fOlohN_wt(,u>L;%L#t)EB;ßiJ;?4;a$s%uen,iMoL;!sH5t]w;lhHKrg?D;>ZeiV&UlSnL;aPubL;%L#vd6;^IkM),sLt&z;g)s&w,&8;cewz;hrG*#vnL;&,u;ogLüg;!t$e;$s1Cs;$sMrfuzL;!),*04;%,#vdBHtL;(4;eLokoh5;bdlFIgL;mLsn9V;=L;bo8;eRrL;afNoL;drL;ev4;dM$sLn&*nr1#deilf;&lf;<s,#;gTiL);lb%gRrL;$s%MtL;#bü;nM#d<n&sC*L;blE;emmasL;uz;~bü,)j;%rHLr0U;bru,fo8mPr#tOtL;lumis,nL;emom,oL;m,ps;idem;ohpmyn,uh;a0Ge0Eh0Ai07m02on01rNuMyno<,ü*F;%4;.0hFQ;aPoL;fnokMnL;ba,e;!me*L;ys;ffo*d9T$su.,lSnOsNtMwL;!^Ihürb,t$uef,u>;kaBXtef,ulb;agba,noitat%A;eMitokL;in;iLnnos;_lak;[t1hazh/d;otC;>k,iDDorfOuL;dM*L;!b@t;!hor2@s;!mm>,);eh0tL;iL+;g=,rH;aNenL;eLrG;g<7;ll%ülf,z;rtxe6KuqL;?7;fDgylop,sL;be0Cd07g03h02krZlXn&WrVtLu.g;.,$TiRlMtis,uL;`1h1;aLes;hLw0;fMrLt(;[4;@4;?L;ra;a7ruf;aBe9HohEC;!m0;hüA0&Loh6;h,ttim;emf@7iwL;!?#w,nCNsL;mukilbup,n%ömrA;caw,ur0üm;eL&EUlof,<l,_s,ärpnKün0;iLw4;b,m$sL;!<;e~f,&Olud,nL;%MiL;fpme;ut;lk;iLr2;l4rt1;a3Re33h30i2MlQoocPuLüEJ;afLwh5;!bMknL;`,i2;&CN;!ru;e12i11oL;!d,t,vL;!blId0Ye0Vgn0S$0Qk0Ol0Km.g,n0Hr0FsStMzLßH;i9<lg,#98;f.k,$a8kePlOnM#w,sL;)k,ul;ema#L;pm[;ah0;ffe,ps9;fruwrGg)U$urps<,inRkP(@OtL;$L&hoh,umhew,ätilauq;iskLusnhE;cür;rtrA;curdL;nKsC;dLgnäOm&h0;nätL;srA;bWgaVkriw,mTnStMß&L;hrA;$aPrMuL;`1;aw6oL;wtnL;.A;$oh;ffoh,ha;mi2rL;ab6;st(;%+h,las;eLhaf0omuh;d)w,mmaj,tk.a$;>p,eL+s;g_s,p3TrL;he;aNhMiL;eh4*;üf0;uq;caL)8;mhD8;a83suL;är0;aLuD3;lLrd;?,k;beil,drMhüm,iLnnow,u9;sat<hp;üw;&l,u/f;rh5*;e0Xh,i0Im_f1YnZrVt(mUuL;dSnHsivRtMxesL;!ib,omoh,r47;i23kL(ve;aM=l45nL;up;!dL$oh;n.b;!oidC;.g,iv1I;i#pxe,ur2A;en0g,utL;an,kMlukL;!i44oizos,r3W;)jn3ur2;$s01iYoL;iLs#p;sTtL;aRiPkN(vn3ome,peznok0EutiL;*nL;i,ok;aL)f;d9rfr3N;d.t,sL;oppo;r,snE;akMsefL;nokr3Io8;ko;gi_,hMmL;~k,on;-H;!l&LrGz4E;fp;piz+8rVtnPzL;eBiffo0ZnL#28;aMeLivo8;d(t,m`,sPtOuqE;+f,tQ;atPeL;m`,nopN#WsMtLuqE;op,siM;se;xe;sbus;aton,eL*udD;s,tL;am,kabLs30;!it<;di,r;bWeTgaSnErQssPtOvNzL;.g,iL;ffid;iz;bus,<fD;of;e2ruL;ks;!rf;gnL*;efL;fa;aLom;l,*07;aMoLük;h,w4;f,k;bMde,eh5kLpmis,tK;iJ)d;aRiMon,üL;!&Bzt3;(p,sMtapmLx=f,zud00;okY;(sL#v/ri,sopmi,u>p;!rL;epyh;d(BiXkitkaWm>b,+lk`,rQssap,tL;i0SkeO(r7pezkaT_NuL;ksLm#p;idD;fm26ps09;ps9;apPeMoL;da,noh;poMsimL;!s6R;!+;/2A;rp7;rav,tLzL;i*uj;b28d27e25g22h20i1Ik1Em18n0Np0Mr08s06tSuL;dQg+lNtL;iL(zo8;riB;!aMiL;b,tlum;rtD;!is9;aXiWkVnMot,_m9MuL;rb;eMoL;rf,zi_h;d,mN+tnokLrap,z>p;!r1DsL;n.t;!aNitnEuL;nom,rL;*D;d)f,n_,rkas;.f,/;b_,gid,n0v;f,n99;an,sol3@kL;!onom;eRkas,oPtMuL;gif,tak~ak;eM(zLuen;!`;maid;(t,pm[,sseL*ap;fo8;bilNdMt>L;!ib;öf;!laMsL;k+l,t0I;izos,nL;oitan;idö,p~g;ab,emonähp,iZoMuL;mm3;gWiLruen,yrbme;g/Ts(midRtL;aOidNkMn0Jome,_L;po8;if,)f0O;da,n3;nLr0V;!r0E*op;!&5BnKrL;eMhem;!#L;bü;aid,ohtPylop;f,gNmLru;~k,onL#t;!o8;iLrH;_;hp;h5iOo<,rL;eht,oL;f,nL;!ba,);+m,s[i+fDtLxHz`;po;iLkub,ol,äf;d.L*ur;!stL;$9;dYg=lXnWrOsanmyg,tn%<t,xa3zL;>g,osL;!a,),ohL;cysp;ePoL;g[ak,tL;auqä,~#tL;!rLxe;[D;pM*L;i+m;mi;%,ol3;ok7;.,emL;!iL;tlL;um;-@p,pL;mu~t,or*atak;=Muf~L;t(z;!li;di,rL;!ri;om,uef;oLrA;lg;c03it<,nRorpiz9ra*MseL;akfak,torg;!(O#deilgtim,sMtL;$il,u>;gL(3J;)*&l;g3Lt3Kwöl;aLil8D;lQrkL;!dot,eE(N#7DsLt$us;b/k,e3E(bLt4Z;#2;gnLv#n;ul;bM$sL;!llG(tr0;!]MzL;tilb;geiB;ePiLorab,u21;dM$sL;!dot;!]L*@f;ppünk;j,k;!b@2^0Fe0Bf6N&lb,l06m05n02ot01#YsRtOzMßL;uf;lL#1T;oh;eim,$.f,k=aMpez9rLsor;ew,owdm/f;id;g)Q&PlNnL;oitoL;me;efL&trurG;&wz;!rk;rö2traw,zu/k;beif,lhef,tLue2;l4ZtiL;lBnk;_p,@;eL&ff3;bagba,dl4Vg_s,iLrhüb0seB*3;mä8;&k,ru2;eOhaw,lMoLuh5;hokla;af4oz;);d+67gGiB;eNiMrL;uäs;nk;nh5;awnK%L;uj;an,cSorOp_mNuMäLürf;j,z;.;osi,ylop;!fL;!liJ(Lsn4N;braf,dL;ah5;a1L/f1J&0Alos,oh,sL;a08büh05du/f,l02mm~g,n&t01rXtu`Luek;!dU$ohSl[tim*o,rQsOtLßorg;la,mMsLt>p;ew,o;as0;d<lsCeLklG;d)b;eLu;nDßC;!]Ltla,uen;ttim;rLüs;on;aNiw7oL;fLm;!ssan,ßan;b,h;snK;afLök;!dL;)rg;!dlib,#L;^L;uw;l,r;l0OrMwL;!]2Xmu>f,#ttub,tmas;eig#(,flih,g0F$sif,k+2lhaz,mhur,n07okis~,r03sNtLuen,ßuR;sLtef;.0Vi0;g)ZingYlWnSrRsuOtL;$iMlL;ahD;ssC;lLn0;fnK$L;sfC;he4D;eMoL;itid.t;gEz#L;mh5;laL;fnK;&6;d+f6ls$ewba;eLh=;dLwh5;a,lib,+k;~;eL&2;braf,daNg9mulb,närt,tL;laf,s0ülb;/;ng;ur;az;if;aOeNlM<fL;mu;of6;is;rt6;ih;(;bOgL;),tL;iLra;ez;`37$sa,(tot;!ztL;or;fYlf,rb,wL;blI$sLllJ;!knV(Srutkur2sOtL;$MkaL;tn3;il;eNint$äd0(MrL;[la,he37;lliw,mmoknK;*i0;gMtL;rub0;>fC;`;d(s@t,giQ&P]OnKrhem,tL;hR#L;^L;uh;iv;rd,wz;nnHzL;!thL;ca;nRolaQraOulkL;!lam)M),tlL;a,ew;en;!kL;!trW;<;>NeM~0ujL;tulb;!r2tuI;!eUm@b,(N#tLsn1M;emLl1A;!olik;d)P$OlNtL;iEunL;im;iX];ow;kE*;es;rhOtL;nhezMrL;`)hL;rhL;aj;ei0Af09&ToSpmRra$sL;!nPrL;aIeL;bü,ssL;em;ah;(rt,u;ud;od;rM*kL;co2;!hVkcurd,l0LnUsQtNuMßulhL;-1;ab;$aMrLto09;ezn3;lh5;bu>Nixa8tL@h(kn.k;$=h1Z;rp;ru;enhüb,u;curMüL;rf;bba,ps;.2oY;$sLt;d+w;brüm,d09g05sOtL;$as,sLzt=rG;?L#L;#lla;&Nol,öbL;!#ttL;ib;l,wL;bW^Vkcü2lRraQsg<PttMztasL;ba,#;aMiL;rh5;lb;wz;ap,tkJ;eMhL;aw;^L$sL;üb;ub;uh5;güNäMöL;rd;rt;lf;a#gnXilWorHörBüL;mMrL;!p;!dRhePsL;nMtL;ma;?L;=;snrL;ef;ot;am;os;ezrLu;ek;üm;af,i13l11m/f0NnPrusOöL;lbLnh5;!uL;as;ba;i0E]07olb04#TuMäh1;?;rNsLw;%7;!);l%N),sL;&L;rk;uk;dOg>Mk+wzn%C;@;*L;op;limfQolllJröfL;löd6sL;f@L;krA;ev;#;.2;!$M+taL;lp;sa;dewz<Q$älOmütrMttü$sfp3;ok;[L;la;tlL;ak;wh5;lbNwhL;-0;%;!(braf;!dV$af,#TsOtL;lQrL;a,oL;d<2;klG(sNtL;iL_;ek$ilkrR;ew;ov;liL;[;lMnL;>;iw;iLoh;m,w;brZfrYg~XoSpQrbPziL;mMtkesD;+;#B;ps;yh;.,u2;*;n.O*i$sNzL;ih5;-;af;ap;!f;ep;om;$;eilVlSoR#PuOürtL;!rL;utL;an;at;d,h,pL;us;rg;ah,%L;!#ttodK;&;!),#L;^NllaL;zrJ;eh;ik",
+    "Adjective": "true¦:!1:#$%&()*+-./<=>?@[]^_`~:re,hc,eg,ie,ne,nu,ts,ni,cs,ar,er,na,el,al,eb,ua,et,le,dn,ro,ed,ir;0:085;1:07A;2:08U;3:07X;4:01B;5:08X;6:07R;7:07D;8:05Q;9:03C;A:07Q;B:08R;C:07J;D:08P;E:051;F:RA;G:08F;H:06Z;I:05C;J:09I;K:09E;b09Oci$,d07Oe06Jf05Rg052h023&rf016k00HlTKmRTnNHpNGrJ7sFOt2Ru2Dv0Jx0GyxEz0CßL;a05ek,iZorgXäm%NüsL;!brJ#L;ttib,@s;d+k,$Sm5CnRr09MsMtL;h3R&z7;e08OgNtL;f~$srG&hL;nhow0rhaw;aTV)L;nd_,rhaf6s&w,traw6ztas;>p,im#t,+s;aLs)w;f,s7;!]028(se~,#Ls(b=YS;bü,temillim;eMw%L;),s%eis;hMwL;!ee01H;!^L;.b,ehülg;lbOnLrk;!e$stap,$stLl9N;aLilk;lk,p;!(L;$&l,tot;lo2rMtL;iBün4;aw$sLuk;!feit;>,=pMif,odL;.ap,oht_7;m4U#p;a1DiL;an,s0VtLx=f9;a08i02kQpO_BsMuL;b~tZkexe,+m`;.03G%gusL;!otC;ezLursid;/,#p;aSeOif,+X1uL;dLrUJ;`,+,orpL;!.039/,);ffNjLlErid;bL+,rus;o,us;a,eW8;!/,+,oid.,rL;eMtL;ta;grüb,tD;dPmi8nOsMtepLutD;/,m3;nLop;.tW0es;g3if`;da,@;/k,g05izossa,k03l01mXnWrRtNutis,vL;onD#sL;n3ä8;/IYiMlukaf,(LuX3;mugra,särp9;dem,lauq,rLt<uq;ak,otC;appa,eMgY1ipsn3kul,oLran,*nom`;jep,k`;n%e05poLti;!oL*op;c,k;!igami,r06H;iNrL;iffa,oL;fVIn;tlu,xorppa;/,sig=,uL;g9keB;>p,iLude3;dä8)WM;en,orrXN;lup00nVolpxeI3rukUsMulkL;ko,xe;aReL;rMsbo,zL;kus,n3xe;gMpL;eMmi,xe;eLga,o8;d,r;m,p;!/;apxe,eL;fNpxe,tL;+Lxe;!latipak,(*3sX;`,fo;/,mi;kn3rb;aUeL;$sRnPrtL;!%N),sgL;inök,)L;n+s0#IX;ba*ßHr06Ssti05Zt_w;!dSGl%anL;!]k)f;ehe,($s(m,r85sLt01H;tiPW;lNn%MrL;!g;!),raI;b,h5;aCCbBYcaBWd<wBSeAOf95g8Eh7Ki75k6Jl5Qm5In3So3Pp3Mr1Ds0Lt0Bu02x>9zRßMäL;ps,s%n6E;e0Suw?L;dl03T`om,l0QnMrPMsLt0L;e05Jg0Nno007t4Z;eLu;iOV*3;&hFnUrTtL;eOiNuLä$s%GZü6D;drA(Lp%31;b4g4;hWw0;lNsL;%Lt(;d<UNn%%t(;!#vAZ;eh1ükF;aLIeB3;aQeNgMka,losL;ba,/;!),s(06A;n6rL;fLtQG;#QN;drNElMrL;%<,g6W;n63rG;aPeL~d,olf,upak,ül;fNk3lMnL;!ürb;oiv,pm3;!blI;lMm(diEsL;!ppap,#mmin;gLp;!lL;aa,eWS;efY$XiVn#UsLubor,üw;eSuw?L;!dl02T`om,lQnPrOMsNtL;hL]wmu,sN7;cilfp;gLnoZ5t3X;)t_Q1;eiNTu;anUC;rp23;!#ib;/Lrt;d,%uz;uf7YänUL;beiXd<W/XCfpolk,$Vk+rt,]S(Q#OsNßL;i9o2uL;h5k;s02Et_;ssaw,tLuef;+w,tew;bmob,+$samlüBsL;~k,]f;bib,gMtL;ipak,tas;uk,üb;ok,stur,urb;h,*;h,rba;a1PeThO#A3älkFöL;hM*%L;),seZMße;%4#4;aj5OeNäLürLE;nLw?tla;%8Sr4C;%PAg?LAk#vL]94#vPA;dXO(tiE;d1Afeil#bütla,$äf%t&rb,i0Gklöv?0Fla,mm0DppP4t08ue03wL;hJC(rhe,sL;&8nL;eM#L;^B7mmaj1trö6u60;bWd&VgUhTkSlhRmQnOrNsMt$aLue$sbP2ztäh5ßürg1;?,rA;=,siw;h%1öh;häw6(L@2;k#<,n;haHQrP0;eNUäz6;<d,#m1;-nüw,es;a17äw6;ltim1n1;eLol;il,r*6;h00BtL;#bü,sL;%LrLF;fp3mL;m.go8;a02C&h4VlaLJsMtL;adrAiN;eiMi%Llop0;?z<t,t(;brA;=1äLükMM;h1l1;n3It5J;b23ca0Demkc30krHl0Bm0An03r01sWtSuQvPzL;a0CiLta0C;filauqMlpmL;okE6;!$oh,);!itomE4;g+*id,qit<,tL;istug,(zka;iNk=f/4lahpsa,(LodO4rZTupma;i_Llat7särp/rMI;mKPsgU7;d/kka,mil4;aOiMsL;e#t+r038ukof;lL_tom,tamora;aizepsDUoV9;lb,r4;akn3EeLt(znokJ0;döf,pm[7B;%4iQnoba,oMrL;ob;iLpsQP;sMtL;ibma,kQ4_S7;(midKNsap;ff.,lAW;mon9r>a;bate,emu.g,liam`log,opLum_fhEE;k<lb;lp`;eif0&n$s%ßHnM_f%fLYu=$sLär0;%01K;iLärK8;heLmrK7;bLg4;h0n#l,#01I;ah1b$an1hLms,ps0zGZ;!lMnL;esKi1;eTWha2lank;aci^MPmo8poMurL;ba,rSS;lk1;rMtL;!+5V;!.fD;a0Se02h01&m%t00nQot?PrNuLörk%s&8;>%Lb,ärb%(DL;!horf,tug;=%Löh0;gid(wsC);slhNA*ul;aLis%h4GüJN;kQmIWn%NrbL;%nL#vnrih,t(tuw;a,u.b;os,tL;sLzt=;&m,#;?L#nHN;!lla,),tL;da2]w;sn6ug;es#ILowIMöw#vsglW7;d09g08i05l02mehAnYrWsTtPuMzL;`,s=oda;qLrgn3;eLn7No];rfCDsnP7;aNeCPin9opMsisL;/,nP5#p;!iOmi;l,p;&t(,ärpL;!iL;nmo;apsPWeffP6ruk9ähL;da,+,ok;amNiL;mLt#pmi;e,mi,o8;mi,#p;avilop,]zxe,uL;brut,pL;o,r3;d#vMziffL;e,usD;$oh,lhow,);ill[+BT+r2#vid;ak`,is9;d01g00kYlWmra$VnTrSsQtOv=/MyobL;m>f;!stL;&h#$is;iLsn3;b_xe,lim;.,iLopmi,s/R4üma;ffüs,rbBK;=otORongi,te(p;%,imLossid;luf,od;!s;ag,uL;bma,k;iLrHs~;fingis,p;=e,iOUorra;ep,_7B;as0hPi2OmMri$s5Zä$srG4ülbL;%,rG3;a*1LehFi*eL;b4VgL;ssim,ßim;äMü#bL;!t]w;l%sttin$s35zF;a0AeZhU&RlMoh%#h4VuL;hZAkko;e*%Oiw0oNüL;f#LhrHT;bü,m.g,),ssI*g<,ßI;wFzrHR;<FD#ss1;t%MwgnL;>0;&wz,);az?OoYMäMük%L;feit,sK;m#vLzF;),uen;$oh,),rJ5tug;bohFdeis?nUfrüw%nHRgRipsGQkciwtnQmmSOppoPtNzL;n&rAruwL;eF5#vF2;snük0tL;imrHDü$s%(s~k;d,k%kK6m%t]ppod;/IY;eMüL;lf0zF;inhYNrF;nüd;![rVLkLn&2ru;!eURgisK$sra,sLßan;&,lhKPsan;a05cReN~2löw?t1HnL#mGC;ehYHimLär$s%n&4;$sF;fNrL;idNC_kL;!),rN0;`,#p;aRePiOuLülg?K4;f4Qrd%L;nLttef;&lk;$sXFr*4VwzrA;dFlf?L*%JZ;),tulb;nMrL;trAw4J;!blIk1lO#L;safLtM;!#tL;tilB;`up;pm3r3YtDxe;eMf,+fLsiuqxe,zilpxe;!`,+;$s%WrNwL;!]L(l&m,#temolik,seRNt]w,z;gn.YEmmih;bS?L;!fQg)rBrPsMtLztaRVßN;ra2s(id;be~t1fMsLt$ef0;i60uh5;f~guz,lih;efpo,haf;f~g,pmak;!^I(m@d;!zPS;cN&w%Mu.Län45öhG9ürb3X;%<;dot,);a08eXiQok%PsNuL;aLef,srFYt1;l6rbF;&lf%nKläfrFWnüw#7rL;ink#z,r0P;git#f,$&w,sCtrI;dPeMlLröt;h5llJt(fförFS;lLs;!%=fp,#dL;ef,+k;!llQP),rLtful;essaw;!braf,$UlT),rMsLßuk;nVQsuk;!%LknEl%9),tol;!aaw,d)m,hPli2nOsfrNtL;krHsL;blE~f,)k;ad1;eil80u;caf,eVL;$sQZi2;ok,saw;d1Zm%Mrb%LwEK;<4#htla;suI*FI;a0Ae07iQnLuezFFüng#v$steiuq;iMärd%tL;$id;d?LwhTZ;!sL;fDWrWC;dXewz20hu#bsrR9lVtL;$M#ft$Lsnüg?(iPIä*EA;/F;e#bMisLür1;baE7kcürE7;b6dgaj,hPlOmmi2nNsL;gnLtlahrGJ;aH1ugüAJ;how,u;haw,lG;c&lg;&tE0lL;ehDZ;eNluC9ä$seL;b20gL;nrih,röh;i1ElD7;lLw?2J;eLfpFr9V;brG6g<ßorg;lp%eztih,rfFt?7N;aSe53fQ&r*%PnOpL@t0;mLönk%uz;.krEFäkmuL;!ßiJ;as7üf;#uq;iHBohrEBubL;%sC;hMr*eL;brGg4;b0R-rhäw,d0Oee$silk,fpm.k,g0L$0Jk0Hl0Cm0BnYrQsPtOzLßE;#LtaVJ;hLmh5;!-;$us,mPAsn6ta2;ob,sE;eMhL;an,=;bPduP0&SXlOnnög,pmü2rh=#bo,tL@d;sLt>f;>,&L;g,m;hef,üh5;eif,@z;eLnH;bVdUgS$räm,i>,ksHlluTDmRnQppup,rhe7sOtNu.MzL;t.f,ziks;f,g;=o8tOQ;.hp,e~,&rg,omim,sL;am,iw0op;omäd,u>,üh;eh5;as,nL#wz,ül;aSHuj;>lab,lJ;ank,ub;a2Iu.t;askcVMeL&tBQ;baf,fNMgnH$&PPip4HkNm_f,pLstär,v/f;lLür;öt;e,no;cLlOBn.k,uB;aPKeSUü*$urb;>,sL;an,t>k,u.;az,nL;awz,uL;rBwh5;ah5libMnL;a2%ut,ik,üs;!n+s;eLu>g;~t,l;d0Cn08rk07tLwtiAV;a03fa$striw0S$X&TlG4raSsOtisTKuNühL;?L;lhow;lf$rudt$il,mrCU;aMiLörtF;rfC1;l?LtA7;),rG;%s#d<,wBA;bra0RlgBXrL;bL?BB;#vL;t&w;aN~L;eLrCJ;gstKX;eLnmu;bLgFO;]iv,);mi7Yr&hL;%<,#vL;!g)j,);n3sidIO;d_%Nffaw?MgL;es0&SW;),#TL;ba,);&lkeVlTm/ft(kBOnNrhäf%L;),sgeiL;*ba;eOuMüL;rgBB;/f?Lw#v7I;!g(;llovLs0;!m_f;em9Dib%Lu$sC4;!$oh,kEQ),ssim,ßim;b4gtug;%N#vL;mma2nLsPUtra;a,=eE;bE6`9h00t]w;psL;%ba;ag?VeQ&l1olPräf%Ou>NürteL;bLg4;feit;g%tot,#;^olb,t)b;%ERrA;ilMwL;%^I;eLrA;bLgAN;!lla,);$oh,)L#d+m;!hL;c.B;bo8ib.,kOlos`,rLvi8;apM`om,ukL;ka;!es;i]d;ei32i30o02#v01sa00ufZöL;iRlPnMpmop,rLt(makBMv#n;en0op;akT9iL;dibil,mLru,ur;o,ulG;ad<ks,uL;baf,ksum;do]m,g0SrPtOzL;aMe8iL(d(t,u+m;lHrpak;pRXrg;kefDu+m;ak,eLuxul;s,*ym;fid,n3;n,rk;id,orNY#p;i2HlLmaf,_g~;b2Ed2Be28f26g1Z$1T&75k1Rl1Km1Gn10r0Us0AtTu/t,vitanrRVzMßL;am,i0D;i9las,nP#OtL;as6es0iMuL;h5n;snhow,w;h,mh5;>g,/ruL;kn3;a00faZhViUkTlaRnD0orb,rQsNtMuLßO;>,m;>b,og;.,blE/,iMort,sLul;uw1;%,rf;ab,ew,ow;hL*0w0;!?rG;at,eGC;ez,teppa;aNcL;a4Druf,uL;rf,z;n,rd;rk,s;miJr;b#w6d<*03gnU$urps03inTkCSlM8mhanSnPsiOtL;$isM&braL;!t&zg<l;kCNsC;mor3A;iz,oiL;gLssefn3;il9;l&t,sC;b%6dCMfrüd1gM1;aSuL;bi9d+BRgPkriw,mOnMssaf,tL;$~,_CQuCO;ffoh,ha,+seLoh5;b,g;mJrCS;eLitfähOA+d1;r,w1;g9Lhn9O;<,r55;aPeNhLomuh,uB;af0eL;!w;d+k,fu,lhef,tL;av,tälb;ah,t(GT;>p,eOhaz,ilN+s,rL;eLih;k,t];pizsid;dVfu2gUkRlPman,rrJsNtLz(rg;aLlaf,s3tis;a2t;sL@p;iw0;eElL;iw,üh;low,nL;aL`1;d0rh5;lof,_s;ang,ob;ah5eMrL;ah,of;l8KtL;a,sys;eNhMiL;eh,*;a3Nüf0;dat,fIRgNiLkHmrä,purks,ttim;pLz;si1;/,üz;cLit~k;aC2ewz,uKPülg;aOsNuL;.,rL;b,%;&lf,)w,uC0;dLrB;bo;aPeOlL1nMrL;a,os;aLuPI;hn8ElBXwz;r,wsC;lk,rL;f,t6;aMYlih,pL;mak,ok;drMhLiBT#PB;e,ur,üm;eig1üw;lMnL;e,urg;%rab,uh5;eLraf;il,l;bud,^.g,ruDJ;eLzäE4;rg,wPF;f,m;a10e0Fh0Eiaf7r0Au09äL;^07i05ke8lu02mi8nTrStL;iN(mL;=pLidur;m3pus;lN<Mr8IsLzif`;.ap,#vi4;muh,s;atot,e;oA1tn3;iQoiL;sOtL;aLka9ulov9;lfL*;`,+;iv,u09;b,d_,gMlpizsidL;!iG1rFT;ami,i_;gMkLpop7;atkeBsum0P;/G5+s;lLt#t;imaf;%=,ukE;p,*;aNiw,üdL;!]L;d+Bpp.;*,zib;aw7äfF;b03d01eYfpat,gVhpi#p,ih5kcUlI4nDsiJtQuMv=c,w$sLßuä;!n%lof,#nFRsZ;asMeL;hFt;!kLFßL;üs;iJ)mztup,sMtLu>4zt=;ib,üh5;+f,uLüd;lli;aw,=,ol;aM[D<w$sL;!$oh;h,m;lLuq;!blIsLtful;tlID;eiLnos1rG;b,n;akHo,@sL;!),zFW;b00dip>,eZlQmotaP<lOtL;e<lM(meL;];prER;pm3;!bus;aks,kQlOop,uL;c~ruc,dom,kLl]zM;=omLi2Ho,riz,äs;!aCL;e*rEKipaL;k,p;!nLtra2;eLu;nnos;lkun,+l;!b&rtnKd1Sf1Qg1Dh12k0Wl0Om0Ln0Fpp>kn60r03s00tU@TzNßL;af,eL&r#z;!inMBm;&P]HYtL;eLun,äh5;lrAsL;hL#;crud;h0Pr;bba,$s$rud4;e8BfaP$N&lba,laM#3DsL;>1(id,ok;h,ps;a,ef<,iLruf,urf7;s7zr5C;h,rMB;=(+hA4&w1BsLöl31;af,eL;!m;eOhLälk6öh,üB;af0DeMüfL;$rud7sC;!kmu;^RfQiL;b_sOlupinHr*NsMtLz(#AH;ad,k=f;ila9sap;ig9;da;eil,fizt(;os,uw,ärA;e$/1hP&h0U(M#lL;!#;k6rL;b,tL;!ba;`,ow1;hLmi*1_f,uäHL;enLäz;ba,<,rhaw;eQhO&N]*L;nKrLuz4;ad,ov7;h,t;az5Xef4äLüf;w,z;s$ewLttim7;r4FsC;cOnM#mL;!?;ad7eL;d7l;[GGürbrL;?ü4;an4cQeL;g1izNrd,sLt77;ba7#L;bü7hrG;llov05#Lsu.J;#LG;am,/pG5&NsLu.b;aw,rrL@*C;eh1;lgLr6;rAsC;aReOlit,nMüL;frA;ag,iL;d18wz1;iMlrLr6w1;`iw;b,s1;lNrtLs4;!),#L;!bü;hMkL;!nK;-7;.2&rg5NürpL;$an;&Olu$6UnL;ewMiw3Ou1Eäfp,üL;k,zt(;ba,<;$sr51mr1E;mulp,polas,ytoeCW;a3Qe0Hhük0Gi08]znKnüd07o05#RuOä#vuos,ö$sNürgL;!]fL;pa;!dlib,m_f,),#EY;.bLmmi,tr7V;!ßL;un;blis2RdomXfslI$W&lb,lhä2nUsRtLzlV;$üO+MsülLxe;!snoitasnE;!&L;trap;h5nL;!kHR;&Lälg;!ssLßL;ug;&2rLöt;öh;=b,s2Vönk;!$oh,),r8U*op;hpLtonom;ordauq,ylop;!$uI;eMffa,+mef,plaL;!s9J;fPlkeztilk,m%OrL;!nLrL2*a;eLu;bu2pul,s1;!lla,sG4;!.txe,keip,);!llot;b2Cd1Sf1Lg15he11k0Wl0Tmmo0Pnnos1Or0BsWtMzL;lDLnorb;?Fge#gfC$SlO<9NtL;iLos%trI;n$s0Rr*muL;!),ßiJ;ahFes,oL;g%MhL;-1G;ba4;if,ofL;%<4;eV)d%UsL;eQiNoL;$s%f@59lL;$st1R;brAl$s#z,rL;%,muL;*ef;gr1Wme38rf%lhak,sL;eLrA;g+J3;!fC;lMw%L;ad;?,#L;!sC;hVoM_L;wrA;b%Qg%s3A$s%PrfL;%MrL;ev7;feLtrI;it;lhak,);nM#deiw,tLuen;ot,s6;a,u;afLpozJK;e0B#L;),z;kllMn%n&L;_v7;iwLov7;$oh,);hLlo$46;amLot45;%n&f;cM)rtLrib;faG0llG;ab%$s~f,orL;$sLt;#4;il0s%L;nM#hL;_v4;a43r0;eWnRoL;h9ClPmoh,#OtNzeL;bsfLg4;ur1;of,@;!tJ;ah,f%*&m,rA;aNuL;rd%ton,seLwzF;b]iv;f1Zh#vL;!(klow;id0lL;eLt(;gLt;ba,ehan,);fOlohN_wt(,u>L;%L#t)EE;ßiJ;?4;a$s%uen,iMoL;!sH8t]w;lhHNrg?D;>ZeiV&UlSnL;aPubL;%L#vd6;^IkM),sLt&z;g)s&w,&8;cewz;hrG*#vnL;&,u;ogLüg;!t$e;$s1Cs;$sMrfuzL;!),*04;%,#vdBHtL;(4;eLokoh5;bdlFLgL;mLsn9V;=L;bo8;eRrL;afNoL;drL;ev4;dM$sLn&*nr1#deilf;&lf;<s,#;gTiL);lb%gRrL;$s%MtL;#bü;nM#d<n&sC*L;blE;emmasL;uz;~bü,)j;%rHOr0U;bru,fo8mPr#tOtL;lumis,nL;emom,oL;m,ps;idem;ohpmyn,uh;a0Ge0Eh0Ai07m02on01rNuMyno<,ü*F;%4;.0hFT;aPoL;fnokMnL;ba,e;!me*L;ys;ffo*d9T$su.,lSnOsNtMwL;!^Ihürb,t$uef,u>;kaC0tef,ulb;agba,noitat%A;eMitokL;in;iLnnos;_lak;[t1hazh/d;otC;>k,iDGorfOuL;dM*L;!b@t;!hor2@s;!mm>,);eh0tL;iL+;g=,rH;aNenL;eLrG;g<7;ll%ülf,z;rtxe6KuqL;?7;fDgylop,sL;be0Cd07g03h02krZlXn&WrVtLu.g;.,$TiRlMtis,uL;`1h1;aLes;hLw0;fMrLt(;[4;@4;?L;ra;a7ruf;aBe9HohEF;!m0;hüA3&Loh6;h,ttim;emf@7iwL;!?#w,nCQsL;mukilbup,n%ömrA;caw,ur0üm;eL&EXlof,<l,_s,ärpnKün0;iLw4;b,m$sL;!<;e~f,&Olud,nL;%MiL;fpme;ut;lk;iLr2;l4rt1;a3Re33h30i2MlQoocPuLüEM;afLwh5;!bMknL;`,i2;&CQ;!ru;e12i11oL;!d,t,vL;!blId0Ye0Vgn0S$0Qk0Ol0Km.g,n0Hr0FsStMzLßH;i9<lg,#9B;f.k,$a8kePlOnM#w,sL;)k,ul;ema#L;pm[;ah0;ffe,ps9;fruwrGg)U$urps<,inRkP(@OtL;$L&hoh,umhew,ätilauq;iskLusnhE;cür;rtrA;curdL;nKsC;dLgnäOm&h0;nätL;srA;bWgaVkriw,mTnStMß&L;hrA;$aPrMuL;`1;aw6oL;wtnL;.A;$oh;ffoh,ha;mi2rL;ab6;st(;%+h,las;eLhaf0omuh;d)w,mmaj,tk.a$;>p,eL+s;g_s,p3TrL;he;aNhMiL;eh4*;üf0;uq;caL)8;mhDB;a86suL;är0;aLuD6;lLrd;?,k;beil,drMhüm,iLnnow,u9;sat<hp;üw;&l,u/f;rh5*;e0Xh,i0Im_f1YnZrVt(mUuL;dSnHsivRtMxesL;!ib,omoh,r47;i23kL(ve;aM=l45nL;up;!dL$oh;n.b;!oidC;.g,iv1I;i#pxe,ur2A;en0g,utL;an,kMlukL;!i44oizos,r3W;)jn3ur2;$s01iYoL;iLs#p;sTtL;aRiPkN(vn3ome,peznok0EutiL;*nL;i,ok;aL)f;d9rfr3N;d.t,sL;oppo;r,snE;akMsefL;nokr3Io8;ko;gi_,hMmL;~k,on;-H;!l&LrGz4E;fp;piz+8rVtnPzL;eBiffo0ZnL#28;aMeLivo8;d(t,m`,sPtOuqE;+f,tQ;atPeL;m`,nopN#WsMtLuqE;op,siM;se;xe;sbus;aton,eL*udD;s,tL;am,kabLs30;!it<;di,r;bWeTgaSnErQssPtOvNzL;.g,iL;ffid;iz;bus,<fD;of;e2ruL;ks;!rf;gnL*;efL;fa;aLom;l,*07;aMoLük;h,w4;f,k;bMde,eh5kLpmis,tK;iJ)d;aRiMon,üL;!&Bzt3;(p,sMtapmLx=f,zud00;okY;(sL#v/ri,sopmi,u>p;!rL;epyh;d(BiXkitkaWm>b,+lk`,rQssap,tL;i0SkeO(r7pezkaT_NuL;ksLm#p;idD;fm26ps09;ps9;apPeMoL;da,noh;poMsimL;!s6U;!+;/2A;rp7;rav,tLzL;i*uj;b28d27e25g22h20i1Ik1Em18n0Np0Mr08s06tSuL;dQg+lNtL;iL(zo8;riB;!aMiL;b,tlum;rtD;!is9;aXiWkVnMot,_m9PuL;rb;eMoL;rf,zi_h;d,mN+tnokLrap,z>p;!r1DsL;n.t;!aNitnEuL;nom,rL;*D;d)f,n_,rkas;.f,/;b_,gid,n0v;f,n9C;an,sol3@kL;!onom;eRkas,oPtMuL;gif,tak~ak;eM(zLuen;!`;maid;(t,pm[,sseL*ap;fo8;bilNdMt>L;!ib;öf;!laMsL;k+l,t0I;izos,nL;oitan;idö,p~g;ab,emonähp,iZoMuL;mm3;gWiLruen,yrbme;g/Ts(midRtL;aOidNkMn0Jome,_L;po8;if,)f0O;da,n3;nLr0V;!r0E*op;!&5EnKrL;eMhem;!#L;bü;aid,ohtPylop;f,gNmLru;~k,onL#t;!o8;iLrH;_;hp;h5iOo<,rL;eht,oL;f,nL;!ba,);+m,s[i+fDtLxHz`;po;iLkub,ol,äf;d.L*ur;!stL;$9;dYg=lXnWrOsanmyg,tn%<t,xa3zL;>g,osL;!a,),ohL;cysp;ePoL;g[ak,tL;auqä,~#tL;!rLxe;[D;pM*L;i+m;mi;%,ol3;ok7;.,emL;!iL;tlL;um;-@p,pL;mu~t,or*atak;=Muf~L;t(z;!li;di,rL;!ri;om,uef;oLrA;lg;c03it<,nRorpiz9ra*MseL;akfak,torg;!(O#deilgtim,sMtL;$il,u>;gL(3M;)*&l;g3Ot3Nwöl;aLil8G;lQrkL;!dot,eE(N#7GsLt$us;b/k,e3H(bLt52;#2;gnLv#n;ul;bM$sL;!llG(tr0;!]MzL;tilb;geiB;ePiLorab,u24;dM$sL;!dot;!]L*@f;ppünk;j,k;!b@2^0Fe0Bf6Q&lb,l06m05n02ot01#YsRtOzMßL;uf;lL#1W;oh;eim,$.f,k=aMpez9rLsor;ew,owdm/f;id;g)Q&PlNnL;oitoL;me;efL&trurG;&wz;!rk;rö2traw,zu/k;beif,lhef,tLue2;l52tiL;lBnk;_p,@;eL&ff3;bagba,dl4Yg_s,iLrhüb0seB*3;mä8;&k,ru2;eOhaw,lMoLuh5;hokla;af4oz;);d+6AgGiB;eNiMrL;uäs;nk;nh5;awnK%L;uj;an,cSorOp_mNuMäLürf;j,z;.;osi,ylop;!fL;!liJ(Lsn4Q;braf,dL;ah5;a1O/f1Mi0Alos,oh,sL;a08büh05du/f,~f,l02mm~g,n&t01rXtu`Luek;!dU$ohSl[tim*o,rQsOtLßorg;la,mMsLt>p;ew,o;as0;d<lsCeLklG;d)b;eLu;nDßC;!]Ltla,uen;ttim;rLüs;on;aNiw7oL;fLm;!ssan,ßan;b,h;snK;afLök;!dL;)rg;!dlib,#L;^L;uw;l,r;eNlL;gät,rhäj,tL;anom,($öw;l0OrMwL;!]2Xmu>f,#ttub,tmas;eig#(,flih,g0F$sif,k+2lhaz,mhur,n07okis~,r03sNtLuen,ßuR;sLtef;.0Vi0;g)ZingYlWnSrRsuOtL;$iMlL;ahD;ssC;lLn0;fnK$L;sfC;he4D;eMoL;itid.t;gEz#L;mh5;laL;fnK;&6;d+f6ls$ewba;eLh=;dLwh5;a,lib,+k;~;eL&2;braf,daNg9mulb,närt,tL;laf,s0ülb;/;ng;ur;az;if;aOeNlM<fL;mu;of6;is;rt6;ih;(;bOgL;),tL;iLra;ez;`37$sa,(tot;!ztL;or;fYlf,rb,wL;blI$sLllJ;!knV(Srutkur2sOtL;$MkaL;tn3;il;eNint$äd0(MrL;[la,he37;lliw,mmoknK;*i0;gMtL;rub0;>fC;`;d(s@t,giQ&P]OnKrhem,tL;hR#L;^L;uh;iv;rd,wz;nnHzL;!thL;ca;nRolaQraOulkL;!lam)M),tlL;a,ew;en;!kL;!trW;<;>NeM~0ujL;tulb;!r2tuI;!eUm@b,(N#tLsn1M;emLl1A;!olik;d)P$OlNtL;iEunL;im;iX];ow;kE*;es;rhOtL;nhezMrL;`)hL;rhL;aj;ei0Af09&ToSpmRra$sL;!nPrL;aIeL;bü,ssL;em;ah;(rt,u;ud;od;rM*kL;co2;!hVkcurd,l0LnUsQtNuMßulhL;-1;ab;$aMrLto09;ezn3;lh5;bu>Nixa8tL@h(kn.k;$=h1Z;rp;ru;enhüb,u;curMüL;rf;bba,ps;.2oY;$sLt;d+w;brüm,d09g05sOtL;$as,sLzt=rG;?L#L;#lla;&Nol,öbL;!#ttL;ib;l,wL;bW^Vkcü2lRraQsg<PttMztasL;ba,#;aMiL;rh5;lb;wz;ap,tkJ;eMhL;aw;^L$sL;üb;ub;uh5;güNäMöL;rd;rt;lf;a#gnXilWorHörBüL;mMrL;!p;!dRhePsL;nMtL;ma;?L;=;snrL;ef;ot;am;os;ezrLu;ek;üm;af,i13l11m/f0NnPrusOöL;lbLnh5;!uL;as;ba;i0E]07olb04#TuMäh1;?;rNsLw;%7;!);l%N),sL;&L;rk;uk;dOg>Mk+wzn%C;@;*L;op;limfQolllJröfL;löd6sL;f@L;krA;ev;#;.2;!$M+taL;lp;sa;dewz<Q$älOmütrMttü$sfp3;ok;[L;la;tlL;ak;wh5;lbNwhL;-0;%;!(braf;!dV$af,#TsOtL;lQrL;a,oL;d<2;klG(sNtL;iL_;ek$ilkrR;ew;ov;liL;[;lMnL;>;iw;iLoh;m,w;brZfrYg~XoSpQrbPziL;mMtkesD;+;#B;ps;yh;.,u2;*;n.O*i$sNzL;ih5;-;af;ap;!f;ep;om;$;eilVlSoR#PuOürtL;!rL;utL;an;at;d,h,pL;us;rg;ah,%L;!#ttodK;&;!),#L;^NllaL;zrJ;eh;ik",
     "MaleNoun": "true¦:!1:#$%&()*+./<=>?@[]^_`~:hc,re,ne,ie,ts,na,ir,er,ni,ro,rt,st,an,nu,ar,le,et,no,ra,eh,es;0:CG;1:CA;2:BZ;3:AJ;4:C5;5:BQ;6:BA;7:CD;8:CB;9:B5;A:92;B:CO;C:CM;D:BJ;aCWbualru,dCFe9Xf9Ug8B#89i86k7Yl7Im76n16o12r0Os01tLviv@,zEßuf;&Jloh1nFtalpE;!tk_m;aGiE;`Erp;!-0ZlrB;lg,rf,t;grhe,r85;dQfOiKk_mJnIorHsGuEz_;alt/w,h,mEnk,okalin;![h,?,tr7;],*uot,rud;ep,$ip;a4Forffa;!$pus;d+k,+(Ffo3l2VrEteppa;ovaf,ps;!=E;#8l2J;asEi(tor,ud;!%(r6;iFloF)rb,orx8_hE;[g%,r6;mh1;aY&wsAmXnNoKp>h1sCtEub;aHejG#Fi5Kkil3Fl2C%.21/pria,s]E;!mota;adr9*4;!wos;a(lAWnErla<%z,te;~,om;c_ppih,dFhtym,*,.pilif,rEssacip;+ot,tub;>/t,$f;aMeIiGn5Yoggaw,rE;ez^kEub;![o,otA;eEz30;#s$rheuf,r9;dFfahg7Wj,_,sn0(Ewo;ew,o;ah1eE;iDus;f,ri;e0Plif;ihttam,lta,mE;i3$b7;a2eJotI$h,uE;eElf;d)mm0lg^jz1Rn$vuog,ss2TtkE;aEeps.l3Z;!d+fe#;i^m,kejo3;b&r#s[guk,gJhIkcuHllGmmos,nFrhel,tEua#suz,vollup;av,up2B;hown5l[k;ek,üf;rd,z;col,~n$f;&z,nErubm7;if,uh;akBg.G*ottiv,kt@,lli2Mr(ac,tE;ama,e,to-E;lrB;!r;eK&J[kIoE;cab,ge,klab,ll*om,m97)bil,pCrGsFtEwk;!.lc;dl>od,kcaj,liw,$d);ebo,ht,uk;it_,sum;#srhaf,w;atipBb54d4J~ua2f4Ag3Ph3Iial,k3El33m2Zn2Vp2Ur2Ds1UtKweol9GzE;il82.3teaE;lpHsE;!nE;a,&E;!fpmB;!krC%idu2=&b_;a16e15#i$b14i10k0Vl0Uma4n0Go0Er09sKtGuaEz$a;bE^r(a;!uen;aGiE;n#sn5r#sE;!t/f;h1p;akfe*b,eYiF%id,oZrEulr9yla);ak,euf;#UlPmNnKrIvEybbol,z1R;itkaE$s8;!-Et[wmu;i^go,meE;lsom;#,or$t,uE;j,ot;oFummokE;!-xe;ga09pm0r#;alsi,+txeE;!=#8;aEiviz;izFnEt%mad?f;o0Wruoj;eps,osE;!g?j,l0T;_),=E;up;agGto3wE;!dE;eus,/n;!$ua<;agHeFoE;d)2/v;ag,pxeE;!%#)rb,zY;!r2C;a#,b/v,*pyz,lE;ip;aMeE;dGga,h@FitCmusn0.FrEsse$t.,z7K;ef8rukn0;tn0;isE^pse4Iu2;e@pEsid;!-F$(i.m,sE;e06^issimmok-ue,t8U;xe;dnHfe[,rGtE;%se@p8seE;to3;efeil,gime,(^med;am,].;ahsu7;af,eGil0F?p=#is6$amE;!t[w,zE;).f;psa,ti#E;_;deLlGrE;b,ovE;af;[tas;~se3sg?t&z;@sbe*t4)lp;a(LdHe4Hisa,moG^m,oFrkomedE;!&Dl7O(*#;rk;lpid,tA;id)kGlosE;!-Er1Esfur4t&z;?,su;!=fa#=%disea3;!-KdJe*(ud.,lHrGsE;dIeE;d?b;ab#>,emhenl&t;>oE;it>;eilgtim;-g,htlaew^mEue,xu[n4;moc;eR&rkMnJo66ruk,sEtolg4I;as.,eG.l,o%gFuE;ahlh0b,r;!d5t&z;o5SuEzo3;f,h1l#s4;aj,ej-n)melFizE;!t&l;[;&zHsFz%$E;fn0;g?$Et23;ig8;ilI;b,iFm>teE.#,o64<;iv;guEr;trE;op;eQoE$h,ue5K;i%s,sNtE;aKkFor,sEua;ap,evK;aGeE;rEs;!lu#s#oh;fE<;!okis*;itiE%s,si)g/;.;nEsefo3;~,ops;aGiE;gaEziffo;ssC;^i54t+k~=6V;!-(ew;a$t9eaGheol,&FnEomead,$5Py(r9;if,urb;$v=/,(;d,lp,mur;>,o^Fsi)E;g/,#Z;keo,<E;sa;av*,eNheu2iLlE;eGiwFubE;!t#a1V;!?;aFb+E;!%limat;fE(;!emh>sA?;]Emat;),tda2;@1R;aGcFil20nE$ut;ad6ih1;eur,orb;h$d&lk,wols;cGposo50tFu#srE;ed.k;ym;eG&r4oj28_FsnEuk;em;*tC^m;#=,*g;aVeNnMoHpeid,rGt&FueE;!hr9z%gA;lp;euj21om;bHloE;eF#ysp,ib,kE;eo;di,ht;!egaD;eurps,ilth2D;aH*kt[w,llokFrs5s,uE;lfsAz1P;!=E;ma;l#sG<E;fAi4$vE;![zn5;),/v;h-1NwE;%fiE(al;+2;ahLeIf*gnH&r(GpeoF$uw/v,uE;ah%br45eakuz;k,t;-azag,azag;a,&;ahGiFohE;!nhab;rb;!g1U;af,eVlUnGobEruk,uj;!rhe>,ßE;uf;eGukE;!%mrEssorg,tavi3;if;aM$id)mmok$LurgHztis/vE;!-E&trC;dEllatem-gi,usc;ps;!%(0sE;%ssFtE;&h$#is;iw6;bo;br9(E;mu,uz;`,ug;aEiDob,us;f,#sEl;!=&hd?s6;a(#ub,rE;~;eOrNuE;aFsn0tE;#i8rri;bJrE;![ipsHsGtE;!&zE[w,pla,=#>$mmos;!s+haj/v;%bel,sorg,tfa#=riw;!sg?ldn7;!=#>h&w;a,i#sdlib;ta,ulb;aKeGhFoE;hokla,op;a2u2;fGmmih,ssE;~,üE;lh1;föl,pa;!asLd)ksJed,giIht%znHnGrFuo$z,zE;*;en6;ak,idrB;ub;j,y;!s^itpuE;rr0;!=#*6;>g0cKiF)rh1rE;ap,iz4ob;+(HfizapFlEr%h,t)lta,ven_b;ohtB;!deE;us;!$g?h;or;+Fmmug$idE;@;b,#sfA;ipp],ok,sE;it,?w;at0TnNrFuzE;!);as,eFoegEubz.g;!sn7;bGojE;!-E;sn7;!dlF%E;dluh1lliw,tlo2;ef;aTeSiJodIuE;rpsFw#sE;!fA;!rE;ov,u;ez;lInnHpGrE;!ef]%E;um;oaix,_h1;`;ebe,gn*dn5hüDl1ItEuen%s00;hEpue7;ceE;ulf;d,m,p;fYgKhIij,lkn5rGsFwE;h,z;eg,i;!dErG;);!n0MrE;ov;!ba,#rQk06lhPmu,nIrEsAuz;eEhUov;beuFdeEt?;in;!z%rg;eI&E;!lG$dFsga<fA;ua;/;la;nru,sE;$ob;aw;ud;!mu,)FpE;me;!s+hFuE;en;aj;!sE;%Etrub6;id;ohnhab,pmur2/d%rhFurE;eb,);ad;b1Md?k,e1Kh17m>,n0Mp0KsEt_k=t*tn5;d>d_w0Ie0Dh08&03lupmi,o02rXsE;eIiGuf,üE;#s$beu,l#skE;ceur;morEr;pm0;apPoMuEzo3;f,#sJlE;fn5#sE;baEeb,nL;!f*FnhE;ol;at;!sedEuz;ot;(E;nEr9;emmasV;!gE;%;eHukE;![s#F%iE;tka;ew;iht,v;z)D;rGwE;eb,nE;ih;k,pE;!$#u@br9;cE+;eawGäwuz=eativitkE;udo3;rp;uz;*FoE;l$;!eimeF%%E;ih1;#;`1;lo2piE;lihp;eTheRiI.Fo(dlog,$E;(,zn0;s,wegE;!s%mhen$tE;?;at^fLeHmE;aFrE;];il;r9(Ew;!uE;ab;ev;al;az,oE;l,s;alpFg)f6ot;eg;!lE;aizos;>;cFeEuh1;ur;eurLiK%JsHus$vE;d)l&DmoE$it;ta;rf;iEom;f,t;om;+4r(ba;bn5psE;),$diw;&;ffBnh1t;uk;eFiE;el;a(ssJ*tebE;!sE;soGtE;aa2;(;rg;am;aPlEnS;aH`,ohE;nFtr4;eb;aGi8;r7v/IwE;!e,%g8ru,so,z_E;wh1;cs;+;ht;ah;iws,rE;gsg?krFn0;ok;iw;ru;idru#asmMkJpo,rim@BtFwazayE;im;euziFsa,tenC;ap;og;ak;#sF.yE;os;oj;ag",
-    "Adverb": "true¦:!1:#$%&()*+-./<=>?@[]:re,ie,hc,ni,uz,eb,os,ed,ne,eg,na,an,tim,nu,ua,la,ov,en;a2Xb2Qd2Le28g23%1Fi1El18m13n0Oo0Jpp<k,r09sLt2z1ß0;iw.,olb;/g,tort;eHfGg&d)>,%$lMiAmas9p?h16r7s1ug*u0Kzte0ßuw);j,l(;af,bles,+&m(,%3$m2n1#0uj;!r[,(,ßuä;$,*;!(;i21än0;m+,(;a#d,o0;d,f2;!e0U=;e1m0;*;w2z#0;d0&Z;!ej;>,*&;ahrhaw,o;n%e#gs?,t%a.>;d-M+&,gnLknVlA-7#dn5t1u0;ah1Ks14;ets,%2ro0;nrA#0;leiv;<,is./;a0*);!ow;b.0Xg0m<;i0rom;e,rbü;am5e1E$4@f0;n0s]$k,t7;e1r0;+/;be,dej,lTts);t-tßörg,wej;ad,e3%2r1t0;fo,s#;)a,hem;on;he,in,j;af/,id#lM;grin,hes(;a8e0h6[(,un;b4d3h1ih,mmi,n#f,p,t0ueh;$w,>=;e0sib,ti3;!j;eQ$l,/n$=;e1l0;es;il;gJwz;rp,s2t0;sXt0;],urb;!@,n)e,u0;a-g;<)],e6i3/d,o%s,r0un;e0[;f*&,g,ts.0;!r[;el1h]ho,rd0;!-0H;@;b5ge4%siwz&,mmas(,n&b,ss+#t3t1ß?0;!rd;>,sn0=;*Oug(;>;g&h,w;e0o;!*;$h2u0;ak,#de0;iw;ad,e0;gs&;am4e3how2$wr9@0;#0;bü;!%$lg;iv;$wz,nG;ot,sauq;i4o0?;d2n0;!n0;+;ej;elgHl0;d-EgD$rf,mCr9t4u3zrük,ß0;eil%s1äl0;/;!n5s?;];%isnSn1um0ztA;#v;e0/k);g0m2;$;e%is,h1üt0;<;aw;eZän;id1lof,ömow;!tzt0;el;!*,(;ew2in1/ls0;ib;ew;h0rO;crud;d7gat(5ha&Ni4j,l$w#l2nrB#dn*)sKs$w0tu6visulkK;l$t,#%i0sleipsiM;lgöm;tt0;im;n,wd-gB;!tu0;eh;ar3n0;al(#1urg0;(;ih;.;@b,n0;e1ur0;!gf4;g0%erpst-;ri;a3@h#0;n1ß0;?;&;gr1r0;[;);cric,iv,j,kr0rtxe,wte;iz",
+    "Adverb": "true¦:!1:#$%&()*+-./<=>?@[]^:hc,ie,re,ni,uz,eb,eg,ne,an,os,ed,na,tim,ua,ov,ad,la,nu,ei;0:2S;1:3F;a3Nb3Ed39e2Uf>r0g2N#20i1Zl1Sm1Kn0Xo0Spp-k,r0GsNt4(0z3ß2;iw*,olb;<g,t1P;eJfIg&d)],#$lPiCmasBp>h1Qr9s3ug.u0Tzte2ßuw);j,l(;af,bles,/&m(,#5$m4n3%2uj;!r?,(,ßuä;$,.;!(;i2Nän2;m1(;ar1o2;d,f4;!e1C=;e3m2;.;w4z%2;d2n$s;!ej;],.&;ahrhaw,o;n#e%gs>,t#a*];d+T/&,gQk&l,lE+A%dn8t4u2;a2s1O;h24r0;ets,#4$%b,ro2;nrD%2;l^v;-,er,is*<;a2.);!ow;b*1Gg3m-,ts2;/&m,gi+w,#öh,iD;i2rom;e,rbü;am7e1Z$6[f2;n2sen$k,tA;e3r2;/<;be,dej,l[,ts);t+tßörg,wej;@,e6#5r3t2;fo,s%;)a,h2;em;on;he,in,j;at=3ew00n2;af<,id%lT;!#-,r?;ba,grin,hes(;aCe3hA?2un,üf0;@,(;b7d6h3ih,mmi,n%f,p,t2ueh;$w,]=,äps;@,e3#-,r2sib,ti6;et&h,?;!j;^w,$l,n-$=;e3l2ür0;es;il;gSwz;s4t2w1A;s1t2;en,urb;![,n)e,u2;-*;aNeAi6n0o5r2un;e2?;f.&,g,ts*2;!r?;#s,v0;el4h3rd2;!+0W;@,enho;[;bCge9#siwz&,mmas(,n&8ss/6t3ß>2;!rd;n3sn2=;.Zug(;ih,u;%t2;];b,rd;g3w2;!s1;@,&h;e2o;!.;n)Rr0;/7$h5u2;ak,r2;@,/e2;iw;@,e2;gs&;%ß>,zt2;ort;am6e5how4$wr1[2;%2;bü;!#$lg;iv;#<m,$2nI;rd,wz;)0ot,sauq;-0i5o2rud0>;d3n2;!n1;ej;elgJl2;d+GgF$rf,mErBt6u5zrük,ß2;^l#s3äl2;<;!n7s>;en;#isnYn3um2ztC;%v;e2<k);ffoh,g2m4;$;e#is,h3üt2;-;aw;^z,än;id3lof,ömow;!tzt2;el;!.,(;ew5in4<l2;*at,s2;ib;ew;h2rV;crud;@;dBgat(9ha&Ti7j,l$w%l5nr4%dn.)sQs$w2tuAvisulkQ;l$t,%#i2sl^psiS;lgöm;*,?;tt2;im;n,w2;dn*D;!tu2;eh;ar5n2;al(%3urg2;(;ih;*;[b,n2;e3ur2;!gf8;g2#erpst+;ri;a7[h2;%3s1;/;n3ß2;>;&;gr3r2;?;);cric,iv,j,kr2rtxe,wte;iz",
     "Infinitive": "true¦:!1:#$%&()*+./<=>?@[]^_`~:ba,re,hc,eb,uz,bü,na,mu,ts,cs,ie,kc,ov,er,ni,eh,tn,ar,ei,ok,rt;0:13W;1:13J;2:141;3:149;4:138;5:0XJ;6:12B;7:13M;8:12V;9:10P;A:123;B:12Z;C:0Z7;D:11B;E:117;F:12U;G:11N;H:106;I:10I;J:134;K:10B;L:12E;M:13B;N:12Q;O:0V9;P:14D;e14Gi14Cle=iw]e149nQ;e9H<s,le4F$RutQ;!#,$0MMtug,ßorg;b42d3Ef38g2Uh2H<2Ek25l21m1Pn1Jp1Bs15t07uSvlup5woRz*p,ßQ;<0TKuä5ör100;dlabCpC;a00eRäsQ;!nA$);fXhVn$,tQ;&,r1sQ;!&,i6nSr1s0Z1(Q;!nQ;a,egM;a,egMih,rD;!/Q*;!#,f0h2$104;!#,&,nAr1;dShdlib,k0W8lRmQ~0S1s5;!n4r0SY(;!&,f0;!&,*,$),s0trF;flah0JK%0L<0Ikod,l0Gn0Fr0Es07tSuQüg6;eQäl$;al$,m;a01eZiWoUuTälbSö0ZGüQ;fQ%s12X;!#,h2$0Y7s0;!#,f0h2+,@h,t3;b0D4fI3m6;hBlQ.G;!hBr1;br1g027lRnk0HXwQzG;!eg,t;f,hBps0BE;alb@h,lk,m%sQuhJ5w;!#,$0TD;g$,lfQnL7r;!$Qt3;h+,z;aViTlopBOmah,uRäl,ülfQ;!n4(;%sQlpOm0CV;!th0VP(;eQnk;gIlk0EBm;#lk,r;am0XFeo$,ö$;e00Yiw04L`,umO;a5ekCifQo0FBuhB;!s119;!hRrQw$;br1ev;!/,f0$;el0S7iQü0S7;el$,~K;aUnops,om,sRuaQümalkC;m,nk;eQi0LKo0HMuea5äwI;bQor0YI;!f0mmil0S1r1s0u0KW;f0YDm;aWloVmUpSröJ8sQ;ak,iw,uQ;nk,är;alQ[Bilf,unh0X6äl0QM;kGp0QN;elp5ilk,ü.;h,.;h,k,t;_w,hobU<Tllek,nRpmelk,träg,uQö0RR;ag0TGegiz;i$0XQodQ;!f0$0YJsol;fr1lk0XTmegll126rhBt0V9;!guas;mQor.;aYeXiTul%sHHäRüQ;k5~$z;dQh,l6;!n0W5;%sSlRw,zQ;!th0UM;f,g,%0V0;!h2ro0PS;l6uk;j0Y4lkQ;!+,n0WYr1s0t2B;_psu058%sit,lQä8G;abA2ekRiQub,ä~,öb5;hB~;!n4r0QY;cTlöv6mi,nRop5$kKöQ;hr1mhB;a5e0GMiwz0BBuQä07J;bKlf0XV;alTeRolOuQ;lg,t;lQm;hBkI;f,k;!fRlQ;!%0UH$h,s0;!#,%Nk0GQ;cSeQ<r,änJ;anQiw;*,(*;ah08M&,iVo.,sTuQäf,öl0F9;wRärQ;!hi0KYn4r1s0;!&,$0VW;tQäK;iwzGälp;eSk,sQ;!#,n0R0$vQt3(G;!%9=ür,$KJ;ps00Ur0SC;a01eozr1gab0OTiYlXnSrQäw0QGöz5;äQüb0VM;!r1tot;^pJea0UCiTuRäQ;lr1whB;hBWlQ;!m0O4;lhBrr1;ip,of;eQt;.Qw5;!$0OU;lQmG;!#,&,+,nA$0VCs0;_TfSgnujt3<RpQuCäl7K;oOöt;!%9$;efp5iz0L5;h0PSlQ;!#,&,f0%9nA$),s0(00;ah,de0Ce08i07li05nXolOrUuQär,ökJür0S4;aSel%sRlQpFSr0GC;h07Qr1;!r1trF;%s0VTlp0OKz;eofIoQöfI;!&0Z4fQ;!#,f0%9=8nA$0RVu0O0;awVeTiSosRuw0LSäQülpC;!#,+,r1;#,s0;h0LPl,m5;a5l%sQ;!$hCS;!#,h2=8n4$Qs0(;h+,]u;b6%s0PZmQw;!#,(#;e0CTw063;fSiQlG;bJf,lgQ;!f0h2nA$0FJs0;!#,h2(#;hr1lf0UA;al05bX_fWlVo$UuRöQ;r0VN.AP;azQäs;!&,g7n0X8rQt3;e08O>0YI;!=0YSu0OF;a5i0SO;!#,ne09J;aRiQulb;b,lg;l067nk0FFsI;b4Ac04Xd3Lf3Dg2R%2Fk1Zm1Nn1Mp0Zs0Kt02v?f,zRß<Q;g,m0FB;nXruUtQ;emSiQorf,urb,ümr02T;k,psIrkQw;!llH;!$0PF;p0RRwQ;!nAr1tQ;ne,sD;akGiRuQät;mh0TWr;?1lb82;fütC%05i04näm6r03s02tRueQ;b0B3d;as0AVeWiUüQ;%sSrQ;!f0%Q$z;aw,rud;!#,f0h2s0;mQrd;!$049;bSuQz0RP;%sQr;#,(#;!#,h2n0PS$;ab,en,ruwDEär1örf;_v,ut,öm;?1t6;aQiw,uf;%s051ps5;af,_03%01irk,=äh0T3nZpYsTtär08ZuRän,ördQ;!f0$z;alF9dI?.,rg,w,äQ;rk0T0sJ;aSeRord0POuf,än,ül%sQ;!f0r1t3;f08TkKul%WC;mr1rQuq;!h2p01$]0LO;ak0OTi0B8ö.081;iQäh;p0T5w;ewQ<d;!#,n4r1s0;n,pIr0C7;a.0B_penho0BElötZVm01op,pSronEWsQu^g;aQil;h0XNr;aXiWoUukTäSüQ;nkQrES;!$0J3;p05r1;!#,n0P0r1s0t3;d5h,kQ.;!#,n0OYsol,t3;~,t;rOzG;aWeSurRüQ;d,~3;h055$);rR.Q;!#,<rf;!kQ*;!f0+;h,~Q;!$0NRsQ;!#,ßolb;!f0%oh;hä,nutr0MS;ad,i01MmTrum,uaSüQ;rkQt$tla;!&,$0TSt3;b,t0SX;aViSo~0LLuRüQ;l0PVmK.0BY;b5f0IXhBrg,t;b,hRwQ;!#,$h+;!/5*;g5r5sQ.;!f0nAr1;a04c00eJnW`5rUuaRäQöpK;h,m,r;gR%sQ;!f0%oh,r1;!rHu0D8;eQiz0QTot,ön0MI;f,w;?psIiSuQ;dQfJhBm;!#,%9r1;p,w0PR;aw,iwRuQörb04Zü.0BG;hBr;!#,n4r1s0]eQ(#;!$0WV(0WU;kIt0S0;aZ[0AQiXro09MsTuSäQör;f06ElQ;!&,*,(;^.,[0SX;^,tRuQ;am,k,n,t;aw,äQ;h5t;eQp,.;m%s0MYr.;kVB.Q;!f0*,t3;a09e02gumBLiKnWoVrUuTöv,üQ;bRlQrpB1z;f0F8kC;!f0$0HDs0t09S;kCäCR;i2Xo,ug,ön;m,og;aUeuq,iSuk,äRüQ;lk5z;g,l%s0A5m6rd;lk051rQt,z+;!k,n0WX;!h,m;iRkClf0OJr,sQ(;!&,h2+,r1;psSrQs0HKwO;!#,n4r1tQ(;ne,s;!#,rQt3;ediw,>;h0AFnQ;!f0n0MUr1.D(;a0E9eWfU<wz036pTrüw,uQät5;a%sRetr1ä~Q;!#,&,n4;!g7s0(;ig,ö~;a.,[BirGum,ölCüQ;b,nh0QDs;i.,w%s0Q9;a0Dd0Be07m?f,nXoWuRäf0BGöQ;lb,~5;d,n,rQsI;psRtQ;!#,n4s;!rQsu0VM;&ü,o0JA;j,m0JHr7L;aTeSiw%sRog,ät5üQ;b,z;!#,h2*,rUR;p0PXub;bJhSwQ;!#,fa0A7+Q*,r1.ul,(+;!^t;!#,c0O8&0RFnR$QsZ1u0SLßE;d0JOv;eg00W<;iQr1w;f,sQ;!&,+Q*,$z,s0(*;!sg*wz;apJuQ;b01CmhB;!r,t;a05b02e00oYrWuUäTöSüQ;d,k,rQ;ev,g0J4;mDNpJ;s0UAwhB;jQod;!&,%oh,$0UD(;e0K5iwQuk42;!f0m0HYzO;hQnkC;!#,t082;hs0iwz,nQ;!&,k,n4r1;aRirQur;!d5f0k;rJGs,w016;gOkr1nG;b0P6cric6d0LZf0I0g09Xh02Ui02LkZYlWDmTAnR2pQArBXs9Ht46u3Fv3Dx39z0MßQäs0I8;a0J_07<Vo.Tuf,ölSüQ;bQrgIs5;!#,n4r1;bt3fK;!#,d0R0f0g7h2=8+,n0LArQs0(;e0AG>0T3;b00hYlXm%sVrRw%sQ;!n0L7r1;!#0T0f0g7%0QGi0O4=8+,nR$Qs0P9t0GF;d_n,]0HFv,z;a,emPiQ;e0IGh;!f0g7%9+,nQ$z,(;a0B0i0SB;f6h01Cps;!/0LAr1tQ;ug;!#,f0h2i0NVn0KX$0Q8s0SB.D(;gZ%sVlRnMpsOrQ;dr1ps09U;fR%sQ;!#,&,f0g7n0OX$0HYs0t3(,zruk;!#0SMfu0TYg7h0AGi0O5=8+,nSP$Qs0(;),]CAv,z;!#0SK&,f0h2i0O3lhDn0FRrRsQ(;ol,ua07C;eQ>0SI;!d_n,]0GXuq,v,z;!#,&,f0%9llH+,n0RV$Qs0trF(;!),t@h,v;mQps;!*,tum;_2BfuesO%26<23l1Tn1Ir16tTuQälf0LZ;an0FEd,eQänh0OM;nh0OLrkQ;!f0h2nA;a0Ye0Fi05oYuUäSüQ;%s05KnI.Q;!#,f0r0IK;!%sQ;!#,g7C%oh,n4$06Rtr7;m%s0BYnSpR.Q;!=8th0LV(;!#,f0kMA*,r1s0RL;!#,&0OOs0u0QL;k092lTm021rQ;!aRp,tQ;!#,s;mhB;g0KCkQ;!nQ;^,ih;bi.,h0KJlXnWpsVrTsQw%s3Z;!ad,#,e6Jf0%Ni&0RXnQrHs0.D(;a,emPiQ;e,r0QR;!n4psQ;!#,&,f0llHm0G3nAr1s0R7;!*,$),(;%sK;bQf,h1H;!#,f0*;a%s07f0N5h0NWlr1n0BDp5sSuQw0SM;hBn,.Q;!r0HU;!#0RFe02f0QZg01%02W<0RR=8+,n00rUs02FtT(Q;!ad,#0RE%R+,nQ$dn0P5s0trF;a,e02Hi0QT;<lg,rud;h0L4rFsD;eQ>;!bTdSh0QN]uQv0NWz;!rQ;!ad,[;_n,iw,n0OX;eu,ü0NS;a0Q5e0OHi0QK;ew0KQne;bQd0EQ;!d*0SN+;r0HEu0FX;lpSmh0HFp5rQw%s00O;!kQ;!#,f0g7n0IS$0OEs0;!#,f0$z,sol;a00eWiz6uf,äw%sVüQ;kYS.Qw;!#,&,%9i0FY+,nSrQs0S4trF(;eQo0FT;),]AG;e0O3i08U;!nA;hSmRuQ;k5.;!hZ4s0;!/5;h,nk,uq;aVeSuRäQüm;g$,lg,rk,whB;hr1rg;ag$,d?k,lRrgQ;!#,&,nAr6Ks0u0P0;hBuaf;%sTlfpSrRtQ;!#,h2m0ESnArHsCtE;!f5*;!&,f0+,nAr1s0trF;!r1(;aWeTif01RoRäwQüs;!#,+,trF;b,hQ;!#,s0t3;awRm%sQ;!#,g7h2nXH$0NKs0;#,$beu,(#;b,f,nhBsRwQ;!f0s0;!n4$0NGs0;bGgChRrQ;!f0*,psG$),s0;!&,h2nA$0LR(*;uRäQ;!rk;ajRj,lhQ;/O;!f0(;~,s;aR[5iQob04UübC;fJm;fQl?;!*,(;alk0JT_hKrQ;a0FGen013uk;aYeRtr1äQ;k0OMlbW9;%sVlbW8rQ;&,fTtQ;&,n0GIsQ;!&,n4$Qs0;]u,v,z;!$,tE;!b0QG=8;b05dr1hYkVlUrRsPAtQ;!#,f0s0AQ;!b0EKf0*,tQ;!&,*,$vQssE(001ßE;!*,(*;fGkI;!h2rQ;eQ>;t@h,z;!#,/R&,f0h2i0K5+,nQ$0CNs0LA(;a,e0C8i0OG;!#,&,f0g7%N=8+,nSrQsZZ(J;eQo0OK;)0IKh0M8;a,iQ;?d,h;!#,&,f0%9+,n0L4rVCs0(Q;!#,f0+,s0;a4Te4Df41h39i2Hk2Gl1Pmae0HMn1Oo1Lpuah0AKr1As0Lt05uVxet,zr0PXäUöSüQ;gr1hVWrbQtKw;!n0NFs0;lQr0P9tG;!f,nAr1trah,(;j,p0IVr0M1;alYeWlTmSps,t,äQ;hT9lQ;!nAs0;!*,r1(ZD;bRfQ;!h2$);!%Nr1s0;bYDdQ;!&,+,n0N3s0;!#,+,*,r1s0;a02eZiVoTup,älSüQ;%sQr$z;!f0g7%9+,nODr1s0(;g,p;%s#,lp,mKps5rQ;!%0IFn0Q6s0t;bRkQ;!n0G0r1;!#,lhD$Qs0;!h0NH=8v;bRf4LkQr,u%ss0w5;!n0G7r1sol;!f0+,n4;g6%s080m$,.Q;!#,eVQ$Qs0u0MJ;!kBWr0PU;a0Be09i05n04o01rXuVäUörSüQ;lMrQwr1;!bC0&,f0%9+,n4s0t3(;!tQ;!g00Lr1;!#,m;af,hCpCrQ;f,k$0JKp;&,ofSuRüQ;b0ORd;d5w5;!f0h2;kRp,rQ;!ft3h2n4pYDr1t3;!h2r1s0;ud0CVüd5;eQl0EFmLMnKrfI;lQrd$;!#,rhQ;eawMäwM;pr1tQur+;!h2*;f,h,lRot,r0J3tQ;!#,*,$027;!&,f0*,$),s0t3(*;aWewUiwIoSuRähQ;!#,f0*,$0CHs0t3;gJps;!h,wQ;rüf6t*09T;!#,&Qf0+,r1s0t3;!$7O;!kSs0tRwQ;!#,f0$0JM(#;ne,s023;!#,%9;lCmoLnQob0IP;&,kQ;!f0n4r1;ak0NHirps,$K;aReQäk$;g0NFh0J2z;f0DhUk$,psTr1.Qw5;egRnQ;^1ur1;!+,s0tE;!#,f0$z,(#;!#,/07dD8e03f0g7%02<rf,=8m01nWppank,rUs0M5tS(Qzruk,ßam;!#,f0%aw,k0NKnQsu0NW.D;a,effo,<,rD;iQne0JXsD;?6m;eQ>,üfad;!buas,d_n,h,=8r0OC]u,(0NUv;a,eSiQrD;eQh;!b;ffo,gQmP;egT9n0F9;<hMraw;aw,oh,rud;bQn@;!ad,bKNf0gir),i6=8+,nArQ(i6;eQ>;),ih;!#,%<lg,=8lellCU+,nAr1s0u0B0;!n0O1t3;a8Wnup,ra00G;as6eQ;bra08l03rQw0KJ;!b00&Zf0%W=8+,nUrSs0tQ(;rFsQ;!#,&,$z;[Q>;+,n4;a,<Q;!@h,r;rud,sQ;&,h2n4$Q;b0K3]u;!f0%9rH(0J3;!a,$Qs0u0K8;]u,vRS;!#,eTgRlhD+,nA$Q(K;),h,ti7v;!#,&Q$07Qs0t3;!=8m<h,@h,$h;g,rri;!#,&,f0%W+,nVrTsStR(CzrQ;a051uk;im,ot;ol0AXua0LD;eQo0JV;!),ti7v;e0INi0KQ;an,oh,r034;^d5cQ;a08e05iVrüfIuSä,üQ;lf,zQ;!%oh,n0MH$);b0GXeQlfGrfIwC;f0DKlQ;!#,&,f0h2m<h,nAro0A3s0;dY&,%sXlUn0HTrQs,wMzr1;!#,eSf0n0IIrQs0t3(0GT;eQo0JI;!h,]u,v;b,d08L;!#,&09RfQs0;pQua;!i6r1;!&,f0+;!#,%9+,*,r1;a,fRh,lfQnk;!h2n0CLr1;!h2*,r1s0;!bo6&,gW%Vl%sUmTnSp5rQssEtug6ßE;e09YfQtI;!$0GHt3;hi7r0CS;hBt3;!#,@h,s0zVG;oh,s;@rM;aXeViSuRär0MBülQ;!&,h2s0t3;d5h0AU;gRl,rQ.UF;dGh052;!*,r1t3;^0M5hQ;!#,n0GJ.D;hQr23sVR;!/Q&,*,r1;dnukCtriwQ;!#,&,$,ßE;b03ewt?,iYnkXot,pmo~C~Q;!#,eW5f0g7h2i6=0KEnVrSs0GCtR(Qzruk;#,f0n0HK;<rb,ot,sD;eQ>;)ODd_n,]u,v,zQ;!$uk;a,eUKi0JD;!h2r1;bSmQn0DV;!nA$vQ;!$t09H;!eg,f0liD*,rQs0(*;ad,eYE;!#,d0HM%9*,rQ;eZO>;kse@l@,rQw;!bUeQ<hJN*,$08YssE(GßE;b,gQ;!%9nRrQ;ed01M;emPih;!a,f0h2*,$0FDs0;a21b0AJe1T%aw1Si1Gk1Al19m16n14o10p0Xr0WsYtol,uSworb,ärf,öQüd;d,lQ;!#,f0%9n4$,s0FO;aRelQmhB;%sQ4;hIlUVpYHrRsQz0EZ;!#,h2$05I;bQg,k;!#,f0h2$hn4sol;a0BeViTo.,uSänRüQ;kGm;!n4t3;%s(6lfn03C;eQm5p05Uw;mhBr+;!#,f0g04%NiYllHmXrRs0tEuQ;b5rg;eUfSpQ.;!#,h2<rf,n0F9$Qs0;!z;!#,f0g7h2lhak,nQ$X2s0.D;a,<0CJ;),t@h;!#,%Ni6*,r1s0(;hUlQnMrps;fS%sQ;!#,&,n0F1$082s0(Q;#,*,s0;#,n4(;/$;ew,r1;f00h,lSpQr0FK;!#,f0nQr1(*;a,emP<0C7;!ad,bW&,f0g7%N<V=8nS$Rs0ESt05Y(Q;!n4$04P(;!b0GVd_n,]UCv;a5eRiQ;eT0h;b<lb,d0IMffo,gnäh,hM=ilb,llaf,mP;brHrf;!a,#,$07N;!#,&,f0%9+,n0EL$UK(;ap,om;aR_p,iQlür,+lpXEo3Y;gKnkT6;j,nkG~,t;dKkSlQt;!mraWIrQs0u0GQ;ev,haWK;b_l;^fLGiQ;rgJzr1;?bRiQub;b,[K;!#,*,r1s0;ahOühC;cS`,rQ;oQum0IJ;kr1;ank0BTelkIiRuQ;lg,m,rd;nk,~C;aW6eQ;!lgZps0IDrUsol,t3wQ;!#,&,f0%9=8n0F6rRs0th0BH(Q;!%9@h,rHs0;eQ>;!b0FZ]u,v0E8;!#,e029%NkTm<h,n0F2pS$Qs0t05N;hQti7v;+,$ih;!giles,*;!c8+,n4;!f0n4t3;!&,f0%9nPN$06Ps0;iWlSnMolQp,wr1;!#,f0s0(Q;#,f0n4s0;!#,f0%NnRr0D4s0.D(Q;#,%9;a,eQ<0AV;gMmP;k$Clf,mr1n;gr1lRrQ;!gGh2sol;bQgH3;!#,f0g7h2+,nA$08Cs0trF;aDYe1Kh0Iom0Hr04ups,ä01öUüQ;hBkSn%sRpsQ;!f0%9r1;!#,f0n08Tr1(;!idep;hTpme,tRw%sQ;!#,&Oi060n4r1;&,sQ;!$z,t3;!#,egRf0h2+,n0FH$QtE(,zRP;!),h,v;!nYO$h04J(;bMg065lkQwhB;!#,f0$Q;!tiQZv;aYeViSoUNuQödC;g,m,nQs,z;hBk;!&,%sRHlk,$RwQ;%sL6r1t3;h+,v;psRzQ;!r1t06M;!#,f0n089r1s0(;b,hRk,nQ.NO;!k,r1;!/Q&,r01K;!n085r1s0;hBur;a0Ie07ob05ä03üQ;bMfRrQ;!#,&,f0h2+,nA$QC;!#,?Zf0FPg7h2i05W=8llHmYnWrRs0FPt06C(Q;!k0H4;eQ>;bSh0FGtQv;i7nQ;u@h;eu,üUS;a,eQiY2;ge0DBmPrRW;<h,u$h;ri;jr1n0GEwQ;!eNLr1trF;!%NnQr011s0;a,iYS;!aZbt3&,gYkVlIm5r1sr1t3uRw0GEzQ;!f0r1;fQrI;!#,h2nArHs0(Q;#,h2i04RnQr0AGsu0GYtrF;a$h,emP<;!#,&,g7=0FVmYFn07FrRs0(Q;!k0GJ+;e0EQ>0FI;!&O;n$,wM;bOfRwQ;!&Or1;! d^,#,d^,&,f0g058%0EGi0AW=0FO+0FDnVrSsRtQ;im,sD;träw#,ua;eQ>;!)0DBdiw,hQti7v;+,rXR;a,ePUi0FC>ad;alkSVeC2%sC1iWoUuRw%sQ;&,$;hBps,qQ;h2$Q;),]u;hQ.0AO;!eg*,f0*,(O;bBKcBHdAP?k,fAJgA7h9Vi9Tk9Nl8Sm86n6Yp6Pr5Rs2Zt17u12v0Vwotät,x0Uyo~koOzQ;!a0Re0QiZlo.,nVoU$TsStaBIudQziks;bQe8C@,o25;a,o;iAAua;v,xe;d,voL;aReQuned;$ffidCtop;lib,@fQ.id;!?,rH;d0FfZjXlUnu51ps@,sTtQ;kaLsQ;emod,ongQ;aid,oL;um;bup,pQ;mQxe;i,`Q0;@,orpQ;!@XG;iR@Q;!sed;dom,lauq02+01nZrYsXtSzQ;anQeps;ed,t3;^Tk?,nRrom,sQ;uj,ymPR;auq,eQ;di,ht0;!g;laf,salk;olg,t2X;oQu;b,s$p;h,m;!#,sid;#,@;pat,s;lp9VpQ;^.02Qs;at,ed@,if;iTloSoR$sQ;!bo,?;moLn?;s#,v@;sn7XtQ;kQluk,om;a,ejbo;#tP5d^g,kave,rStQ;a.,i.Qkulf,n0M;bus,n`;e,gn`,.nQ;i,`8N;a1Ee1Afah@,i15k10l0Yma,n0Ko0Jp0Ir0Ds03tWuQä~rop,übed;kTlSmRpQrk?;ed,ma;!$p;as,o091;exe,sidQ;!h2*,s0;aUeRiQol0P;mo,rf,uq;kRlQ;eks,pm`;ite,`,rap;bQhB;^,ed;!aXeUiSopRujQ;!da,ed;!m`;sQxe;?,sa;f6VtRv@Q;!lhD;!oLta;g,rQ;]`;auqG5eSoQ;kse,pQs08L;!ed,mi,pa,s*~Gxe;bup,sQv56;ed,sid;ezka;#s,d,n,r,uq,v;a02eSoQ;mQr80;!#,e5Z;iro,mSr,sQtap,uq?f;#,eaLäQ;rp7M;al,eTgSiRm`,uQ;gra,kod,r0E1;lT$pxe;es,ip;d,lRrkQz;ed,@;pm`;h,lps5Nrag;ahpsa,uQ;patak,s37;aTeRidN0nupQ;!r6Duka;ffa,joLlQn*,ps?;es,f78;lG~,t3N;deSfoLli#h76mi2Gpsoh,rRzQ;!?,i015;eme,f,ri;m,rkQ;ed,ka,sid;lif,rQ;kes,pQ;pa,$t@Q;!lhD+,ßE;dQkalp,mrFt85;!%9kQrH;cürMK;a2Egub,i01lup,neZoYruk,sRua8SylaQüma;id,*,rap,tak;aUeRia#,uQ;ah,kF;rQzoL;dQet@,p;!a;k034lk7Hm,p,rQ;g,t;d00Bp;dn`,pm`00Az6K;up;d1Zgol1Wh1Ul0Um0Sn0Ho0Gpyt,r06tRvQzäLäporue;!a,orpmi;aVeTiSn[t0oQroma;kr9npyh,rQ;e,uen;lopMRrk;#hpla,h]ys,op,rQ;kn`,o34;mRrkoQviL;med,rüb;^d,eTgSilk52mel,oQ;iQlpid,ra,tuaML;di,xa;i.,od;hQlboL.ys;/,tQ;!am6W;aTetk^a%,f,oRtQutainE;kele;getak,r$t,tQ;om,ua;dilos,lS$til,tQ;eloLilimQ;!e45t3;l&Rop,uQ;käs,pop;at;$h,ttM;aVegomoh,%etM4nToS$RumQ;mi;dom,t^f;bracM1i,l`,mrah,*k,rht@,zo;^QüR3;yt;bru,groTkRmQtob;rMuh;i$QlabLW;ma;!?,h2+;aQelop,ota;lsi,nyd;a01iWlToQ;bRhQponomLQ;`laLPtak;^ap,mys;atReQ;m^ak,tagab;emLLsirk;bS$.,tQ;sQu;!%oh;a.,isnQom;es;e0Cge0B%4Ii07k05m02nVrStRutQ;ir,ka;ipak,ne+r0BGot;eRom5StQutanLC;nez5Ruen;bilLAdöf,nMtil;aVgis,imUoQr3Yu03;iQs$p;ssefoLtQ;aQknuf,ome;n,r;irk,on;b,k;iRroQ;fL1n;n35zed;iQla,ol;d^,xel;nol`,rSzQ;eps,os4I$Q;mm`;etam,.ud@;!l;di,r;/itDtapmQ;ys;aRoQ;edi,ib;id,tak;amon,oRradQ;*.;htem,i$p;b,lg,rQt*hp;!#,hpQs0;^ap;a0Kd0Je09f08g07i04oYrukXtVuQüp;as0Ugi4Bj,kCtQ;aSkQ;af,ur.Q;!?,+;n?,s;lif@,nez0CsQ;ig?,nomed,u1K;?,n`;#lUf$p,ked,lTmSnRtkQ;el,od;gi,oh;em,ram;f,pxe;!e,l`;psnRuqQ;?,ka;i,`;et@,im;!#,eg,h2nAs0(;dXfVgUlot,mSneg3IpQs@,tla;met,oQsoL;!n4`;+n,o11unQ;!?,h2;!gus;?,fQn`,s1L;id,o;om,öfQ;!n`;auq,yh;k,lked,pQtC;!eQm`,äL;r,s;aW?k,izTlaks,mS`RpQu3Süd;^f,olagI0urgWO;!otF;ac,u2D;?,itRnQ;ame,`;*,rap;k,rQ;[t;a0Ue0Tg0Si0En0DoTrQuprah;ag,eQo.,uf;sak,tQ;la,@,sn`;feletGiYmX*k,pTtQ;eQ@,rak;bQd;!n4s0(;ed,mRpo,sQxe;idWQ*~;aQi,`ML;hBr,t;!rah;psCsXtQ;aViTkQrop,ul>?;^f,efRnQua;as,ufWJ;n`,rR;dn`,sop,tQ;ep;r,.;neRsim34uQ;f,llised;mid,p;is,o#;^t,bm`,d01f00lZmUrTtRur,zQ;saf,ullah;^g,sedäLuQ;lgga;am,u;aTiSoR$t2VuQ;lli;d,n;le,rksid;l,]`;!ked;ed,f^;!roQ;!`;a.,is?;g,moLvr0Uzs@;kU5lQno,p,s;f,pQ;!xe;a08%s07i02mZolpid,rTuRäLüQ;frap,s?,.`;hxe,sQ;bus,n`5;ala,ifUoQ;fQn;!eRinu,@,sQ;*~;d,r;!fa,n`;^gorpRuQ;g,s;!+,n4rH;nTrpStQxam,zed;igQpo;el;ed,m`HL;a,im;!#,&,llHn03Ir1s0;ffid,lQslabK;b,kQ;?,ka,oL;a0Fb0Ee0Di0Ckyz?,l06o02r1uQ;dom1Ug00kXmTpStQ;^g,ipak0ZsQ;op;i*m;iSrofRukQ;!ka;!rHs0;s,.;aje,eps5itRlak5NrQ;iz;ra,sM;?,nG9;med,pQsi;!^txe,f0kRrQuOZ;et@;*lb;a071eSiRoQun*;kotoLr]`UU;rb,zso;bRdQppa,trak1Bud,zrap;om;at,?;buj,foLmissa,pm`;rr`;ate0Cöm;dnThRkse15sQ;an,g*rd;cQ@;suap;^;cSirak,*Rram,sQ;am0Zir,ürb;lf,rf;aQolb;l,tQ;ta;rav,zosQ;sa;^t00cWpQ;^gQ+i~,osoliT;^ap,oQ;e0EilbStQ;oQrak;hp;ib;or,sQ;ak,*~,ramRtuk,utQ;!?;!#,f0h2i002=8nA$05Rsol,trF;bZn`,xe;!a00eZiUlume,nRuQ;fir]ez,jn`;aQif,uf;rQt;!ra,s0;fSlRrQ;id,r`,t@;fn`;fQäL;us;led,n,r;!?KTg3poL;^gRfaQoh;rhB.C;^ap,oQ;eQtF;roQ;%;a0Dda,eprot,i08nZoWraUuRälQ;!p;alpRlQ.K;kko;pa;bmoQt?;b,l;cRlpZmm`Q;ka;!ed;aVeSoRufQ;!?,fZ;lb,s;psRtQ;!@;!us;gaD0kRmm`GpQ;xe;!s;d*k,lSsQuqil,xo,zed;?,sQ;id;l`,oQ;sn`;kirrab5rQ;!gQs0t;!eQ;d,w;aR*QrF;lab,va;lped;aXihWlah,mUorpTrQ;ab,osRu.Q;am;#,da,?;!f0h2*,s0;alf,oQ;lp;oLxe;ll`,.%Q;ub;!#,&,g7lhak,n4$z,s0trF;hr1l0Zt;aSbnRg,%sS4lkOpsQ;!#,f0nZ1$,s0uab;effo,iMG;hE8p;_p,lü.0Fm0Bod,pSuRyQ;ks;h,p;a01eYiUoRuQ;lf,pEV;f,hB6lRpOtQ;!sG;f,k5;d,kSlfY9nABrRtQw;!#,*,r1sK;!.;!+,$)7I;l%sQn,.G;!#,%NiRG@02G$QtQE;h01Ov;k02XlUnSp,rRtQw%sR4;!$H6;&,t;%sQkr1;!#,f0g7n4$),s0(;!hBkQ$)VR;!f0%oh,=8+,n042(;alhAKuQ;lkRpQ;!#,f0nAs0;!$ZGt3;!f0+,n4rHs0;ip;a1VbeKdro1R_d1Qff1Pg1Lh10i0V=o~0Umm`lNGn08o05ppaw,rWuTäSöQüFR;f,lk,pr1rk,tQ;!#,%9mQA*,$);~;aQ?.,äzAJ;rCLsQ.UZ;!opC;aWeQopsJutZ4ötJüz029;ft3kUlQ;! neS%9+,nR$QYs0tE(Q;ad,neR;a,eQ<;nnek;!s0t3;g+,tD1wQ;!rMQt3;h9YlRrhtCZtQ;&QA$vQV;c,k;a09e00iSos,öQüd5;g5kQ;!rüfad;g6pUrTsSwegQ;!bQ=01Kr036uR7;a,_l;!&,%9$,t3;!eg,$YNt3;!sQ;!f0$Q;),ti7;kWlf,nVog,p5rQuds0;!bT%004iQS+,nYJ$Ssol,tQ;!#,f0h2rQsol;ez,of;),]PEv;!#,f0g7h2nA$IAs0t3;!&Q5$;!&K$Qs0;!#,*,r02R(Jv;b5mKUpsQ;!#,&,+,nX2rWMs0t3;!#,nSMr1s0;eQmr1;%sSlJnr1r1tRwQ;!&,%9s0;st3;!&,f0h2*,$ZA;a08c03eXoUäTöQüs5;f,hr1lRrd,sPY.IwQ;egJMgra,r1t3;!k;g,w011;lLSwQ;!#,eQi6nAr1;b,n@;aw$,dUlToRsQ;!iPH=8$GBtrF;sr1wQ;eg,r1;!#,f0=8*,(#;!$),s0uYT;?T<zQ;!#,&,f0%N+,nQrU9s0;a,egM<,nQ;ek;!#,&PJf0%Z6+,nWDrF6s0tE(AX;!bJmQ$,sGzPG;!nA$;eR<Quel5;!*,$SRt3(J;gLQrQsRK;!b019h2n4r1s0;awL8eo00Gö00G;!#,&,%oh,*,r1s0(;!#,i6nRrQ(;eEG>;a,&Q<;en;lpQwhB;!n4r1;a2Qdiw,e2Nh25i20l1Xm0Io0Hr05ta04uUäSör.Q;!#,h2iOS=8nQ$),s0t3(;emPiZ2;%sQrg5;!dBN;aYeaVäQ;bO%sG5rRsQzVW;!+,n4r1;!#,f0g7+,nRBr016s0tQ;!rQs0;eOPof;rQsr1;n4t,(Q;n4s0;lfpJ$bJ;!&,f0h2n4s0;a00iZoXuw,äSütQ;!f0sQ;!h2nArHsol,trF;l,wQ;!f0%R*,rQs0;e,>;rud,sQ;!+,rHs0;fQn;!#,h2+,rK8;f,%sRM;b$,+,r1;ob,~T4;a0Ze0Ti0H`WuVäQürk5;dTkSlQ;f,%sQ;!#,f0*,s0;!#,f0%W7=8s0;!#,f0n4;dr1mr1rb8RtSX;!#,e05f0g9T%Ni&W3=8mHJn00rUsTtS(Q;!ad,%9kZNnQsuZZ;aAMe9Qih;hSEne,rF;ol,träwrHuaYK;alk,eR>Q;!$h,(;),d_w,hStQv;i7nQ;ihad,uYF;!ad,$ih;aSeRiQ>ad;e16h;d*h#,geVPmP;!rQ;d,>;bQd*.(,h9;!#,f0gH3h2<rf,=8$Ssol,tR(QzKZ;!<rf;im,tolf;),d_w,h;lZ~5.Vw%sQ;!%N<rf,=8nRr1tQ;rFsurb;a,iQ;e,fled,hQ;!pled;!#,&S%NQi6+,nR$TS(Q;!#,+,(;a,emP<MQ;!tE(tE;gQkYD;!f0r1s0;adUh9AlR.7Tw%sQ;!f0*,$),s0;hBkQ;!#,&,n4$Q.D;t72v;n4uMJ;dr1lSrR.Q;!#,*,$h,t3;!h61n4;fQ%RQ;!f0t3;aRifQ;!#,%9r1tE;m$z,uq5;eQm5;kSlQrMO;!f0%sQnPHr1;!n4r1s0t3;!f0r>X9s0;a05enRäQürMO;l,z;!b01d*h00&Zf0gewUL%W9<rf,=XHlYmXnWrUsTtS(Q;!#,f9Ol<t,nUNrQsuYH;haw,>;im,ne,rFsD;poh,ua;eQhaw,>;bVEh,tWDv;aXEeUCiWF;<h,+rk;am,&ü,<t;!iSFn&K5;$);a,_lrQ;>,üf;!%9lXCnQrLI;gaHD@GH;izRrcKuq&Q;!*,$h;!eg;rkEAsQ;!&,g*R7nD7;a38c37e2Zh28i1Vl07o03r02uUäTöRüpsQ;!#,g7%VN*,rMYs0;!nQrg;!<;hO1uqDK;aVeT%sSof,pQ;!sQ;!#,f0=8+,rH;!+,n4s0;bQhTR;!$TSs0;fQAj,m,rQ;g5k;ep,iuq5;hQpLG;!#,f0g7%NiOM=WHm<h,nA$Rs0(Q;%9kX5n4;!),d_LBhVI;a0Ve00iYoVuUäfCüQ;fShRnkQrbJ;!nY0$z;!+,n4r1t3;!#,f0%9llH+,nA$ORs0;lKn,r.;mhBrQs,t,w,z5;!#,fVGg7=8nS6$Qs0t,(;),]KB;%,k,rQ.G;!dKg;aSUb,d0Jh0In%s0Hp0Grp5seg0F.UuRwQ;!hCT;f5OqQ;!f0rQ;&ü,>VO;!#,&09f07g05%74<rf,=8mVWn03rVsV7tU(Qßolb;!#,f0+,nNHrRsV6tQ;i5XsD;ad,[Q>;!cWrXG;i5Ulak,ne,ot,sD;aWeQ>VN;!)UhRtQv;%eBKnu;!cR$Q;d_w,ih;is;!n7P;d,lk;a0EeQiVE;dVGgeSMmP;ew,itQ;hIIrD;rQuaOS;ahB;!#,%9@UJrKV;!i6(OP;!#,t3;!f0%oh,=8rDBtrF;!/QMf0$;!n4$z;bK9fXhVl,nSrQwLW;kJpQ;!#,f0=8nN1;%sRkQ;!#,$SA(;!#,f0+,*,(;!/Q%9$DQ;!&,h2=8ne5U$;!#,e2HfU9g7%31=V0mXnVrRsQtKW(OßE;sEua;eQ>;)Rd_n,h,]urQv,whBz;ad,[;!neWC;a,eHRiQur1;eCNh;iQu;[J;am-e,eQ;!&,fVIgOh00iJJkZnYpJ$XsBHtR($h,wQ;!g*l,r1;!#,f0nUrQs0tE(R0;eSoRuQ;!#,&,$vRP;f,vEA;!iv,]u,v,z;e,<;!hHZ;e59ihUB>ad;!c8nAr1s0.D;!#,cNnLYr1s0(;a0Be05o04u03äUöhCüQ;fSkRwQ;!f0h2+,$z;!#,$USs0;!%NnArHtE;mr1wVzQ;!#,f0%NnBUrQs0tE(NJ;eQ>;!),hRrQv;eJU>;!c9;!#,h2*,rQs0;eQ>;!s0v;b,s,.6;j,kNNs26;aTfRhr1.Q;!&,g7n>ad,trF;!&,pmeQr1;!$UR;wQzU2;!*,s0(#;mTrRzQ;!#,&OCfJ0%9=TQm<h,nA$),s0trF(TL;p,.Q;!#,&,=8nA$P8s0;!@D$z,s0;eWiQwhB;hBpsQ.POzLM;!#,&,f0g7%SC<rf,+,nTrRsSTtE(Q;!%9n4;eQ>;!),v;aT5<;k^k,s6;yc?;a,hIFmQ;!#,&,%9llH*,$7Os0z3Y;a2Ac14_k,i13l0Zn04rSuQölb;apQps;!h2n4;a00eXiwR`Qä.FNüt;!t3(;!&,%N=8nR$,s0tGY(Q;ne3YtE;eQiS9;gQmP;egQ;ad,t3;aRmQw;!&,f0*,rDX;.5;md*rb,pOF.$;a0Fe03iUuRär%sQüd;!&,n4r1;!fQtK;!nQ;a,[NZ;hHWlWmhIW~VsS.RwQz5;!#,%9iHKn4$h,(;!*,$;!#78h2=8+,nR$Qt3;d_n,]u,v;emPiSG;!#,&,*,$,s0tE(;b,kQ;!f0n4s0(;^%s00dV%sUlSrRsSVw%sQ;!#,+,n4s0;!n4r1s0;!#,+,nQ;egM<,rD;!&,g7n4r1s0;!eTg7%N=8+,nQQrRs0tG4(Q;!%9@h;eQ>;!bQCh,ti7uq,v;b,g;&,n4uGT;dTlf,rStRwQzC;!hB;!#,&,f0%9llH;!kSC+;!#,&,r1;aSeRu5öQ;b,w6;mCw78;kK9.;?.KUl;a0Re0Gi09o05u01üQ;b,lYmhBrQ;!bWdTnSrQsR3t3;eQ>;)6Ch,v;aRGemP<;!#,&,f0g7%Rn4$Qs0(;tQRv,z;alf,rud;a,$);fpMYgQ;!&,nIDssEßE;d,gSk,lhRpsIErdQz;!#,&,%9nBFs0;/5;!&,*,r1;d,hSlR.Q;!f0uAL;!fC*,r1t3;!/;%sVk,lbTnRpQ.$;!$z,s;!kQ;!#,+,n4;!g7%N=Q*,$86suO5;eRXür1Q;!g7r1;dZ%MNiuq,lYmhBrV.UuRwQ;!f0$,z6;lg6mhBrdQz;!h2rH5s0(Q;h2s0;!f0g7nMZr1.D(;dr1%sR.Q;!$HJ;!#,f0%oh,=8nSL$FX;!fI;!#,&,f0r1t3;b0LhSnk69pRsQ;#,uFF;!&,nAr1s0t3(J;!#,$z;hQuq;!#,f0%9nA$]29s0.D(;eTnkQ;!&,@h,$Q;d_n,tQ;@had;f,n%sTpsF8rRz[Q;poL;f6%sQ;!&,f0*,$7JsJS;!n4r1(;aj6c28e0B<07ordILu05ä01öhIVüQ;lXmTrQ;bRfr1psQ;!#,&,nAr1s0;!#,f0r1;!#,&Q;!f4S@R$Q;)4ShPB]u4S;e@h,h;bRgQ;!f0h2r1s0;!#,f0$F4;lbOmSnRpsQrk,s;!$,s0;!#,f0+,nM0r1(;!#,%JX$BW;^Qb,hAErGT;!f0*;dMlRrQwKzr1;!f0nLV;!&,$Qs0t3;h,v;g12%sMi0PlfJoh$,rd0Os0E.RwQ;!*,r1(;!ad,#,e08f06%F9<PS=8mm05n00rUsTtR(Q;!n4rIT;iQne,sD;?6;t<s#,ua;eR>Qüfad;!ad,&,$h;!)Sdiw,el,f0rR6]RvQ;!ssEßE;ihad,u;!n1Krad;aTeS<Q;!lQ;la;geMGhKKmP;!neQTt@h;^.;pQua;`;bSgQh9;!n4(Q;!(;!$Q2trF;!#IGf0gY%NW+,nWrUsTttS(RzQ;ra8E;!#,*,s0;as;uaM4;alk,eQ>;!),d_w,h,s0ti7v;aLAeQiO2rD;geLZ;ewI7;!#,f0g*l,h2i6=8+,nA$KEs0(;lf01zQ;!#,&Zf35g7%Y=OSll>X+OHnWrSsKQtR(Q;!#,iJZkPGnPSrH;im,ne,talg;eQ>;!bRhDM+,*,]Qv;ih,uHZ;eCRü34;a,emPi6E>ad;!%9uGT;an,<lg,oh,rud;!n4uD4;!t3;!#,d08e07f06gE0%N8iJO=OG+,n02rXsTtR(Q;!%9+,nAr6T;ne,tQ;alg,ork*b,upak,üEO;ol,poh,träwRuaQ;!@h,rH;#,f0=QrH;ür;eQ>NX;!bSdnLNhn4tQv,z;i7nQ;ih,u;eu,üL8;aSeQiNX;mPrQtölf;_zaps;!rDH;eB8ua;b,h9;m?f;a39e2Pi1Tlo1Snüt1Ro1Nr1Js09uRäQ;r,whE0;aYbWeTlf5rps*&CEsQ;!#,&,f0%Nm<h,nFOrQsN2u6Z;eQoCI;!]u,v;%sRk,sQ;r1t3;!f0=8r1trF;!#,+,nQr1s0;egM;bCfJhWlhBrUtQ;!#,fSg7n4rRsQ;!nP7r1;e]u,oC8;uaMA;!bQf0s0;!eg,f0r1ssEßE;!h2iI7nQsJC;a,&ABih;a0X#0W?0Ui0Ol0Nm^5n0Ip0Hr0DtZuRölQ;!#,$CBs0;aTdGeatRfp5h,k,p,tr1ätQ;!gRrHt3;!gQ;ew@h;bOlSrRtQ;!+,n4r1s0uLF;!#,h2r1t3;!&,p;a00eYiWnVuRärgQ;!#,+;ankICedn4lRnkGpOrQ;!#,h2r1s0(#;!fQ;!h2t3;ap;epQlgCrp,t;!h2s0;iQlf,mlod,uqD3;uq;lRp,tIuqQ;!llHr1s0;!#,kF2p,$z,s0;^1iSofR$hQ;!&,rH;!%9$,s0;nkHXpJ;^g,ulgI;aSeuw,üwQ;!iBC=üQr1trF;lg6r(;lQp;f,p;iDäfMR;eUfTmSrfRtOwQzGZ;!#,f0g7h2$BCs0tC8;!f0$,u5H;!i6n4$MStEuAW;!#,f0s0;lf$z,rk;dQpJB;!häm,r1s0;rg6;hMDn5rrE0wQ;!#,f0h2n<r,s0;aSefpRohQ;!#,eg,f0@h,s0;!nDK;nhB;kQlKp;!#,&,f0giEQn4rQs0trah;ag,eQ;),z;!rDQ;d$,r.;eZlQp$;d_5Z[e,gX%UkriWm<TrStQua%snML;aatFN<h@55leVneffQtiFNue21;eor1ör1;en@r1$Q;hr1;aFJ<RsneQ;mr1;wr1;eom$,öm$;!dKl03rRwQ;!#,f0h2=8n4s0t3(#;!#5eg,fZ%Nm9LnWrUsT.Q(K;!#,f0g7h2=8nA$Rs0tQ;talg;),]u,v;uaU;ad,eQ;!)Sh,]9F;a,iQ;eQh;!@h,$h;uaQ;@h,$h;bVgT%sQ;!&,g7%NnR$QtAZ;!h+;aKQiK6;!#,&,*,r1s0(Q;*,s0;!%9rQs0;e9X>;^,i04lb,rT.RzQ;!h2;!#,&,f0h2+,nArQs0tot,(;eBSo9J;bWpsQ;!#,&,gilU%N<rf,m8WnTrRsGPtQ(9F;im,ne;eQ>;diw,v;a,hoh,<,rD;es,<h;!#,f0h2iFE+,nGKrRsQu3R;ol,uaK9;eQo99;!d_n,]u,v,z;rRsQ;!nFFr1;!kQn<r;!h1XnLF$Qs0trF;h+,]u,v;d0Of0Ll0GmSrkRsrB4wQ;!&,f0$19;!$HG;!#,dHUfKCg0B%0A<09llHmra,n04ppa03r01sG7tUuSznRßQ;<h,org;ag;alb,en,zQ;!f0$L2s0tE;%ViTlaSnJQrFsRtQ;ew,upak;ef,sCU;!h;?Qm;b,&;?(,id;alk,eQ>;d_n,h,t7Rv;lhB;aRiQ>ad;eDMh;!rQ;d,[;ra;rf,wEJ;an,rud,sirf;ew,iQ;ssülf,trD;!#,fTkSm+rk,nRsFJtQ(;ot,tupak;a,hoh;*rk;!#,e6Qr1ua;!<rRl37nQt3;a,i2U;dr1;!#,$);a6Re4Yg4Vi2Ol2Jn0Rr0I]ör,u05äZöm,üQ;fVlSnRrQ;!tI;eg,g2T;!&,fpQh2nB3rH;!+,$Q;]u,z;!i6nF4$Q(CH;d*n<nQv;a,i;rRsQwB3;!#,h2nA$z,s0;hRpQ;!f0n4s0;/Q;!#,*;aZeSfRlQzrBZä6;!suJW;!r1s0t3;bSzQ;!&,$Q;!bGU;!=8rRuQ;zrH;eQ>;d_n,v;lCsQt;!bQf0h2nAs0;a,ua.;asK&WoSüQ;b5wQ;!#,n<r,$;bSsQ;!&,+,rQt3;ev,>,üf6;!nK1s0;!$Q;h6v;a1Ae11i06og,äRüQ;d,jr1;hWrdTwzQ;!hQn4;crQ;udBH;!#,&,f0%Ni6Y=8nRrQtrF;ev,>HS;a,emPih;!#,&,f0g7%N+VnTrQs0(;eQ>;!),dQv;*n<*;a,emPiQ;eB8h;!rQ;![;dI6l0FrVsUwQ;%sRsIzQ;!#,f0$8Cu0X;!#,f0n4rQs0tE;opme;!#,&,%NnArHtE;!bZdWh2psQ$88wC;!#,f0%Ni9R=8+,nArRsQt7I(;ol,uIM;eQoV;),hQv,z;!rQ;eIY>;!%NnAroRs0(Q;n4rH;pme,vH3;!a,#,[9f0gY%G5i9I=8llHmXnEErSsDBt55(Q;!f0+,rQtE;e]u,>;ad,eQ>GZ;!),dShRtQv;i7nuGX;!$ih,än;_62*n<h2;<h,u;ew,i9X;eg,%sSkQssEßE;!#,%Nn8X$Qs0;!diw,v;!h2@Qr1;e@h;!aVmUn4rRsQ;!#,nA;ev,psR.Q;!*5F;!#,f0g7nA$z,sG3;!i6n4$HB;hRrdQ;f0r1u6E;#,nIE;b,fUlQrp;!eSh2@FT$Qs0(;!)$h,h,=8rI9vQ;!#,=8;bJg;!#,f0g7nApme,r1uQ;zf0;abGeTit5LofQ;!&,%9i6$Qs0;!d*n<f0vQ;!=8$HC;whB;bualg6d1De12h10l0TmhenMn0Nr0Mss0ItTwSzRßQ;äm;$h6u?kI;?1;eat0Df0A%02<s6lXrUsStäs4Tum1PätRönIümQ;ed;!&,s6;ef2Lgnä2LnügQul6äl6ökQ;&,r1;efQäwnegeCV;!#,*,rHs0t%Q(*;?;aTeaw6äQ;flRwQ;&,$);_18;weCO;?6iUäRüQ;l01z;dr1mRn,r]Q;<6;&,ll8V$;r0DsQwh06z6;#6&,fua6=Q;eur6ür6;e^k6nRäQ;h02rkI;eas6äsI;&,s6;eaRäRülQ;fr1;l%aQ;nr1;)$,d_n$;eohU<RueQöhU;lhT;hSp,rQ.;!eQn64;b,v;/6;hef6<tVlQ;eSiQ;bQwAW;!r1ssE(,ßE;h6.krQ;ew6;&,%an6;urQäf6;&,nu6;frho,gZnX.UwRzQ;!f0nDDr4G;%sQzFB;!l15*,r1s0tQ;ot;!#,&,f0gr6%DN+,nArQs0t3(C;eQopme;),d_n;!#,@h,rQ(;ev,>;!m<h,r1;a07e04<03luh02nTrRä%sQ;!&,t3;eQüw;&,uw;ea.Wuk$,äSüQ;kQmt3s5;!f0*,r1;b,hA0.Q;bTlQr1.bT;loQ;vr1;bQr1;le8A;!/T;l6r1tr1;a%sRirf6lQrp;$,t3;&,t3;ng6rg6;alfRoQ;j,l;!&,s0t3;aLf1Hh,i0FlWrVuRw&Q;!=8trF;fRnQ;eg,g6;n4r1(Q;n4(@h;!#,f0*,$;!#,e07f05g7%9<DXl04m02n00rVs9UtU(Qßolb;!#,f0i6nSrQ.D;eQ>;d_n;a,effo,<;h79sD;ad,eQ>DL;!bSdRf0hCSt@h,uq,vQz;!=8rH;_n,iw;eu,üBD;a,eQiCQ;ffo,mP;hQ+rk,u;al;li.;pQuaDK;!dB0r1;b,h9tCK;b0Nl06m05rkTsSwQ;!#,f0%9n4rQs0;&ü,>;!&,r1;!#,&,f0h2nYrWtS(,zQ;tiQ;ps;h6Oim,tQ;oRupQ;ak;lf;alk,eQ;),d_w,h,]u;^86iQ;eQh;!lk;%sJ;!ad,[9fYgithX%Vi6=8m11nSrQ.Dßolb;eQ>CQ;!),]u;a,eQ<;bQmP;e*d;^b,rud,slQ;af;cir;!#,d@lb,eWf0g7h2i23=8+CCnVrSs0tRuQ;a,z;im,ne,rF;eQopme;bAMhQti7v;!ad,+;a,iCB>ad;ihB;!#,edSf0h2i6=8mR@BK$Qs0th5X;d_n,v,z;+rk,u;^M;!g7nDZs0;j0Nl0Bn0ArZsTt5wQz5;!rQ;[Q>BX;$ih;!#,&,f0%Nn9DrSsRtQ(C;ne,ot;i7ol,ua98;eRhQ>;aw;d_w,h95t1Ev;!fYrXtQ;!#,&,fuaIg7%AEi44=8m<h,nVrSs0tR(Q;!i6tE;im,rF;eQ>;!)BKhAYtQv;i7nZ;aIe8ViAY>ad;&ü,oB3;!#,&,%N=8+,*,$Qs0ua;!),t@h;!am,#,h2*,$z;%sRkQnCIp;!&,nAr1(*;!#,&,f0%Ni6F=YlX+BBnWrUs7KtS(Q;!h2mQrHsol;u$h;^6<Qot;rb;eQ>;!),d_n,]u,v,z;a5emPiAK;hDlH;el,ür(;!#,f0g7%A4=8nA$QtrF(#;hQv;!+,n4;a3Le3Gf2X<2Hl2Dp18r10uRürpQ;!%Nr34;a04rU.SäQ;hQ~;!$);!#,n4uQ;zn4;!#,&2Df0g7%XiW=8nUrRs0(Q;!*,s0;eRoQ;v$h;diw,h;a,eQ<$h;h63mP;&$h;aQrud;n,w;k0ElWnhUrTsRtQ;!+;!#,&,g7h2*,$Qs0tE;!v;!nCC;/Q;!r1s0;!#,&,f0g05%03i01=8+,n00rWsStR(Q;!%9;im,ne,sD;<,olRuaQ;!r;!fQ;u^d;eQ>;!),dRhA8tQv,z;i7nu;iw(;a,e7Ci9F>ad;&rQ;[,>;an,<Qrud;lg;ew,*Q;lt3;!#,f0%9<rf,=A3n62$Rsol,uQ;zkAR;!vQ;!$Qs0;d_w,ti7;eSä%sRüQ;d,%s60lh5X;!n4r1t3;a%s26wQ;!#,&,f0g7%9=8+,n8YrRs93tQ(6Y;ne,rF;eQ>;),d_n,h,]u,v;a0Seunk5m08o02uYöUüQ;h,l%sRnkQ;!f0n5Nr1;!h2rQs0t3;e]u;%sSk,nkRrhQ;/G;!#,f0h2nArH(;!#,$,s0;l,nSrRtQzR;!#,&,s0;!#,$z,s0;%3B;lkUrStQ;!+,n4sQ;!llHr1s0(;fpQtG;!f0llHn4(;!#,nAs0.D;a04ea02iXuTäQür;d,kQ;!#,&,h2*,$Qs0tE;!d_n;rQs5.G;%sRtQ;!f0$);!d6Lf0n4;!%SlgnRn4rALztQ;uhB;ur1;an,sQ;!&,s0;d,kQ;&,*;dTm5rkS.Q;!f0n4$Q;d_n,z;!nADr1t3;!#,f0n4$5U;.,zQ;!#,*,r1;[Qog;!#,&,%Nn4rQs0tE;eQopme;ti7v;fp04k,l%s02nk00rTsS.RwhQ;/32;!#,r1s0;!#,n4;!&,gS%9n9Es0.Q;!#,h2=8$Q;),h+;!#,&,f0h2=8AlhDnArRs0(Q;!f0n4;eQ>;!),d*n<@,r9Tv;!#,h2nQ$5Cs0;emP<;!#,nQtE;a,<1W;!#,%9*,$58s0;aY?tUiSoh8AuRäQül0K;!%9lk;m,nk,p5;%sQk;!+,nAr1s0;!&Jf0i34n3VrS(Q;!nQ;a,emP;&5W;gY%sUlSp,rQ;!f0g7nQ.;emPih7L;bJ%sQk;!#,$;!#,&,f8Ng7%9iS=8n61$R(Q;#;!h6Ov;&79;!&,*;iSurpQ;!uQ;z%9;mQnhB~,tr1;!r1t3;l%sRr.Q;!#,&;!h2n4$2Vs0t3;a2Oe2A<1Vl1Mm1Jn04or1WrUue41öSümQ;$Q;!);!lQ*,r1;br1;eUhSoRäbMübO;!f0;m7Cn;eQäfM;afM;!ubf0wQ;!giSsol,tQ(sol;n6KssQ;uw6;trD;a0Ze0Pha0Oi00uUäTüQ;br1kr1m2CrgRzQ;!*,t3;!&,$;fp5hB;?fJkUmSrQsM.;!#,f0$Q;);!rQ;>6;&,r2N;b0Ae08fZ%sYlbXrGwQ;!#,fU%SrQs0;eQopme;b4Kv;rud,sQ;!n1Er1t3;uaQ;!@h;$;!#,f0$z,su7C;!#,&,f0h2=6Am<h,nWpmeVrTtR(Q;su7AthR;hQta.;c?(;eQ>;!d_w,h;!%9tE;a,emPiQ;e66h;fQmegK;!*,r1;!#,f0%oh,+,n1YrRsQt3(K;ol;e6F>;!f;!&,lWps,r1sUuTwQ;!#,&,f0g7%R+,n31r1t3(Q;!#,nA(;sr1;br1rg6;!#,%9=8n4$Qs0t3(;),h75v;bQ?1lH;!#,f0nQr1s0;eT<;lRrQsr1.*6;b,+,.;!neQ;%siQ;wz;?fRueQ;lr1;&,$0Yt3;emXibVoUuQ;dS%sQ;!+,r1t3(Q;+;!eg,$;gr1s6;!#,%N=8+,n4rQs4GtrFu3HßE;e63>;!#,%9=8+,*,r1;%s02l00m5nSrRwQ;!#,s0;ev,kJ;!&,%sQ;!#,&,f0g7%NiTnRrQs0tE(;e3N>;a,<Q;!f,lk;ewQ;zt3;!r1;!kQ$,s0timI;!&,+,nAr1s0t3;!#,nQ$59s0t3;ih4L;i00or1rQ;!b5I&,%XiWnSrQs0tE(11;eQ>;b2Phad,z;a,[S<Q;!rQ;!d;/iwzad;&rH;an,uQ;ab;%RmhBsQ;!$z;sb56;bChWlSolnwRrQ;gpu,t;od;!#,&,f0%Ni6+,n4rRs0t3(Q;!n4s0;eQ>;),v;/I;a4Hb4De27<0Wl0Tmo0Po0Lr07uTüQ;!n4rQs0;ev,tQ;!&,n4;aTäQ;r.,tQ;&,sQ;&,$z;lWnhVrR.Q;!#,nAr1t3;!&,%sQs0;!#,f0=8nRr1sQ.D(;ol,ua;a,emP<;/C;g,kRrQ;e,u6;!#,f0;a01eVäfQüm$z;!#,dnoTf0+,nSr1tQuaT;nQor;e,ub;<,öhBürg;lb;!dr1&,g,kKr1tTwQ;!#,&R+,*,$Q;!=8;!tE;ne,sQ;!#,g7@h,r1s0;dGnQ;$0E;lSrpRtC;!s0;!h2$;!eg,r1t3;bRlQ;pr1;!rQs0;ez;aRiQöw03;gr1;k,sK;l0IrQ;!#,f0%03n02$01s0tQ;!#,&,f0g7%Z=8+,nVrSs0trF(Q;!nQ;^H;eQ>;b0ThQ]u,v;!+,$ih;aSeQi1T;geQmP;gt3;!rH;oh,rud;v,z;a,i1N;rud,sQ;!#,d01&,f0%NkZllH+,n1KrTs0tS(RßoQ;rg;!ad,.D;im,rFsD;eQ>;)02dQt01v;eRnQ;an<s0;in;>;c8*Q;rk;nusM;!bR$vK;!n4;!ad,#,f0g03%9<#d,=8nT$Qs0trF;ih,tQv;nuQ;!rad;aXeQiX>ad,rD;beVfUgRhe.ImPtfah;!&;eRnQ;äh;il;fo;lk;rd;an;ew,irbQ;eu,ü;b1Ug12h0Si0Fl01r.WuUwQ;!%Qn4;rud,sQ;!n4roQ;pme,v;!s0uQ;zs0;!#,f0%TnSrQ(J;eQopme;!diw;a,ih;an,oh;!#,&02f0%01kVnTrQs0trF;eQ>;!),tEv;im;emPiQ;e,had;!#,&,f0nS$Rs0.D(;ef;),v,z;aQemP<;!rQ;ad,d;an,oh,rud;!r2I;%sTlRsQ.;h2r1s0;!&,$Q;d_w,v;!#0GetXf0g7h2=8nVrRtrF(G;!#;eQ>;hRtQv;nu0C;!$ih;a,emPiQ;e,h;<si6;!#,&,f0g7%YnArSsRt3(Q;f0*;ua05;eSoQ;pQv$h;me;!]urQv;ad;a,<;oh;!#,dnuk,&0Df0Bg7%N<09=08m06n01rZsWtS(Q;!#,f0nQr1Ts0;a,ed03;%a,im,nRrFtaQ;.;*k6;&;<Lol,uaQ;!$h;rp;eQ>;!),d_w,h,ti7v;a00eSiQ;e,hQ;!ad;dQmP;_rf(;<hQu;*;e0Für(;b,rf;an,rud;uaQ;!rd;!=8m<h,trF;of;ür(;uk;!$;eSoRurhB;/;j,r;!#,r1;gsu05hWl,rQ;gRtJ;!*;!#,&,+,n4$Qs0;tQv;nu;<;!/XdnW<VkTliSnrMr0QthQ;ca;eg;et;ceQ;ur(;rf;ah;!#,h2s0;^1;ev;$Q;ti7;ew;silla.irksuR]emilpm`sQ;ua@h;^Q;[;fp+r%sn0Agin<$vr08isilaiz$05mmiw%sr01$iRtlah$Q;t%?f0;rutkur.h2siQ;lQt^korübt3;aRla.irks0;ua;inolo00nQ;imirZoitutiQuY;.Q;@;crQ;ud;[Q;$Q;]Q;ih;mmoQ;kt3;ne;edeQ;iw;emP;masQ;(",
     "FemaleName": "true¦:aEe9i7koorb,l4m3n2oDsunev,telracs,y0;bur,dna0stap,trebil;rb,s;evar,ref;ossolb,utat;a1ezah,i0raep;ag,rva;roc,tsyrc;nayangirm,r0tsirhc;amukaynak,dua;c2d1i0leirbag,nims1tteb,us;brab,loj,xid;aj;arg,lud,nero0;lf;d5erdna,irotciv,jed,l4mla,n2ramas,si,t0y1;la,narkadn0;am;egomi,i0odal;!latac,m;iw,ue;avmayirp,i,leme",
     "NeuterNoun": "true¦!1:#$%&()*+./<=>?@[]^_`~:er,ch,en,nd,el,an,st,ss,la,ng,ae,te,ge,es,ta,ie,se,ei,tt,it,at;0:CU;1:CS;2:CI;3:CA;4:BD;5:CM;6:BL;7:AW;8:CL;9:9U;A:CE;aBKbA7cA1d94e8Df7Ng6Ch5Li57j53k3Vl3Km2Xn2Lo2Ep1Vquart1Ur1Js0St0Au04vSwGzB;ahl02eDiCuB;#i7>*a%d8Lsamm%s2T;(,mm1@t;hnt3iBntr0ug;$0@7B;aIeEiCoBu94;$%%d0#t1hlwoll0lf%bueCCrt6Q;eBsmar;n,sBA;i+ruß5SrkDsB_1;%,tB;d24f2Bjord)5Q;?,s;hDrCsB_%me1;hi/ton,s47;%CJs$au;l#>bBTrzC8;~5EeIiGoBukovar;(k8lErB;bi9Qh5VjahreBkommBQ*a&sm`gl[d6Nur6Xwort;n,sB;!niveau;k2um0;$y-regim2deo,eBg),si1;lfa$2rt3;hik3rB;bu&u6Hdikt,gnu8AhBkehrsBRmo8A;a(t7Vo1uetB;u/sBP;eb#Ff1mDnBr=8Xs-repr<s%t)C4;gBh^l,t#C4weA0;ez[f1lQ;.4s~zB;minus,plus;e11lA3ma+;aReNhIiHoFrDs$ets$e5NuB;$Beb5Otzi/;!olsky-zi@t;avnik,iB;bu17e*;d?Bnba&g#ät,r6;opf1ur=il6;bAckA#6;eBu#5H;~#Bm0;!haus,sB;!tB;ue9;am,h#),lBrr`o32;!eB;fonBkommunik~ions7I;!e,>spr<7;bus,>bue28iw),l2uzi8Ixi;aZ$TeSha&o/,iRoPpNrinagar,tEuBy*0H;b0OedBjA;fr)kr3IosB;]ti0@AV;aGeEi$3KrCuBü9;di0eck5A;aB^$ho(z1;f43lsu4+%ki7L;ak,u#>B;h^mn8Sld8;~sCbil`<ts2LdtBedtAY;s$lo+,w#k0;d4Dob#h<upt1t8H;ekt80i(B;!zeug;fB&i#u/sg5Y;a,twareB1;bi2Glve7U;$*3kre@ri~,me7T;aEiffDkopau,lBmi#88n`z3o_41w^ne5;aBepp@u,o+8L;$tpf#d0g33;!e;fe,uB;f%7Ns0P;arBc0Jigon,/#haus0;brueck0.4;aKeFh^n3TiDo*o9uB;d1eBhrgA2m<4D&s$r^b0+7G;g0+(s17;?e7A&Bsik0;#5fle5P;$nu8KgEiDpr<s%t)t%haus89sButl4Bvi1;#voir,tBul@t;-5Zaur)t;$86]u4R;al,im2;dio,ed1*a_,tAG;e_,i1;aRePfNha%om0ilotproMlKoIrB;aGe7KiFoB;-kopf-eDblCduBfil,gra6WjeBra,tokoll;kt6;em0;in6S;nziA3vile4D;b)g,g;k1rBsGtsdam;t2Xz(l);aBus;edoy1k~0;jekt;arrA1#d6li$Bu4;tfa7;acekeepi/,ki2OrsoB;nals;kApi#6rB+au;adi2ke_,.90tn#5E;bFeEff%81goniDhr0pf1r$e6P*Bxford;dBs.woni%2Y;euts$2W;-volk2.4;ko-aud`,l,*#r^$7H;da$los%09#Bjekt,*;haus3Ns$le96;aIeGiDordB;bos3Bir2Qrh^n-we*fBzyp#n;al0;eBg#-d(@,veau;d#sacBma&s2N;hs0;*,tz3GuB;-d(hi,g65]e68;$Bhru/s8Jsho#n1;bar.CsB;pi3;%d#n,&;aReOiHoEuB;%CsB_28;e0ikt6Mt1;$0*1;d(l6Yrsl7BsCtBv[;ive5orrad;kau6W@r;ami,liGnFtB;gl[dCl^d,t(B;!a3Kme1;!#5sB;!l1J;is0Fus;eus,@1;ckl%burg-vorpomm#n,diC#,isBns$%re3J+0L@ll;s0t#-baf7F;%,ka80;ed8MiFnDrkeC+Bt#ials;!ak#4Ge;nz8Jti/;d7NnBoev1;h^m;.4nz;aJeHiGoEuB;dwig3IeCmpur,xB;em6Eor;be9n0;b,$,eB;$1;c2Yed,+abon;b%s7Ld1eds,nzB_59utB;kir7;bor,d%s$lu+g22eBg03&64=inis87;$(n,&8;a08#51i03lZnYoLrEuBänn85;#z3pf1rB;di*Bsbaromet1;);aEeDiB;egsB=P;g7Lv#bre7Z;d`in*0Luz2;f73nk%B;be_,haB;e1Fus;bl%z,eMllektivs,mLnEpCrB;n,ps;%hag0fB;-)-kopf-re7Gki84;kurs6ZsGt0v#g%zDzB;eBil;ntr~ions.g1pt0rt;kriB;=B;ri0;t)z,u.t;i=2ma&o;ln,nigrU;[;ag%furt,eDis$e2oB;!e4I*B;#5D;id;(,gali,nBr$%volksbe>6Ms)g)i;dBo;!eB;rBs;!n,z3Y;bine_,is#IlGnin77p`FrDsCvali#sd(iB;kt;$mNs3;~scBlsruhe,t(4T;hi;als,(;iBku3;b1for0X;rBs.ut#n;^7;aBorda0Uu2N;-ChrBzzfe*;e1Rhu&#t6@u]4zeh6C;wort;mMnCsra(s,zmB;ir;dGkraf_ret0.4nFsDt#Cve*m%tb)kiB;/;e2J[urs,nA;ekt0tB;`ut0;#n,sbru9;iDu*r[B;lBu12;<47;vidu0z;`Bmobil[3D;~;aTeMiJoCuB;hn,&#t0;-$i-minh-3L$GeCf,lP/koBrmon,t4B;/4B;$*DrB;>Bn1;raA;ma+;lohnJwa1S;lfs63nB;d#5PtB;#G;bronG#40ft,iDlCmd,rzB+0u;!og%aura7;l#au,ms-burton-28;l5SmBzo3;!~B;.4;!-2O;aHeGlbjahr2m3WnEs$18uB;ptquarti1sB;!e3ThaltsdB;efiz`;au,dBnov1sa-spar2E;(sb11tu7y;us8;g,r;eQiPlOoMrFuB;a=ma.-2Ve=DtB;a0GhB;ab0;r5s[g3;emi0[$is$e5o+FuB;%,&B;gCsB;~zur07tueck6;?etz3C;br`)BuW;ni0;e_Brl3O;i/0;as,^s,ue9;ft,pf(treff0;b03f01g%ZhXlRmNn,orMp<9rJsDtra%k0wB;aB#be36i5K;e0R&;amtme@ll,$DetzCi$t8pr<$Btod0u&h^t3E;!e5s;!eZ;<ftBi9lPo+e,äft;!%,sB;fe2Kv42;<Ci$tBueT;%,s47;t0us$e;gi0;^ns$aftsuDueBü];],tB;!#;nt10;aEdB;eChaB;e11us2M;r5s;ecB;ht1;<Birn,o1;lt1;=B;il;a%g0AeBuehl0ühl;$t0;<udeBet,[t2C;n,s;aUeQi1lLoKrDuB;eB_1;hru/1Fnft3;)kr^$s,[dCueBäul^n,üB;h*ü9;%sCri$B;shaf0;ab0YgB;?pr<cB;he;r0to;aggs$iff,eEoreDugB;bBzL;._;nz;is7;hlv#halt0ld8n10rn]hdu(l,*CuB;#,illeton;!ivaB.4spi(44;ls;$,e13hrC+,x,zB;`;rDwaCzB;eug6;+1;ad;hepaar,iSlQnMrFs$born,u-ExB;-Bemp3il;juB;gos.wi0;.e03;be,dG^gFfuE>bBmi_lu/s2R;niB;+eB;!n,s;rt;ni+e5;b1O>s$o+,o3;d2glD]mbl2tB;]tz0wicklu/s.B;e0X&;a4is7;eBsa+;me2N&;!#,g%tumsv2NnB;fEkDvCwa&#u/sBz()liF;>]tz;#nehm0;aufsz%trum,oU;amili%h<Cuehlu/sv#moB;eg0;us1;ar;a02eViRoJrDuB;eBs$)be,tze4;ll,+(dorf;ama,eEi_B;(,.B;eB&;&1;hB[9sd0;bu7;#fHku20pp(CrB;f,tmu4;be*eu#u/sCzB;imm1;abB;koB;mm0;$0#5;am)=B%*m<d2F/,sziplinar1O;/B;?$<B;ft;bGfiz`6krAleg~ionFsD@Cuts$Bzib3;.&s;il08;aBo>*r3sau;*1;sm`gl[d1;ak3;$,eEmaskus,rBt0yton;lCmB;*adt;eh0;$8;afé,hEoCreB;do;meba9rps;ck;eBil2;mn`z;a0Fe03iZ.XoUrOuByt2;$MdgAeJkare*,&?ErgtD+B;>B;ld1;he~1;aEg1AkriminaD.B;eB&K;&8;.B;mt2;$8&B;(,nB;i+2;!eF;a&%Fem0uB;e+C_oin.&sproduktB;!?;(B;!s;burgs;nn,rd,sB;ni0tB;on;eB_;_1;#,ldB;#5uB;/B;sw0P;du#f0KiKlHrDsB_;$<ftigu/sv#hä0ItrB;eb0;g-karaCnB;au;ba7;$;faCgraB;ds;*;nBspi(6;!e5;dGfFgElleD&,u>w#CyeB;rn;be;_;!);oeg;!%-B;bad0;b0Ne0Ji0Hk0Bl07mt2n03rRsOtJuB;ftragsvH>Ektions0OsBto;$wiC.4maF;&;tz;nBs;!maB;+;olum0;(i1h0l)EomkrafDt%tB;~6;!%;tw#ks;@;i0ylB;v#faB;hr0;b^tsD$iv0guCzn^B;mi_(5;meE;gIlos%g(d2vEz^tB;koCmodeB;ll;nt0;#h<B;ltB;nisB;];ebiA;daluDg(2siCwBzM;?0;nn0;si0;gi1lh^lBt1;miB;_3;(;tBw;%zDi%B;pakA;et;^B;$0;ds,r2;?;gypt0mt8thioB;pi0;#5;!n;%E>ordneBho#0;t%B;haB;us;deC=u1;#;+0;%",
     "Verb": "true¦:!1:#$%&()*+-./<=>?:re,eg,hcs,hc,ts,ei,rt,tne,sua,ie,na,ah,uz,üm,üw;0:1H;1:23;2:3E;b3Hd39e1Sf1Qg1K&ir(#1P.s,l)f,nKraw,s)w,t3;<,dHfar($ba,h9.zehporp,kr8mma(,n6r5s3;i3uel18;!ew;a5en1Xä1Vö(#z;alp18)dr1o3;rht,t2;ap0;c3öh#;a8i5u3;arb13s3;$,r1;er,l4rps3;r1+;g2F+fför1;d0m0rb0;/w$3äl;!/,=;at0e3ib,/g2#bo#03;b0Xd0Sff0Pg00&MiLknus0mJnHrEs8t3;a*,d/w,eb0früd,&a6l<0ob4r3t1Dztes,ß>,ät;ed1Hhüf;$3r1;!/;m,rb;e7s3;al$=,o3;%#,l%e3;b,g3;!ba,-;iw$k08w0;aw,o3äw;b0lr1rf3w2J;$nU#;)%,no3;g2w0;ak3han;!eb;es,%1T;arpsFiBo3saw0;r3(#;b7ps3;e4#3+;diw,v;b,g3;!.rf,/,-,=;$3#0F;!ba,fua,nemmasS-;lg4r(3w;$,#0C;!e3r1;b,g-;!+;aOn3ozWäl,öz;aBiAu4ärd3;=kJ;l0r5s0wz3;$3#;!fW;d$3$,ps#bü,#;!n3rJ;.;f,h;f$Dg3rd;e4#3+;!v;b,g3;!fNk7mu,n6r4-3;!rB;ed)n,ov3;!#h;a,erolr1.;cür3;=;fG/;l3*0;!%$r3;ov;a4o*e3;b,g;%0;)0Xn5r3;ow3uw,?;!$;a(,u3ü(;br1f0;ag,oh3ro(0;$f3#;ua;$;a4ni3u9;fpme,g;l3mr1;!r3;e3ov;tnu;a3)r,rN;*;b0Hd0Ef0Bg06hYir%,kTlOmmNnnök,rMsIt5u3ztis2;a3t;b,%;eEgiD&usr1lBmuär,nAr5t4ß3;uw,>;<,äh;e4hLä3;lkX;d4n3ßuä;niV;rof;alp,hel,.m,ot2rA;<,leLoD;ev;dnük,ez,tä(2;ib,t&ir2;&5s3;a3iw,>;l,p;aw;$.w,h7äw;aCok;e6h5lo4o3;h#deX;s,w;üf;d/h,if;c5n3rT;ed,i3;*,s;e3ür;(;c3öh8;am,i5s3uarb;n?,rr3;eh;er5lg3;öm3;#;!#;a6)l,i3näh;e4t3;&isba2ön2;(,z;lhL*2s;f4r3;üd;<Ioh;.4r3;ew,?;%t9;<,e3;g,ilb;)8i7n4r3ul;iw;a(3is;!$,t3;ne;es;%2;eb;)3ig;lb,rh3;cs",
-    "Preposition": "true¦aHbFdDentBfürKge9hintJi8laut,m7n6ohne,se7u4vo2z0üb5;!u0wischB;!folge,m,r;m,n,r0;!m,s;mFnt0;erE;a7eb5;it;m,nB;gen0mäß;!üb8;geg0lang;en;ank,ur0;ch;ei0is;!m;!b,m,n2u0;f1s,ß0;er;!s",
+    "Preposition": "true¦aHbFdDentBfürKge9hintJi8laut,m7n6ohne,pro,se7u4vo2z0üb5;!u0wischB;!folge,m,r;m,n,r0;!m,s;mFnt0;erE;a7eb5;it;m,nB;gen0mäß;!üb8;geg0lang;en;ank,ur0;ch;ei0is;!m;!b,m,n2u0;f1s,ß0;er;!s",
     "LastName": "true¦:gnYnNrMstrebLual,v9yrrep,z0;e0oñum;dnanre6hcnas,lazn5m5n4pol,r2u0;g0qzF;irdHnimod;a0ep,imar,reitug;us,vE;emij,itr8;og;f,h;e6o0;damm4l3n1rt0stenzuk;ep,imid;a0ojmes,rims;sah,vi;iahhim,vap,zB;am;j0yi3;e1liss0;av;r5ske0;la;or;etsof,olyat;e4i3oss0;lr1nahoj,re0;dna;ak;elk,wrad;s0yugn;n2r0;al,ed0;ep,na;ah,e0;j,tsirhc;aw,uj",
     "Noun": "true¦!1:#$%&()*+./<=>?@[]^_`~:ch,en,er,nd,ge,st,de,te,ei,an,ig,ha,ng,ic,li,ra,ie,ne,rt,le,se;0:7U;1:7K;2:7T;3:77;4:74;5:72;6:7B;7:58;8:7C;9:6Y;A:7R;B:7P;C:73;D:48;a71b65c5Zd5Qe5Ef4Tg44h3Ni3Ij3Ek30l2Om24n1Yo1Xp1Ir15s0Ht09u05vTwJzFäEölvor5A;gypt$4M>s3rz3;aGeFuEw?38;(,kä19;c4hn3Kit06l3;c6Fgreb;aLeHiFo#$EäDö_2ür)2;!$C;d%sEnt1ss$48;a4Sp5F;(,hrpf@UiGnCrEs$4M;n1[t31tE;!e,papi6L;g1~;ff0hl0i(7lE;d$3Ves;ari/3eK]JoE;<t,lk,rE;ab1Kg78sEwürfeA;#ußlorbe6Eitz$*Fta&sE;sp2Kv9;!r;l6Xr+ljahrhu&%t;^d<,rE;/two_l?8b[u4DdFgl.c4=Ekä0Olus3+id66;l4S&lu>)2O;acBäE;#ti(;lt$t2KmFnt%ErO;(b4Js#ri3O;brü2sEwelt37;#uldu>s4Etä&0;aI.7hyss0iHoCreFürE;!$;&Epp2u=&a5F;!w5;%e,g1;s2tFuE;be,s5;sac8;aZ#VeUiTka&2IpOtGuFynod2Iz4LüE;d0pp2;c4*t$*uts2mmeA;aJeIimme,rFud]Eädt2;n(bühr0r5;aFeE;et,ß;t57ß0;inkoh`ze2l`;atsEdt[t,rza3O;a02di5M;arHd GrE;ac4e#E;#ör0%;f[k3Gl4Mv9;%,+;cBgnal6Lnn;i6Iuc8;arpi>s,%e,in,n.d1rFwE;i%<0Käc4;.bt1PiEöd1;fts24tt;#Enkt,[jewo;$,s$-/5M;aPeIiHoGu4üE;ckEd51he;s13t5D;b%t,l`;tu1Qv1;#Hgi%u>sRisE);#,eF<=E;uf0;!nC;%2tE;e,saE;nwa6;c4hm$35;aOeLfKhänom3Kioni4SoIrE;eFoEä07; kopf 07g[mmv1Sjek3+s3;isEs~G;absp5Sv%fal7;@z.ErD;sp0T;$n<,l0L;itDrE;es,sE;onal,pek3T;lä)in$s%n,p]GrE;lam$tEol0+iv9;es,swahl0;re;b%fläc4f1O@v1pp$h.m1)slawon]1A;a#IeG]ForEä4;b%t,drh.n we)f10;r0tzD;a&%t0OgativtrEuk22;$d;bar,r07;aTcdonnSePiKoJuIäHög@#GüE;lEn2;h.m kär@#,l1;k.t0;d2rk3;l0H~um;*ll#a[kt1nats5rd;#ae7eH@tär,nEt(f/g2E;*)Fi)%präEut0;sid$t0;.n29;_,+;nFrE;kma`,rF;a#em,em,(,s#$re1E;ell;a)rQl1nGrktn42s#in$FßE;e,n2E;!pi)ol0;(7n;aKeIiHoka`s,uEä31;dEft;ew<,w<E;!s=f3M;cBs3;#,g5iEu4N;c8pz<;#1fontai^s,&E+iniD;eFg%E;?B;!sE;e18k14v9;aO%n,iMoIrFu_,öE;ln,n<4Hr3;a#,]gsEuD;$Cv%bE;re1A;h7l`kTmmun0nE;f@k3tE;ak3rolE;`;nEr2;ke7;bel,mpagn0rFss0ts#thEuf;al1;is#;ahrG%usalFuEürg0;g$d@#e3Rppé;em;!es5hu&%tw5taus$dw5zehnt;*Hmp%aGnFrEta@2V;/,$e;=6itiativeA;tiv;al0;aLeHoFu&%tEäf0Tö4;taus5;eEr);#),n0;broGn^,rEß;b),rn,sEzog;+ll1;n 0S;ftLlKnIuE;ptFs=ltE;!s)r.ts;urs2KvE;%/twor0A;*lsEs jo2;!ab0M;s,t;!a1N;a),eKipJläub31mbh,oIrEünt1;oßofGu&Föße,ünE;*,$;<;f$s30;lft1Ytt;fe7;b]3faT=6lRm.nCnQrMsGwE;a6%ks#aftE;$,sv9;#HeE?Bpräc8ta6;llEtze;s#aE;ft0;iEwor07;#3;i#tFäuD;sc4;!eE;!s;%a7f;d,s$kE;ir2;hr,>$eE;n,r;aXdp0GeViQlMoJrFühru>~E;b$e;aF.h.E;t@2;kEu0;tion1P;l(,rE;meln,sE;#1;a09uFäc8ü#E;t@n(;cBg/gE;);@a`As#E;!%E;!.E;abE;komm0;ld,)g$ommE;$0;ll25mi@$/(höriU;bOiInHpoc4rFuE;`,ropä1;a#E*,folg,=6lö~,wa#s$e1Q;t$s;*,t(6;m1nE;bHh.GnFzel=&e7;ls;ahm0;m0Zt0;rüc4;$eA;am0eKgbJiG[Fu0ZörfE;#0%;#;$)FnEvid5;(;e,mäd2; v9;fizi3`gi%t0utE;sc8;du HhEo6;a[kt%1Ief,iE;`,nabesu#E;es;lEv9;a&e0J;a03eVilUlutv%g]ß0oRrMuIüE;#1hGrg%E;!initiaE;tiv0;^;&esErs2;aF=us0FläEtagsab(ord^3v9;&%A;n)a6;/#eF]f,oEöt2;s#ür0t;!nE;!kollE;eg0;rcEusquN;heE;_;d,l;am3fr.u>)Khörd0rIsGtrE;iEoffP;eb;#äft<0Qu#eE;r,s;ekEg)eFi#t0Q&;et;<1;dInGrriFsf,ueE;rn;%0;/0kE;dar`h0$;$1;a2b0Bgab,kbar,l06nYrUsQuE;fH(,sE;lä06sE;#ußv9?BprE;ac4;$tKsFtE;ritt;i#ts[tFtä&E;is2;sv9;orsiE;tz5;=6;c4ylsu#5;$C;*;he;b.tsGgum$3t$v]lE;fa6;+;plätz0we6;(IhHlag0sEwa6;?Bprüc8ta6;lt;heA;ä>1;hörEklagt0)ellP;i(E;!n,r;exaFt%natE;ive;&1;%;ar;$dJ(ord^HsE;?BpE;[2;ht;+A;!n;!e;#0;$",
     "MaleName": "true¦:aXbob,dnalevelc,eRfuosuoy,iOkJlGmehtak,nCo9qa8r7s5t3urahomot,werd,x2y0;aj,b5d0htan,kcor,nnos;de,nar;am,er;cidenLemha,n0reb7senrEtM;arg,ek;allad,ollo0sM;rik;adyh,evned,ime;istupa,ugnnuB;d0el,geid,llud7mle;erf0nalro;la;a2e1hguav,itsua,os0;am,irrM;mye,rrH;amon,droj,ed,itsirF;ladnek,op,r1zaflu0;ba;ae;c2i1narf,u0;ni;las,nim;a0in,u8;j,m;ahcal1gre,naja,ohs0y;eb;am;cnal,d4groeg,i2n1ss0;ej;ad,eg;j,lra0;hc;aw;kihci,muuy,t0;an2u0;os,r0;ah;ak,ih",
@@ -11805,14 +11805,14 @@ designate
     "Place": "true¦ams,b0fco,i0jfk,ord,phl,syd;cn",
     "Month": "true¦:i4lirpa,r0tsugua,zräm;au2eb0;me0otko;tpes,von,zed;naj,rbef;am,l0n0;uj",
     "WeekDay": "true¦:dnebann3gat0hcowttim;ierf,n1s0;mas,rennod;n0om;os",
-    "Pronoun": "true¦!1:#$:ch,er;a06b03dYeUiPjeKkeinJletzt$es,mCni#ts,paar,s6uns5viele05w0;a3e2i1o0;!bei,gegen,mOnaTrin,von;ev5r;l5nXr;nn,rum,s;!$;i4o0ämtP;l1v0;iele;#e0;m,n,r,s;#,e;an3e1i0;#,r;hr$e6i0;n,stO;!#0;!e0;!m,n,s;!eL;d1gli#e0neN;!n;e0wed$;!m,n,r0s;!mann;c3h1nwiewe0;it;m,n0r;!en;h,k;inige2r,s,t1u0;#;li#e;n,r,s;e3i0u;#,e0r;jen0s6;ig2;n1r1ss1;eide1iß#0;en;!n,r;ll0nd$em;!e0;!m,n,r,s",
+    "Pronoun": "true¦!1:#$:ch,ere;a04b01dWeSiNjeIkeinHletzt$s,mBni#ts,paar,s5uns,viele03w0;a3e2i1o0;!bei,gegen,mMnaRrin,von;ev4r;l4nVr;nn,rum,s;i4o0ämtO;l1v0;iele;#e0;m,n,r,s;#,e;an2e1i0;#,r;hr$5istO;!#0;!e0;!m,n,s;!eL;d1gli#e0neN;!n;e0weder;!m,n,r0s;!mann;c3h1nwiewe0;it;m,n0r;!en;h,k;inige2r,s,t1u0;#;li#e;n,r,s;e3i0u;#,e0r;jen0s6;ig2;n1r1ss1;eide1iß#0;en;!n,r;ll0nd$m;!e0;!m,n,r,s",
     "FirstName": "true¦nelly",
     "Person": "true¦c0jaime,rush limbaugh,sung,tiger woods,virgin mary;arson palmer,ruz",
     "Currency": "true¦cent2dollar2euro2frank1krone0rubel,y1;!n;en;!s",
     "Unit": "true¦ampere,bHgEheDk5litAm1quadrat6t0volt,w9zenti6;erFonneA;e1illi0;g9li4me4;ga0t6;bCw4;ilo2ubik0;me0;ter;!b8g3met1w0;att;er0;!n;ramm;ktar,rtz;ig1ra0;d,mm;ab0;yte",
     "TextCardinal": "true¦achtDb9drei7e6fünfDhundert,m9n5s2tausend,vierDz0;eEw0;anz6ei,ölf;ech1ieb0;en,zA;s,z9;eun7ull;ins,lf;!ze7ß0;ig;illi0;arde1on0;!en;!n;!z0;e0ig;hn",
     "Modal": "true¦d9k7m2soll1w0;illBollt7;!st,t6;ag9och7u2ö1ü0;sst,ßt;ch5gt;ss0ß0;!t1;ann4onn2önnt0;!e2;arf2urf0ürft;te0;!n,st,t;!st",
-    "Possessive": "true¦:e1me1ne1re1s0;er1n2rhi;n1r0;esnu,hi,ue;ie0;d,m,s",
+    "Possessive": "true¦d5eu3ihr2m5sein1unser0;!e3;e5s;e1s;er,re0;!m,n,r,s;ein0;!e0s;!m,n,r",
     "TextOrdinal": "true¦achtEbBdr9e8fünf7hundert6mBn5s2tausenDvier7z0;eGw0;anziEeiGölfG;ech1ieb0;enEte,zB;sDzA;eun1ullC;ersBsB;te,z7;lf9rs9;ei0it8;ze6ßi5;illi0;ar0ons5;ds4;e,z0;e1i0;gs1;hn0;te"
   };
 
@@ -11959,7 +11959,7 @@ designate
     })
   };
 
-  const toArray$4 = function (trie) {
+  const toArray$5 = function (trie) {
     const nodes = parseNodes(trie);
     const all = [];
     const stack = [{ index: 0, pref: '', edge: -1 }];
@@ -12000,7 +12000,7 @@ designate
     if (str.match(':')) {
       symbols(trie);
     }
-    return toArray$4(trie)
+    return toArray$5(trie)
   };
 
   const unpack = function (str) {
@@ -12070,7 +12070,59 @@ designate
     'wer': 'QuestionWord',// who
     'wie': 'QuestionWord',// how
     'warum': 'QuestionWord',// why
+    'wieso': 'QuestionWord',// how come
+    'weshalb': 'QuestionWord',// for what reason
+    'weswegen': 'QuestionWord',// for what reason
+    'wem': 'QuestionWord',// to whom
+    'wen': 'QuestionWord',// whom
+    'wessen': 'QuestionWord',// whose
+    'wieviel': 'QuestionWord',// how much
+    'wieviele': 'QuestionWord',// how many
+    'womit': 'QuestionWord',// with what
+    'wofür': 'QuestionWord',// for what
+    'wovon': 'QuestionWord',// of what
+    'woran': 'QuestionWord',// on what
+    'worauf': 'QuestionWord',// on what
+    'worüber': 'QuestionWord',// about what
+    'wozu': 'QuestionWord',// what for
+    'wodurch': 'QuestionWord',// by what
+    'wogegen': 'QuestionWord',// against what
+    'wonach': 'QuestionWord',// after what
+    'worin': 'QuestionWord',// in what
+    'woraus': 'QuestionWord',// out of what
+    // 'welcher' is a determiner here - it becomes a QuestionWord at the start of a question, in the postTagger
     'achte': 'TextOrdinal',
+
+    // adverbs of direction and amount
+    'her': 'Adverb',
+    'hin': 'Adverb',
+    'herein': 'Adverb',
+    'heraus': 'Adverb',
+    'hinein': 'Adverb',
+    'hinaus': 'Adverb',
+    'herum': 'Adverb',
+    'zurück': 'Adverb',
+    'genug': 'Adverb',
+    'bisschen': 'Adverb',
+    'mehr': 'Adverb',
+    'weniger': 'Adverb',
+    // 'darin' is 'in it', more than it is a name
+    'darin': 'Adverb',
+    // a weekday, like the other six - it is also in our list of masculine nouns
+    'dienstag': 'WeekDay',
+    // 'fern' is far-away, more than it is a name
+    'fern': 'Adjective',
+    // present-participles that are adjectives in their own right
+    'fließend': 'Adjective',
+    'dringend': 'Adjective',
+    'spannend': 'Adjective',
+    'wütend': 'Adjective',
+    'hervorragend': 'Adjective',
+    'ausreichend': 'Adjective',
+    'entscheidend': 'Adjective',
+    'bedeutend': 'Adjective',
+    'abwesend': 'Adjective',
+    'anwesend': 'Adjective',
 
     // negation
     'nicht': ['Adverb', 'Negative'],
@@ -12130,10 +12182,62 @@ designate
     'einige': 'Determiner',
     'einigen': 'Determiner',
     'einiger': 'Determiner',
+    // 'the same' - 'dieselben Augen'
+    'derselbe': 'Determiner',
+    'dieselbe': 'Determiner',
+    'dasselbe': 'Determiner',
+    'denselben': 'Determiner',
+    'demselben': 'Determiner',
+    'derselben': 'Determiner',
+    'desselben': 'Determiner',
+    'dieselben': 'Determiner',
+
+    // greetings and interjections
+    'hallo': 'Expression',// hello
+    'hi': 'Expression',
+    'hey': 'Expression',
+    'servus': 'Expression',
+    'moin': 'Expression',
+    'tschüss': 'Expression',// bye
+    'tschüs': 'Expression',
+    'tschau': 'Expression',
+    'ciao': 'Expression',
+    'ade': 'Expression',
+    'danke': 'Expression',// thanks - 'ich danke dir' is caught by the homograph-verb pass
+    'dankeschön': 'Expression',
+    'bitteschön': 'Expression',
+    'bitte': 'Expression',// please — far more common than 'ich bitte'
+    'ja': 'Expression',// yes - mid-clause 'ja' is put back to an adverb, in the postTagger
+    'jawohl': 'Expression',
+    'okay': 'Expression',
+    'ok': 'Expression',
+    'entschuldigung': 'Expression',// sorry - 'die Entschuldigung' is caught by the titlecase pass
+    'verzeihung': 'Expression',
+    'ach': 'Expression',
+    'oh': 'Expression',
+    'aha': 'Expression',
+    'hm': 'Expression',
+    'naja': 'Expression',
+    'tja': 'Expression',
+    'oje': 'Expression',
+    'aua': 'Expression',
+    'autsch': 'Expression',
+    'hurra': 'Expression',
+    'juhu': 'Expression',
+    'prost': 'Expression',
+    'pfui': 'Expression',
+    'igitt': 'Expression',
+    'hoppla': 'Expression',
+    // 'guten Morgen', 'auf Wiedersehen' are tagged in the postTagger - their nouns are titlecased
+
+    // today, tomorrow, yesterday
+    'heute': 'Date',
+    'morgen': 'Date',// tomorrow — 'Morgen' (morning) is caught by the titlecase pass
+    'gestern': 'Date',
+    'übermorgen': 'Date',
+    'vorgestern': 'Date',
 
     // common adverbs/particles the lexicon mis-tags
-    'morgen': 'Adverb',// tomorrow — 'Morgen' (morning) is caught by the titlecase pass
-    'bitte': 'Adverb',// please — far more common than 'ich bitte'
     'etwas': 'Pronoun',// something
   };
 
@@ -12223,7 +12327,27 @@ designate
       }
     });
   });
-  // console.log(lexicon['zweite'])
+  // 3rd pass - the regular endings of our adjectives - 'frisch' → 'frische', 'frischen', 'frischer' ..
+  // these come last, so that a verb or a noun with the same spelling keeps its tag - 'ich [reiche]', 'das [Alter]'
+  const endings = ['e', 'er', 'en', 'es', 'em'];
+  unpacked.Adjective.forEach(w => {
+    // 'müde' → 'müder', 'dunkel' → 'dunkle', 'teuer' → 'teure'
+    const stems = [w.replace(/e$/, '')];
+    if (/[^aeiouäöü](el|er)$/.test(w)) {
+      stems.push(w.replace(/e([lr])$/, '$1'));
+    }
+    // 'dritt' and 'zweit' are numbers - 'im dritten Stock'
+    if (lexicon$1[stems[0] + 'e'] === 'TextOrdinal') {
+      return
+    }
+    stems.forEach(stem => {
+      endings.forEach(end => {
+        if (!lexicon$1[stem + end]) {
+          lexicon$1[stem + end] = 'Adjective';
+        }
+      });
+    });
+  });
   // names of people and places, shared by every language - our own words win
   Object.keys(properNouns).forEach(tag => {
     Object.keys(unpack(properNouns[tag])).forEach(w => {
@@ -12385,7 +12509,7 @@ designate
     compute: { root: root },
     methods: {
       two: {
-        transform: methods
+        transform: methods$1
       }
     },
     words: lexicon$1,
@@ -12880,17 +13004,17 @@ designate
   const endsNewline = /\n\s*$/;
   const startsLower = /^\p{Ll}/u;
   const firstWord = /^\p{L}+/u;
-  const toSet = str => new Set(str.split(/\s+/));
+  const toSet$1 = str => new Set(str.split(/\s+/));
 
   // an ordinal comes after one of these - 'der 3. Mann'
-  const before = toSet(`am im vom zum beim zur der die das den dem des ein eine einen einem einer
+  const before = toSet$1(`am im vom zum beim zur der die das den dem des ein eine einen einem einer
   jeder jede jedes jeden mein meine meinen sein seine seinen ihr ihre ihren unser unsere unseren
   und bis oder ab seit nach v.`);
   // .. or before one of these - '3. Mai'
-  const months = toSet(`Januar Jänner Februar März April Mai Juni Juli August September Oktober November Dezember
+  const months = toSet$1(`Januar Jänner Februar März April Mai Juni Juli August September Oktober November Dezember
   Jan Feb Mär Apr Jun Jul Aug Sep Sept Okt Nov Dez`);
   // .. but these begin a new sentence - 'Sie wohnt im 4. Das ist hoch.'
-  const starters = toSet(`Der Die Das Er Sie Es Ich Du Wir Ihr Man Wer Was Wie Wo Wann Warum
+  const starters = toSet$1(`Der Die Das Er Sie Es Ich Du Wir Ihr Man Wer Was Wie Wo Wann Warum
   Und Aber Doch Oder Denn Da Dort Hier Dann Danach Nun Also Auch Heute Morgen Jetzt Später`);
 
   // does the sentence carry on, after this period?
@@ -13393,14 +13517,15 @@ designate
   // a separable verb is written as one word, at the end of a subordinate clause
   // 'weil ich dich anrufe', 'ob er mitkommt'
   // - we may only know 'rufe' and 'kommt', so look for the verb behind the prefix
-  const prefixes$1 = [
+  const prefixes$2 = [
     'zusammen', 'zurück', 'weiter', 'vorbei', 'heraus', 'herein', 'hinaus', 'hinein', 'herum', 'fort', 'fest',
     'nach', 'teil', 'weg', 'vor', 'mit', 'los', 'her', 'hin', 'ein', 'bei', 'aus', 'auf', 'ab', 'an', 'zu',
   ];
   const finite = ['PresentTense', 'PastTense'];
   const persons$2 = ['FirstPerson', 'SecondPerson', 'ThirdPerson', 'FirstPersonPlural', 'SecondPersonPlural', 'ThirdPersonPlural'];
 
-  const toArray$3 = (tags) => (typeof tags === 'string' ? [tags] : tags || []);
+  // a word like 'constructor' finds something on the object itself, that is not a tag
+  const toArray$4 = (tags) => [tags].flat().filter((tag) => typeof tag === 'string');
 
   const separable = function (terms, i, world) {
     const term = terms[i];
@@ -13410,19 +13535,19 @@ designate
       return null
     }
     const lexicon = world.model.one.lexicon;
-    const known = toArray$3(lexicon[str]);
+    const known = toArray$4(lexicon[str]);
     // only an unknown word, or one that we know as a noun
     // (an unknown word may have been guessed as a plain verb, already)
     const isGuess = known.length === 0 && term.tags.size === 1;
     if ((term.tags.has('Verb') && !isGuess) || known.some((tag) => tag !== 'Plural' && tag !== 'Noun' && !/Noun$/.test(tag))) {
       return null
     }
-    for (let k = 0; k < prefixes$1.length; k += 1) {
-      const prefix = prefixes$1[k];
+    for (let k = 0; k < prefixes$2.length; k += 1) {
+      const prefix = prefixes$2[k];
       if (!str.startsWith(prefix) || str.length < prefix.length + 3) {
         continue
       }
-      const tags = toArray$3(lexicon[str.slice(prefix.length)]);
+      const tags = toArray$4(lexicon[str.slice(prefix.length)]);
       // an infinitive - 'sie werden mitkommen'
       // or a conjugated verb, with a person - 'rufe', 'kommt'
       const isVerb = tags.includes('Infinitive') || (tags.some((tag) => finite.includes(tag)) && tags.some((tag) => persons$2.includes(tag)));
@@ -13446,7 +13571,8 @@ designate
     secondPlural: 'SecondPersonPlural',
     thirdPlural: 'ThirdPersonPlural',
   };
-  const toArray$2 = (tags) => (typeof tags === 'string' ? [tags] : tags || []);
+  // a word like 'constructor' finds something on the object itself, that is not a tag
+  const toArray$3 = (tags) => [tags].flat().filter((tag) => typeof tag === 'string');
 
   const lowercaseVerb = function (terms, i, world) {
     const term = terms[i];
@@ -13455,12 +13581,12 @@ designate
       return null
     }
     const lexicon = world.model.one.lexicon;
-    const known = toArray$2(lexicon[str]);
+    const known = toArray$3(lexicon[str]);
     if (known.length === 0 || !known.every((tag) => tag === 'Plural' || /Noun$/.test(tag))) {
       return null
     }
     // is it a form of a verb that we know?
-    const isVerb = (inf) => toArray$2(lexicon[inf]).includes('Infinitive');
+    const isVerb = (inf) => toArray$3(lexicon[inf]).includes('Infinitive');
     const found = world.methods.two.transform.verb.lookup(str, { isVerb, known: true, tenses: Object.keys(tenses$1) });
     if (!found) {
       return null
@@ -13497,7 +13623,8 @@ designate
       return null
     }
     let hasEnding = false;
-    if (parts.length > 2 && isEnding.test(parts[parts.length - 1])) {
+    // 'einhundertzweite|n', and a plain 'erste|n', 'dritte|r'
+    if (isEnding.test(parts[parts.length - 1])) {
       parts.pop();
       hasEnding = true;
     }
@@ -13884,6 +14011,53 @@ designate
     prefixPatterns
   };
 
+  // roughly split each sentence into its clauses - at a comma, a colon or a semicolon
+  // (this is quickSplit from compromise, without its english words. it will come from compromise/shared in its next release)
+  const hasComma = /[,:;、，：；]/;
+  const isNumber = /^[0-9]+$/;
+
+  // is the comma before this term the end of a clause?
+  const isSplit = function (terms, i) {
+    const term = terms[i];
+    const before = terms[i - 1];
+    // a place or a date goes on, over its comma - 'toronto, canada', 'tuesday, march 2nd'
+    if (term.tags.has('Place') || term.tags.has('Date') || before.tags.has('Date')) {
+      return false
+    }
+    // so does a list of adjectives - 'pretty, nice, and fun'
+    if (term.tags.has('Adjective') || before.tags.has('Adjective')) {
+      return false
+    }
+    // .. and a list of small numbers - '1, 2, 3'
+    const len = term.normal.length;
+    if ((len === 1 || len === 2 || len === 4) && isNumber.test(term.normal)) {
+      return false
+    }
+    return true
+  };
+
+  // turn a list of sentences into a list of clauses
+  const quickSplit = function (document) {
+    const clauses = [];
+    document.forEach(terms => {
+      let start = 0;
+      for (let i = 0; i < terms.length - 1; i += 1) {
+        if (hasComma.test(terms[i].post) && isSplit(terms, i + 1)) {
+          clauses.push(terms.slice(start, i + 1));
+          start = i + 1;
+        }
+      }
+      if (start < terms.length) {
+        clauses.push(terms.slice(start));
+      }
+    });
+    return clauses
+  };
+
+  var methods = {
+    two: { quickSplit },
+  };
+
   var tagger$1 = {
     compute: {
       preTagger: tagger$2
@@ -13891,18 +14065,238 @@ designate
     model: {
       two: model
     },
+    methods,
     hooks: ['preTagger']
+  };
+
+  // the left-right tagger - rules that change one term, by looking at the word or tag on either side of it.
+  // this is the same rule-format, and the same runner, as compromise's own 'left-right' tagger
+  // - it is copied here because compromise does not export it yet.
+  // this file has no language in it. the rules are in ./by-word.js and ./by-tag.js
+
+  // a neighbour is a word or a #Tag
+  const isContext = /^(?:#[A-Za-z][A-Za-z0-9]*|[\p{L}\p{N}][\p{L}\p{N}'’-]*)$/u;
+  // an action is a #Tag to add, or a !#Tag to remove
+  const isAction = /^!?#[a-z][a-z0-9]*$/i;
+
+  // 'foo', '#Noun', or '(foo|#Noun)' - these all describe one neighbour
+  const parseContext = function (str, fail) {
+    const isList = str.startsWith('(') && str.endsWith(')');
+    const list = isList ? str.slice(1, -1).split('|') : [str];
+    if ((isList && list.length < 2) || list.some(s => !isContext.test(s))) {
+      fail();
+    }
+    const words = new Set();
+    const tags = [];
+    list.forEach(s => {
+      if (s.startsWith('#')) {
+        tags.push(s.slice(1));
+      } else {
+        words.add(s);
+      }
+    });
+    return { words, tags }
+  };
+
+  // turn '[left] _ [right] -> #Tag | !#Tag' into an object
+  const parse = function (key, str) {
+    const fail = () => {
+      throw new Error(`Invalid left-right rule for "${key}": ${str}. Expected "[left] _ [right] -> #Tag | !#Tag".`)
+    };
+    if (typeof str !== 'string') {
+      fail();
+    }
+    const parts = str.split('->').map(s => s.trim());
+    if (parts.length !== 2) {
+      fail();
+    }
+    // every action is done, in this order
+    const actions = parts[1].split('|').map(s => {
+      s = s.trim();
+      if (!isAction.test(s)) {
+        fail();
+      }
+      return s.startsWith('!') ? { unTag: s.slice(2) } : { tag: s.slice(1) }
+    });
+    // '_' is our term, with one neighbour at most on each side
+    const terms = parts[0].split(/\s+/);
+    const index = terms.indexOf('_');
+    if (index < 0 || index > 1 || terms.length - index > 2) {
+      fail();
+    }
+    const rule = { actions, reason: str };
+    if (index === 1) {
+      let left = terms[0];
+      if (left.startsWith('^')) {
+        left = left.slice(1);
+        // how far our term is from the start of its clause
+        rule.start = left ? 1 : 0;
+      }
+      if (left) {
+        rule.pre = parseContext(left, fail);
+      }
+    }
+    if (index < terms.length - 1) {
+      let right = terms[index + 1];
+      if (right.endsWith('$')) {
+        right = right.slice(0, -1);
+        // how far our term is from the end of its clause
+        rule.end = right ? 1 : 0;
+      }
+      if (right) {
+        rule.post = parseContext(right, fail);
+      }
+    }
+    return rule
+  };
+
+  // parse all the rules once, when the model loads.
+  // a key can be several words - 'foo|bar'
+  const compile$1 = function (rules) {
+    const out = {};
+    Object.entries(rules).forEach(([key, list]) => {
+      if (typeof list !== 'string' && !Array.isArray(list)) {
+        throw new Error(`Left-right rules for "${key}" must be a string or an array.`)
+      }
+      const parsed = [list].flat().map(str => parse(key, str));
+      key.split('|').forEach(k => {
+        k = k.replace(/^#/, '');
+        out[k] = out[k] || [];
+        out[k].push(...parsed);
+      });
+    });
+    return out
+  };
+
+  // no context means anything can be on that side
+  const isMatch = function (term, context) {
+    if (context === undefined) {
+      return true
+    }
+    if (!term) {
+      return false
+    }
+    // the 'in' of 'im'
+    if (context.words.has(term.normal) || (term.machine && context.words.has(term.machine))) {
+      return true
+    }
+    return context.tags.some(tag => term.tags.has(tag))
+  };
+
+  // find the rules in this list that fit the term at i
+  const collect = function (list, terms, i, todo) {
+    for (let r = 0; r < list.length; r += 1) {
+      const rule = list[r];
+      if (rule.start !== undefined && i !== rule.start) {
+        continue
+      }
+      if (rule.end !== undefined && i !== terms.length - 1 - rule.end) {
+        continue
+      }
+      if (isMatch(terms[i - 1], rule.pre) && isMatch(terms[i + 1], rule.post)) {
+        todo.push([terms[i], rule]);
+      }
+    }
+  };
+
+  // go through the document once.
+  // every rule looks at the tags as they were, and then all the tagging is done at the end.
+  const leftRight$2 = function (document, model, world) {
+    const { byWord, byTag } = model;
+    const { setTag, unTag } = world.methods.one;
+    const todo = [];
+    document.forEach(terms => {
+      for (let i = 0; i < terms.length; i += 1) {
+        const term = terms[i];
+        if (Object.hasOwn(byWord, term.normal)) {
+          collect(byWord[term.normal], terms, i, todo);
+        }
+        // the 'dem' of 'im'
+        if (term.machine && term.machine !== term.normal && Object.hasOwn(byWord, term.machine)) {
+          collect(byWord[term.machine], terms, i, todo);
+        }
+        term.tags.forEach(tag => {
+          if (Object.hasOwn(byTag, tag)) {
+            collect(byTag[tag], terms, i, todo);
+          }
+        });
+      }
+    });
+    todo.forEach(([term, rule]) => {
+      const reason = 'left-right: ' + rule.reason;
+      rule.actions.forEach(action => {
+        if (action.unTag) {
+          unTag([term], action.unTag, world.model.one.tagSet, reason);
+        } else {
+          setTag([term], action.tag, world, null, reason);
+        }
+      });
+    });
+  };
+
+  // rules for one word, by the word or tag on either side of it.
+  // '_' is our word - '_ million -> #TextValue' means 'before the word "million", tag this as a TextValue'
+  // the syntax is in ./README.md
+  var byWord = {
+    // 'mit [einer] Million Menschen' - it is the number one, not 'a'
+    einer: ['_ (million|milliarde|billion|billiarde) -> #TextValue'],
+
+    // 'am [besten]', 'am [liebsten]' - the superlative adverb, after 'an dem'
+    'besten|liebsten|meisten|schnellsten|schönsten': ['dem _ -> #Adverb'],
+    // '[Liebe] Grüße', '[Liebe] Anna' - a greeting, not 'lieben' - but 'Liebe deinen Nächsten!'
+    liebe: ['^ _ #Noun -> #Adjective'],
+    // 'als ich [jung] war' - but 'Herr Jung'
+    jung: ['(#Pronoun|sehr|zu|so|noch) _ -> #Adjective'],
+    // '[trotz] des Regens', '[wegen] des Wetters'
+    'trotz|wegen': ['_ (#Determiner|#Possessive|#Noun) -> #Preposition'],
+    // 'ein [paar] Tage'
+    paar: ['ein _ -> #Determiner'],
+
+    // '[statt] des Autos', and '[statt] zu arbeiten'
+    'statt|anstatt': ['_ (#Determiner|#Possessive|#Noun) -> #Preposition', '_ zu -> #Conjunction'],
+    // '[während] des Tages' - but 'während der Mann schlief'
+    während: ['_ (des|eines|meines|deines|seines|ihres|unseres|dieses) -> #Preposition'],
+    // 'die Musik ist [laut]' - but 'laut dem Bericht'
+    laut: ['_ $ -> #Adjective', '(sehr|zu|so|ganz) _ -> #Adjective'],
+    // 'es ist [schade]', '[schade] um das Geld' - not 'schaden'
+    schade: ['(ist|war|wäre|wie|sehr|zu) _ -> #Adjective', '^ _ (um|dass) -> #Adjective'],
+  };
+
+  // rules for any word that has this tag, by the word or tag on either side of it.
+  // '_' is our word - '_ #Verb -> #Pronoun' means 'before a Verb, tag this as a Pronoun'
+  // the syntax is in ./README.md
+  var byTag = {
+    '#Determiner': [
+      // a determiner with no noun after it is a pronoun - '[das] ist gut', '[alle] außer ihm'
+      '_ (#Verb|#Preposition) -> #Pronoun',
+    ],
+  };
+
+  // this is called by the postTagger, before its other rules
+  var leftRight$1 = {
+    model: {
+      two: {
+        leftRight: {
+          byWord: compile$1(byWord),
+          byTag: compile$1(byTag),
+        },
+      },
+    },
+    methods: {
+      two: { leftRight: leftRight$2 },
+    },
   };
 
   // a command begins with its verb - 'Geh nach Hause!', 'Gib mir das Buch.', 'Kommen Sie herein!'
   // - so does a question, and german capitalizes both nouns and first words ('Ruf mich an' / 'Ruf und Ehre')
 
-  const subjects$2 = new Set(['ich', 'du', 'er', 'wir', 'ihr', 'man']);
+  const subjects$3 = new Set(['ich', 'du', 'er', 'wir', 'ihr', 'man']);
   const politeWords = new Set(['bitte', 'also', 'nun', 'los']);
-  const toArray$1 = (tags) => (typeof tags === 'string' ? [tags] : tags || []);
+  // a word like 'constructor' finds something on the object itself, that is not a tag
+  const toArray$2 = (tags) => [tags].flat().filter((tag) => typeof tag === 'string');
 
   const isInfinitive$1 = function (str, lexicon) {
-    return Object.prototype.hasOwnProperty.call(lexicon, str) && toArray$1(lexicon[str]).includes('Infinitive')
+    return Object.prototype.hasOwnProperty.call(lexicon, str) && toArray$2(lexicon[str]).includes('Infinitive')
   };
 
   // a conjugated verb, that is not at the end of an infinitive-phrase
@@ -13940,17 +14334,23 @@ designate
       if (!str || term.tags.has('Imperative') || politeWords.has(str)) {
         return
       }
+      // an earlier step found something else here - 'Liebe Grüße', 'Statt des Autos'
+      // - but an adjective that was only guessed, for a word we do not know, is no finding - 'Zeig mir das Foto'
+      const isGuess = term.tags.has('Adjective') && !Object.prototype.hasOwnProperty.call(lexicon, str);
+      if ((term.tags.has('Adjective') && !isGuess) || term.tags.has('Preposition') || term.tags.has('Conjunction')) {
+        return
+      }
       // 'Gehen [Sie] nach Hause!'
       if (next && next.text === 'Sie' && isVerb(str)) {
         tag(term, 'sie-imperative');
         return
       }
       // a subject right after it is something else - 'Gehe ich ..', 'Kommt er ..'
-      if (next && subjects$2.has(next.normal)) {
+      if (next && subjects$3.has(next.normal)) {
         return
       }
       // words that we know as something else - 'Bitte', 'Morgen'
-      const known = toArray$1(lexicon[str]);
+      const known = toArray$2(lexicon[str]);
       const isNoun = known.some((t) => t === 'Noun' || /Noun$/.test(t));
       const verbTags = ['Verb', 'PresentTense', 'FirstPerson', 'SecondPersonPlural', 'ThirdPerson', 'Imperative', 'Infinitive'];
       if (known.length > 0 && !isNoun && !known.some((t) => verbTags.includes(t))) {
@@ -13987,10 +14387,10 @@ designate
     });
   };
 
-  // some verb-forms are also an adjective or an adverb - 'er [brach] sein Versprechen', 'ich [bitte] dich'
+  // some verb-forms are also an adjective, an adverb or an interjection - 'er [brach] sein Versprechen', 'ich [bitte] dich', 'ich [danke] dir'
   // right after a subject-pronoun, in a clause with no other verb, a form that agrees with it is the verb.
 
-  const subjects$1 = {
+  const subjects$2 = {
     ich: ['first'],
     du: ['second'],
     er: ['third'],
@@ -14009,17 +14409,18 @@ designate
     secondPlural: 'SecondPersonPlural',
     thirdPlural: 'ThirdPersonPlural',
   };
-  const toArray = (tags) => (typeof tags === 'string' ? [tags] : tags || []);
+  // a word like 'constructor' finds something on the object itself, that is not a tag
+  const toArray$1 = (tags) => [tags].flat().filter((tag) => typeof tag === 'string');
 
   const homographVerbs = function (doc) {
     const world = doc.world;
     const lexicon = world.model.one.lexicon;
     const verb = world.methods.two.transform.verb;
-    const isVerb = (inf) => toArray(lexicon[inf]).includes('Infinitive');
+    const isVerb = (inf) => toArray$1(lexicon[inf]).includes('Infinitive');
     doc.docs.forEach((terms) => {
       terms.forEach((term, i) => {
         const prev = terms[i - 1];
-        if (!prev || !subjects$1.hasOwnProperty(prev.normal) || !(term.tags.has('Adjective') || term.tags.has('Adverb'))) {
+        if (!prev || !subjects$2.hasOwnProperty(prev.normal) || !(term.tags.has('Adjective') || term.tags.has('Adverb') || term.tags.has('Expression'))) {
           return
         }
         // the clause already has its verb - 'er ist brach', 'ich habe bitte ..'
@@ -14035,7 +14436,7 @@ designate
           return
         }
         const found = verb.lookup(term.normal, { isVerb, known: true, tenses: Object.keys(tenses) });
-        const hit = found ? found.hits.find((o) => subjects$1[prev.normal].includes(o.person)) : null;
+        const hit = found ? found.hits.find((o) => subjects$2[prev.normal].includes(o.person)) : null;
         if (hit) {
           term.tags.clear();
           world.methods.one.setTag([term], ['Verb', tenses[hit.tense], persons[hit.person]], world, false, 'homograph-verb');
@@ -14044,58 +14445,1044 @@ designate
     });
   };
 
+  // a participle after 'sein' is either the perfect tense - 'er ist [gegangen]'
+  // or a predicate adjective - 'die Tür ist [geschlossen]', 'die Reise ist [anstrengend]'
+  // only verbs of motion or change-of-state build their perfect with 'sein', so any other participle is an adjective.
+
+  // participles of the verbs that take 'sein' - a prefixed verb ends in one of these ('angekommen', 'eingeschlafen')
+  const seinVerbs$1 = [
+    'gewesen', 'geworden', 'geblieben', 'gegangen', 'gekommen', 'gefahren', 'geflogen', 'gelaufen', 'gerannt',
+    'gefallen', 'gestiegen', 'gesunken', 'gesprungen', 'geschwommen', 'geritten', 'gekrochen', 'geschlichen',
+    'geklettert', 'gewandert', 'gereist', 'verreist', 'gezogen', 'getreten', 'gestürzt', 'gestolpert', 'gerutscht',
+    'geeilt', 'gehüpft', 'geflohen', 'entkommen', 'gefolgt', 'begegnet', 'gekehrt', 'gelandet', 'gestartet',
+    'gestorben', 'verstorben', 'ertrunken', 'gewachsen', 'geschehen', 'passiert', 'gelungen', 'misslungen',
+    'geglückt', 'geraten', 'entstanden', 'erschienen', 'verschwunden', 'gewichen', 'erwacht', 'gewacht',
+    'geschlafen', 'standen', 'gestanden', 'gesessen', 'gelegen', 'explodiert', 'geplatzt', 'gescheitert',
+    'geschmolzen', 'erschrocken', 'geboren', 'gedrungen', 'geflossen',
+  ];
+  // the same verbs behind a prefix that takes no 'ge-' - 'vergangen', 'entlaufen', 'zerfallen'
+  const noGe = /^(be|ver|er|ent|zer|emp|miss)(kommen|fallen|gangen|laufen|wachsen|fahren|flogen|stiegen|sunken|zogen|blieben|standen|storben|schwunden|schienen|wichen|trunken|sprungen|ronnen)$/;
+  const isSeinVerb = (str) => noGe.test(str) || seinVerbs$1.some((end) => str.endsWith(end));
+
+  // for a participle that the lexicon only knows as a verb - 'geschwollen', 'geöffnet', 'beschäftigt', 'besorgt'
+  const looksLikeParticiple = /^((.{2,}?)?ge.{2,}(en|t)|(be|ver|er|ent|zer|emp|miss).{2,}(en|t))$/;
+
+  // verbs that link a subject to its adjective, and are never an auxiliary - 'sie wirkt besorgt'
+  const linking$1 = ['{wirken}', '{scheinen}', '{bleiben}'];
+
+  const participleAdjectives = function (doc) {
+    const world = doc.world;
+    // 'ist im August [geschlossen]' - nothing but non-verbs between them
+    const tagAll = function (found, isSein) {
+      found.docs.forEach((terms) => {
+        const term = terms[terms.length - 1];
+        const str = term.normal || '';
+        const isPresent = term.tags.has('Participle') && term.tags.has('PresentTense');
+        if (!term.tags.has('Verb') || term.tags.has('Infinitive') || term.tags.has('Modal')) {
+          return
+        }
+        if (!term.tags.has('Participle') && !looksLikeParticiple.test(str)) {
+          return
+        }
+        // the perfect tense - 'ist gegangen'
+        if (isSein && !isPresent && isSeinVerb(str)) {
+          return
+        }
+        // stay inside the clause - 'er ist froh, dass sie [besucht] ..'
+        if (terms.slice(0, -1).some((t) => /[,;:]/.test(t.post) || t.tags.has('Conjunction'))) {
+          return
+        }
+        // the passive perfect - 'ist geschlossen [worden]'
+        const sentence = doc.document[term.index[0]] || [];
+        const after = sentence[term.index[1] + 1];
+        if (after && after.tags.has('Verb') && !/[,;:]/.test(term.post)) {
+          return
+        }
+        term.tags.clear();
+        world.methods.one.setTag([term], 'Adjective', world, false, 'participle-adj');
+      });
+    };
+    // 'ist im August [geschlossen]' - nothing but non-verbs between them
+    // - the possessive 'sein' has the same root as the verb, so ask for a verb
+    const after = '!#Verb{0,5} (#Participle|#Verb)';
+    tagAll(doc.match('{sein}').if('#Verb').growRight(after), true);
+    linking$1.forEach((verb) => tagAll(doc.match(verb).if('#Verb').growRight(after), false));
+  };
+
+  // fixes that need the rest of the clause -
+  //  a finite verb we did not know, a separated verb-prefix, a lower-case 'noun' or 'name',
+  //  and an adjective that is used as an adverb - 'er fährt [langsam]'
+
+  const inflected = /(e|er|en|es|em)$/;
+  const isLower = (term) => /^[a-zäöüß]/.test(term.text || '');
+  const isUpper = (term) => /^[A-ZÄÖÜ]/.test(term.text || '');
+  // a word like 'constructor' finds something on the object itself, that is not a tag
+  const toArray = (tags) => [tags].flat().filter((tag) => typeof tag === 'string');
+  const isNoun$1 = (term) => term.tags.has('Noun') && !term.tags.has('Pronoun');
+
+  // verbs that link a subject to its adjective - 'sie ist [müde]', 'es wird [kalt]'
+  const linking = new Set([
+    'sein', 'bin', 'bist', 'ist', 'sind', 'seid', 'war', 'warst', 'waren', 'wart', 'sei', 'seien', 'wäre', 'wärst', 'wären', 'gewesen',
+    'werden', 'werde', 'wirst', 'wird', 'werdet', 'wurde', 'wurdest', 'wurden', 'wurdet', 'würde', 'würden', 'geworden',
+    'bleiben', 'bleibe', 'bleibst', 'bleibt', 'blieb', 'blieben', 'geblieben',
+    'wirken', 'wirke', 'wirkst', 'wirkt', 'wirkte', 'wirkten', 'gewirkt',
+    'scheinen', 'scheine', 'scheinst', 'scheint', 'schien', 'schienen',
+  ]);
+  // 'haben' as the main verb says what someone has, not how - 'haben Sie ein Zimmer [frei]?'
+  const haben = new Set(['habe', 'hast', 'hat', 'haben', 'habt', 'hatte', 'hattest', 'hatten', 'hattet']);
+  const scheinen = new Set(['scheinen', 'scheine', 'scheinst', 'scheint', 'schien', 'schienen']);
+  // how the sun shines - 'der Mond scheint [hell]'
+  const brightness = new Set(['hell', 'heller', 'warm', 'wärmer', 'stark', 'stärker', 'schwach', 'grell', 'heiß', 'schön']);
+  // 'sie [sieht] müde [aus]'
+  const sehen = new Set(['sehe', 'siehst', 'sieht', 'sehen', 'seht', 'sah', 'sahst', 'sahen', 'saht']);
+
+  const toSet = (str) => new Set(str.split(' '));
+  const boundary = /[,;:!?–]/;
+  const articles = toSet('der die das den dem des ein eine einen einem einer eines kein keine keinen keinem keiner keines dieser diese dieses diesen diesem jeder jede jedes jeden jedem');
+
+  // is this an inflected form of an adjective we know? - 'alten', 'schnelle', 'kleiner'
+  const isAdjectiveForm = function (str, lexicon) {
+    if (!inflected.test(str)) {
+      return false
+    }
+    const stem = str.replace(inflected, '');
+    if (toArray(lexicon[stem]).includes('Adjective') || toArray(lexicon[stem + 'e']).includes('Adjective')) {
+      return true
+    }
+    // 'dunkle' is 'dunkel', and 'teure' is 'teuer'
+    const full = stem.replace(/([^aeiouäöü])([lr])$/, '$1e$2');
+    return full !== stem && toArray(lexicon[full]).includes('Adjective')
+  };
+
+  // 'geschenkt', 'gefrühstückt', 'bestellt', 'repariert'
+  const participleShape = /^((.{2,}?)?ge.{2,}(en|t)|(be|ver|er|ent|zer|emp|miss).{2,}(en|t)|.{3,}iert)$/;
+  // the words that start a relative clause - 'der Schlüssel, [den] du suchst'
+  const relatives$1 = toSet('der die das den dem denen dessen deren');
+
+  // verbs that describe their object - 'ich finde das [gut]', 'sie hält das Zimmer [sauber]', 'das lässt mich [kalt]'
+  const describing = toSet(
+    'halte hältst hält halten haltet hielt hielten gehalten lasse lässt lassen lasst ließ ließen gelassen ' +
+      'nenne nennst nennt nennen nannte nannten genannt finde findest findet finden fand fanden gefunden'
+  );
+  // 'das macht mich [glücklich]' - but 'er macht das [gut]' is how he does it
+  const machen = toSet('mache machst macht machen machte machtest machten gemacht');
+  const manner = toSet(
+    'gut besser schlecht schlechter schnell schneller langsam langsamer richtig falsch anders genauso ordentlich gründlich sorgfältig toll super prima einfach gern gerne oft selbst allein'
+  );
+  // 'er streicht die Wand [weiß]'
+  const painting = toSet(
+    'streiche streichst streicht streichen strich strichen gestrichen färbe färbst färbt färben färbte färbten gefärbt ' +
+      'male malst malt malen malte malten gemalt lackiere lackierst lackiert lackieren lackierte lackierten'
+  );
+  const colours = toSet('weiß schwarz rot blau grün gelb grau braun bunt rosa lila orange hell dunkel neu');
+  // 'wir essen gern [warm]' is about the food, not the eating
+  const eating = toSet('esse isst essen esst aß aßen gegessen trinke trinkst trinkt trinken trank tranken getrunken serviere servierst serviert servieren servierte servierten');
+  const served = toSet('warm kalt heiß roh lauwarm frisch pur kühl');
+  // 'sie fühlt sich [müde]'
+  const feeling = toSet('fühle fühlst fühlt fühlen fühlte fühltest fühlten gefühlt');
+  const reflexives$1 = toSet('sich mich dich uns euch');
+
+  // a noun or pronoun that is not inside a prepositional phrase
+  const isArgument = function (clause, i) {
+    const term = clause[i];
+    if (!(term.tags.has('Noun') || term.tags.has('Pronoun')) || term.tags.has('Date') || term.tags.has('Possessive')) {
+      return false
+    }
+    for (let k = i - 1; k >= 0 && k >= i - 3; k -= 1) {
+      if (clause[k].tags.has('Preposition')) {
+        return false
+      }
+      if (!(clause[k].tags.has('Determiner') || clause[k].tags.has('Adjective') || clause[k].tags.has('Possessive'))) {
+        break
+      }
+    }
+    return true
+  };
+
+  // does this adjective describe the subject or the object, and not the verb?
+  const isPredicative = function (clause, i) {
+    const str = clause[i].normal;
+    const has = (set) => clause.some((term) => set.has(term.normal) && term.tags.has('Verb'));
+    // (how you feel is 'gut' or 'besser', like how you do something)
+    if (has(feeling) && clause.some((term) => reflexives$1.has(term.normal))) {
+      return !manner.has(str)
+    }
+    if (has(eating) && served.has(str)) {
+      return true
+    }
+    // the rest need the adjective at the end, after a subject and an object - 'er findet [schnell] den Weg' is neither
+    const rest = clause.slice(i + 1);
+    if (!rest.every((term) => term.tags.has('Verb') || term.tags.has('Particle'))) {
+      return false
+    }
+    let count = 0;
+    for (let k = 0; k < i; k += 1) {
+      if (isArgument(clause, k)) {
+        count += 1;
+      }
+    }
+    if (count < 2) {
+      return false
+    }
+    if (has(describing)) {
+      return true
+    }
+    if (has(machen) && !manner.has(str)) {
+      return true
+    }
+    return has(painting) && colours.has(str)
+  };
+
+  // split a sentence at its commas and conjunctions
+  const getClauses$1 = function (terms) {
+    const clauses = [];
+    let clause = [];
+    terms.forEach((term) => {
+      if (term.tags.has('Conjunction') && clause.length > 0) {
+        clauses.push(clause);
+        clause = [];
+      }
+      clause.push(term);
+      if (/[,;:!?–]/.test(term.post || '')) {
+        clauses.push(clause);
+        clause = [];
+      }
+    });
+    if (clause.length > 0) {
+      clauses.push(clause);
+    }
+    return clauses
+  };
+
+  const isVerb = (term) => term.tags.has('Verb') && !term.tags.has('Particle');
+  const isLinking = (term) => linking.has(term.normal);
+
+  // is this clause only a subject, a linking-verb, and its description?
+  const isCopular = function (clause) {
+    const verbs = clause.filter(isVerb);
+    if (verbs.length === 0) {
+      return true
+    }
+    // 'sie sieht müde aus'
+    const last = clause[clause.length - 1];
+    if (last.normal === 'aus' && last.tags.has('Particle') && verbs.some((term) => sehen.has(term.normal))) {
+      return true
+    }
+    // 'er [muss] ruhig sein', 'sie [ist] früh aufgestanden'
+    const main = verbs.filter((term) => !term.tags.has('Modal') && !term.tags.has('Auxiliary'));
+    if (main.length === 0) {
+      return verbs.every(isLinking)
+    }
+    return main.every((term) => isLinking(term) || haben.has(term.normal))
+  };
+
+  // these join two main clauses, so the verb stays second
+  const coordinating = toSet('und oder aber denn sondern doch');
+
+  const subjects$1 = {
+    ich: /e$/,
+    du: /st$/,
+    er: /t$/,
+    sie: /(t|en)$/,
+    es: /t$/,
+    man: /t$/,
+    wer: /t$/,
+    wir: /en$/,
+    ihr: /t$/,
+  };
+
+  // endings of an adjective, more than of a verb - 'elegant', 'intelligent', 'lebhaft', 'wasserdicht'
+  const adjectiveLike = /(ant|ent|haft|echt|dicht|recht|fest|bereit|bunt|kalt|alt|hart|zart|laut|breit|weit|gut|rot|tot|satt|nett|glatt|matt|platt|fett|licht|sacht)$/;
+
+  // an unknown word in the verb's place, in a clause with no verb - 'sie [strickt] einen Schal', 'das Schiff [verlässt] den Hafen'
+  const unknownVerb = function (terms, world) {
+    const lexicon = world.model.one.lexicon;
+    const setTag = world.methods.one.setTag;
+    const isGuess = (term, ending) => {
+      // only a guess of ours, and never a capitalized word
+      if (!term || !term.tags.has('Adjective') || !isLower(term) || lexicon.hasOwnProperty(term.normal) || term.normal.length < 4) {
+        return false
+      }
+      return ending.test(term.normal) && !adjectiveLike.test(term.normal)
+    };
+    const toVerb = (term, subject) => {
+      term.tags.clear();
+      const tags = ['Verb', 'PresentTense'];
+      if (/[^s]t$/.test(term.normal) && !/^(ihr|du)$/.test(subject.normal)) {
+        tags.push('ThirdPerson');
+      }
+      setTag([term], tags, world, false, 'unknown-verb');
+    };
+    getClauses$1(terms).forEach((clause) => {
+      if (clause.some(isVerb)) {
+        return
+      }
+      const start = terms.indexOf(clause[0]);
+      const afterComma = start > 0 && /,/.test(terms[start - 1].post || '');
+      // the verb is second, after a pronoun or a noun-phrase
+      let i = 0;
+      // .. or it is last, in a clause that hangs off another one - 'weil sie heute [strickt]', 'das du [meinst]'
+      let isSub = false;
+      if (clause[0].tags.has('Conjunction')) {
+        isSub = !coordinating.has(clause[0].normal);
+        i += 1;
+      } else if (afterComma && relatives$1.has(clause[0].normal) && clause.length > 2) {
+        isSub = true;
+        i += 1;
+      } else if (afterComma && clause[1]) {
+        // .. or it is first, after the clause before it - 'weil sie arbeiten, [passt] die Oma auf'
+        const subject = clause[1];
+        const hasSubject = subject.tags.has('Determiner') || subject.tags.has('Possessive') || subject.tags.has('Noun');
+        const want = subjects$1.hasOwnProperty(subject.normal) ? subjects$1[subject.normal] : /(t|st)$/;
+        if (hasSubject && isGuess(clause[0], want)) {
+          toVerb(clause[0], subject);
+          return
+        }
+      }
+      const first = clause[i];
+      if (!first) {
+        return
+      }
+      let ending = /(t|st)$/;
+      let isPronoun = false;
+      if (subjects$1.hasOwnProperty(first.normal)) {
+        isPronoun = true;
+        ending = subjects$1[first.normal];
+        i += 1;
+      } else if (first.tags.has('QuestionWord')) {
+        i += 1;
+      } else {
+        if (first.tags.has('Determiner') || first.tags.has('Possessive')) {
+          i += 1;
+        }
+        while (clause[i] && clause[i].tags.has('Adjective') && clause[i + 1] && isNoun$1(clause[i + 1])) {
+          i += 1;
+        }
+        if (!clause[i] || !isNoun$1(clause[i])) {
+          return
+        }
+        i += 1;
+      }
+      let term = clause[i];
+      const last = clause[clause.length - 1];
+      if (isSub && last !== term && isGuess(last, ending)) {
+        term = last;
+      }
+      if (!isGuess(term, ending)) {
+        return
+      }
+      // after a noun, a verb has something to say - 'der Mann [nett]' is no sentence, 'das Schiff [verlässt] den Hafen' is
+      if (!isPronoun && !isSub && !clause[i + 1]) {
+        return
+      }
+      toVerb(term, first);
+    });
+  };
+
+  // a participle that we took for an adjective, with 'haben' - 'er hat ihr einen Ring [geschenkt]', 'weil sie spät [gefrühstückt] hat'
+  const notParticiple = toSet('bereit gesamt gerecht gescheit bekannt beliebt berühmt verrückt geeignet gewohnt begabt bestimmt erfahren verschieden zufrieden bescheiden entschieden verlegen erwachsen gesund');
+  const participleVerb = function (terms, world) {
+    const setTag = world.methods.one.setTag;
+    getClauses$1(terms).forEach((clause) => {
+      const n = clause.length;
+      if (n < 3) {
+        return
+      }
+      const isHaben = (term) => haben.has(term.normal) && term.tags.has('Verb');
+      let aux = clause.slice(0, -1).find(isHaben);
+      let term = clause[n - 1];
+      // the verbs swap, in a clause that hangs off another one
+      if (isHaben(term)) {
+        aux = term;
+        term = clause[n - 2];
+      }
+      if (!aux || !isLower(term) || !participleShape.test(term.normal) || notParticiple.has(term.normal)) {
+        return
+      }
+      // 'sie hat ein Zimmer [reserviert]' is spelled like 'sie reserviert ein Zimmer'
+      const isPresent = term.tags.has('PresentTense') && term.tags.has('ThirdPerson') && /t$/.test(term.normal);
+      if (!term.tags.has('Adjective') && !isPresent) {
+        return
+      }
+      // 'haben' is the only other verb
+      if (clause.some((t) => t !== aux && t !== term && isVerb(t))) {
+        return
+      }
+      term.tags.clear();
+      setTag([term], ['Verb', 'Participle', 'PastTense'], world, false, 'haben-participle');
+      setTag([aux], 'Auxiliary', world, false, 'haben-participle');
+    });
+  };
+
+  // 'der Schlüssel, [den] du suchst, liegt hier' - the verb is at the end of a relative clause
+  const relative = function (terms, world) {
+    const setTag = world.methods.one.setTag;
+    terms.forEach((term, i) => {
+      const prev = terms[i - 1];
+      const next = terms[i + 1];
+      if (!prev || !next || !relatives$1.has(term.normal) || !term.tags.has('Determiner')) {
+        return
+      }
+      // 'das Haus, [in] dem wir wohnen'
+      let head = prev;
+      if (prev.tags.has('Preposition') && terms[i - 2] && !boundary.test(prev.post || '')) {
+        head = terms[i - 2];
+      }
+      if (!/,/.test(head.post || '') || !head.tags.has('Noun') || boundary.test(term.post || '')) {
+        return
+      }
+      let end = i;
+      while (end < terms.length - 1 && !boundary.test(terms[end].post || '')) {
+        end += 1;
+      }
+      // 'das ist gut' has its verb second
+      if (end < i + 2 && !next.tags.has('Verb')) {
+        return
+      }
+      if (!isVerb(terms[end]) || next.tags.has('Verb')) {
+        return
+      }
+      // 'es regnet, die Kinder schlafen.' is two sentences - but 'der Mann, der Kinder mag, lacht' goes on
+      const goesOn = end < terms.length - 1;
+      if (isNoun$1(next) && !goesOn) {
+        return
+      }
+      term.tags.clear();
+      setTag([term], 'Pronoun', world, false, 'relative-pronoun');
+    });
+  };
+
+  // 'bis' before a whole clause is 'until' - 'wir spielen, [bis] es dunkel wird'
+  const bisClause = function (terms, world) {
+    const setTag = world.methods.one.setTag;
+    terms.forEach((term, i) => {
+      const prev = terms[i - 1];
+      const next = terms[i + 1];
+      if (term.normal !== 'bis' || !term.tags.has('Preposition') || !next) {
+        return
+      }
+      if (prev && !/,/.test(prev.post || '')) {
+        return
+      }
+      let end = i;
+      while (end < terms.length - 1 && !boundary.test(terms[end].post || '')) {
+        end += 1;
+      }
+      const hasSubject = (next.tags.has('Noun') && !next.tags.has('Date')) || next.tags.has('Determiner') || next.tags.has('Possessive');
+      if (end < i + 2 || !isVerb(terms[end]) || !hasSubject) {
+        return
+      }
+      term.tags.clear();
+      setTag([term], 'Conjunction', world, false, 'bis-clause');
+    });
+  };
+
+  // 'die Reise war lang und [anstrengend]' - a present-participle beside an adjective is one too
+  const coordinated = function (terms, world) {
+    const setTag = world.methods.one.setTag;
+    terms.forEach((term, i) => {
+      const and = terms[i - 1];
+      const before = terms[i - 2];
+      if (!before || !isLower(term) || !term.tags.has('Participle') || !term.tags.has('PresentTense')) {
+        return
+      }
+      if (/^(und|oder|aber)$/.test(and.normal) && before.tags.has('Adjective')) {
+        term.tags.clear();
+        setTag([term], 'Adjective', world, false, 'adj-and-participle');
+      }
+    });
+  };
+
+  // an adjective with no ending, before another adjective, says how - 'die [frisch] gewaschene Wäsche', '[hell] beleuchtet'
+  const beforeAdjective = function (terms, world) {
+    const setTag = world.methods.one.setTag;
+    terms.forEach((term, i) => {
+      const next = terms[i + 1];
+      if (!next || !term.tags.has('Adjective') || inflected.test(term.normal) || boundary.test(term.post || '')) {
+        return
+      }
+      if (!next.tags.has('Adjective') || !isLower(next)) {
+        return
+      }
+      // 'hell [beleuchtet]', 'wirklich [spannend]'
+      let found = participleShape.test(next.normal) || /end$/.test(next.normal);
+      // 'frisch [gewaschene] Wäsche'
+      if (!found && inflected.test(next.normal)) {
+        let k = i + 1;
+        while (terms[k] && terms[k].tags.has('Adjective') && !boundary.test(terms[k].post || '')) {
+          k += 1;
+        }
+        found = Boolean(terms[k]) && isNoun$1(terms[k]) && isUpper(terms[k]);
+      }
+      if (found) {
+        term.tags.clear();
+        setTag([term], 'Adverb', world, false, 'adj-before-adj');
+      }
+    });
+  };
+
+  // an amount of something - '[viel] Geld', '[wenig] Zeit'
+  // - and '[mehr] Wasser', '[weniger] Zeit', '[genug] Brot', '[etwas] Milch', whatever they were tagged
+  const amounts = toSet('viel wenig');
+  const moreOrLess = toSet('mehr weniger genug etwas');
+  const quantifier = function (terms, world) {
+    const setTag = world.methods.one.setTag;
+    terms.forEach((term, i) => {
+      const next = terms[i + 1];
+      const isAmount = (amounts.has(term.normal) && term.tags.has('Adverb')) || moreOrLess.has(term.normal);
+      if (!next || !isAmount || boundary.test(term.post || '')) {
+        return
+      }
+      if (isNoun$1(next) && isUpper(next) && !next.tags.has('Date')) {
+        term.tags.clear();
+        setTag([term], 'Determiner', world, false, 'amount-noun');
+        return
+      }
+      // 'sie ist [etwas] müde' is 'a little'
+      if (term.normal === 'etwas' && term.tags.has('Pronoun') && isLower(next) && (next.tags.has('Adjective') || next.tags.has('Adverb'))) {
+        term.tags.clear();
+        setTag([term], 'Adverb', world, false, 'etwas-adjective');
+      }
+    });
+  };
+
+  // the prefix of a separable verb, at the end of its clause - 'wir laden Freunde [ein]', 'wir sehen abends [fern]'
+  const prefixes$1 = new Set([
+    'ab', 'an', 'auf', 'aus', 'bei', 'ein', 'fest', 'fort', 'her', 'heraus', 'hervor', 'hin', 'hinzu', 'los', 'mit', 'nach', 'nieder',
+    'vor', 'voraus', 'weg', 'weiter', 'zu', 'zurecht', 'zurück', 'zusammen', 'zuteil', 'um', 'durch', 'über', 'unter',
+  ]);
+  const separated = function (terms, world) {
+    const setTag = world.methods.one.setTag;
+    getClauses$1(terms).forEach((clause) => {
+      const last = clause[clause.length - 1];
+      const str = last.normal;
+      const isPrefix = (prefixes$1.has(str) && last.tags.has('Preposition')) || (str === 'ein' && last.tags.has('Determiner')) || str === 'fern' || str === 'zurück';
+      if (!isPrefix || clause.length < 2 || last.tags.has('Particle')) {
+        return
+      }
+      // it needs a finite verb to belong to - but not 'er ist zurück'
+      // - and a modal keeps the prefix on its infinitive - 'ich will dich einladen'
+      const verbs = clause.slice(0, -1).filter((term) => term.tags.has('Verb') && !term.tags.has('Participle'));
+      if (verbs.length === 0 || verbs.every(isLinking) || verbs.some((term) => term.tags.has('Modal'))) {
+        return
+      }
+      last.tags.clear();
+      setTag([last], 'Particle', world, false, 'separated-prefix');
+    });
+  };
+
+  // an inflected adjective that the lexicon reads as a verb - 'ich kaufe [frische] Brötchen', 'einen [alten] Freund'
+  const inflectedAdjective = function (terms, world) {
+    const lexicon = world.model.one.lexicon;
+    const setTag = world.methods.one.setTag;
+    // which clause is each word in
+    const clauseOf = new Map();
+    getClauses$1(terms).forEach((clause) => clause.forEach((term) => clauseOf.set(term, clause)));
+    // 'den' was taken for a pronoun, before a 'verb' - '[den] kranken Jungen'
+    const toArticle = (prev, term, next) => {
+      if (articles.has(prev.implicit || prev.normal) && prev.tags.has('Pronoun') && next && isNoun$1(next) && isUpper(next) && !boundary.test(term.post || '')) {
+        prev.tags.clear();
+        setTag([prev], 'Determiner', world, false, 'article-adjective');
+      }
+    };
+    terms.forEach((term, i) => {
+      const prev = terms[i - 1];
+      const next = terms[i + 1];
+      const beforeNoun = Boolean(next) && isNoun$1(next) && isUpper(next) && !boundary.test(term.post || '');
+      // the first word of a sentence - '[Dunkle] Wolken ziehen auf', '[Frische] Luft ist gesund'
+      if (!prev) {
+        if (beforeNoun && term.tags.has('Verb') && inflected.test(term.normal) && isAdjectiveForm(term.normal, lexicon)) {
+          term.tags.clear();
+          setTag([term], 'Adjective', world, false, 'first-adjective-noun');
+        }
+        return
+      }
+      if (!isLower(term) || !inflected.test(term.normal) || boundary.test(prev.post || '')) {
+        return
+      }
+      const isVerbForm = term.tags.has('Verb') && !term.tags.has('Modal') && !term.tags.has('Auxiliary') && !term.tags.has('Particle');
+      if (!isVerbForm || linking.has(term.normal) || haben.has(term.normal)) {
+        return
+      }
+      const known = isAdjectiveForm(term.normal, lexicon);
+      // the clause has its verb already - 'wenn man [frische] Kräuter hinzufügt', 'wie [lange] dauert es?'
+      if (known && (beforeNoun || (term.tags.has('FirstPerson') && /e$/.test(term.normal)))) {
+        const others = (clauseOf.get(term) || []).filter((t) => t !== term && isVerb(t));
+        if (others.length > 0) {
+          term.tags.clear();
+          setTag([term], 'Adjective', world, false, 'adjective-not-verb');
+          toArticle(prev, term, next);
+          return
+        }
+      }
+      // the second of two noun-phrases has no verb of its own - 'frische Brezeln und [süße] Kuchen'
+      // - but 'ich koche und [süße] den Tee' has no noun before its 'und'
+      const before = terms[i - 2];
+      if (known && beforeNoun && /^(und|oder|sowie)$/.test(prev.normal) && before && isNoun$1(before) && !boundary.test(before.post || '')) {
+        const earlier = terms.slice(0, i - 1).some((t) => isVerb(t));
+        if (earlier) {
+          term.tags.clear();
+          setTag([term], 'Adjective', world, false, 'second-noun-phrase');
+          return
+        }
+      }
+      // 'einen [alten] freund', 'die [schnellen]'
+      // (the article may be the second half of 'im' or 'zum')
+      // - but 'wir müssen das [kühlen]' is still a verb
+      if (known && articles.has(prev.implicit || prev.normal) && (beforeNoun || !term.tags.has('Infinitive'))) {
+        term.tags.clear();
+        setTag([term], 'Adjective', world, false, 'article-adjective');
+        toArticle(prev, term, next);
+        return
+      }
+      // right before a noun, in a clause that has its verb already - 'sie isst [frische] Brötchen'
+      if (!next || !isNoun$1(next) || !isUpper(next) || boundary.test(term.post || '')) {
+        return
+      }
+      let hasVerb = false;
+      for (let k = i - 1; k >= 0 && !boundary.test(terms[k].post || '') && !terms[k].tags.has('Conjunction'); k -= 1) {
+        hasVerb = hasVerb || (terms[k].tags.has('Verb') && !terms[k].tags.has('Modal') && !terms[k].tags.has('Auxiliary'));
+      }
+      const afterModifier = prev.tags.has('Adjective') || prev.tags.has('Preposition') || prev.normal === 'zu';
+      if (hasVerb || (known && afterModifier)) {
+        term.tags.clear();
+        setTag([term], 'Adjective', world, false, 'verb-adjective-noun');
+        toArticle(prev, term, next);
+      }
+    });
+  };
+
+  // 'ein [bisschen] Hunger' counts the noun, and 'warte ein [bisschen]' is an adverb
+  const bisschen = function (terms, world) {
+    const setTag = world.methods.one.setTag;
+    terms.forEach((term, i) => {
+      const next = terms[i + 1];
+      if (term.normal !== 'bisschen' || isUpper(term)) {
+        return
+      }
+      const hasNoun = next && isNoun$1(next) && !boundary.test(term.post || '');
+      term.tags.clear();
+      setTag([term], hasNoun ? 'Determiner' : 'Adverb', world, false, 'ein-bisschen');
+    });
+  };
+
+  // german nouns and names are capitalized - so a lower-case one, in a properly-written sentence, is something else
+  const degree = toSet('sehr zu so ganz ziemlich recht total echt wirklich besonders etwas kaum extrem unglaublich relativ');
+  const lowerCase = function (terms, world) {
+    const lexicon = world.model.one.lexicon;
+    const setTag = world.methods.one.setTag;
+    if (!terms[0]) {
+      return
+    }
+    // a sentence typed without its capitals gives us less to go on
+    const strict = isUpper(terms[0]);
+    const toAdjective = (term, reason) => {
+      term.tags.clear();
+      setTag([term], 'Adjective', world, false, reason);
+    };
+    // 'sie sind sehr [reich]' - the last word, after a linking-verb and its adverbs
+    const isPredicate = (i) => {
+      const next = terms[i + 1];
+      const isLast = !next || boundary.test(terms[i].post || '') || next.tags.has('Conjunction');
+      if (!isLast) {
+        return false
+      }
+      let k = i - 1;
+      while (k > 0 && (terms[k].tags.has('Adverb') || terms[k].tags.has('Negative')) && !boundary.test(terms[k - 1].post || '')) {
+        k -= 1;
+      }
+      return k < i && isVerb(terms[k]) && isLinking(terms[k]) && !boundary.test(terms[k].post || '')
+    };
+    terms.forEach((term, i) => {
+      if (i === 0 || !isLower(term)) {
+        return
+      }
+      const prev = terms[i - 1];
+      const next = terms[i + 1];
+      const sameClause = !boundary.test(prev.post || '');
+      // 'der Garten ist [klein]' is not Frau Klein
+      if (term.tags.has('Person') || term.tags.has('ProperNoun')) {
+        // 'das ist anna' may be a name, but 'der garten ist klein' is not a surname
+        if (strict || (term.tags.has('LastName') && !term.tags.has('FirstName') && isPredicate(i))) {
+          toAdjective(term, 'lowercase-name');
+        }
+        return
+      }
+      if (!strict) {
+        // 'sie sind sehr [reich]' - but 'er ist lehrer' is still a noun
+        if (isNoun$1(term) && !term.tags.has('Date') && !term.tags.has('Value') && degree.has(prev.normal) && sameClause && isPredicate(i)) {
+          toAdjective(term, 'lowercase-predicate');
+        }
+        return
+      }
+      // 'sie hat [lange] Haare', 'ich habe [lange] gewartet' is not 'ich lange'
+      if (term.tags.has('Verb') && term.tags.has('FirstPerson') && /e$/.test(term.normal) && sameClause && prev.tags.has('Verb')) {
+        if (toArray(lexicon[term.normal.replace(/e$/, '')]).includes('Adjective')) {
+          toAdjective(term, 'verb-verb-adj');
+        }
+        return
+      }
+      // 'laut' with nothing to be 'according to' - 'die Stadt ist [laut]', 'sie haben [laut] gelacht'
+      if (term.normal === 'laut' && term.tags.has('Preposition')) {
+        if (!next || boundary.test(term.post || '') || !(next.tags.has('Determiner') || next.tags.has('Noun') || next.tags.has('Adjective') || next.tags.has('Value'))) {
+          toAdjective(term, 'laut-adj');
+        }
+        return
+      }
+      if (!isNoun$1(term) || term.tags.has('Date') || term.tags.has('Value')) {
+        return
+      }
+      // 'ein [alter] Freund', 'einen [grünen] Salat'
+      const before = prev.tags.has('Determiner') || prev.tags.has('Possessive') || prev.tags.has('Adjective') || prev.tags.has('Preposition');
+      if (before && sameClause && next && isNoun$1(next) && isUpper(next) && inflected.test(term.normal) && term.normal !== 'bisschen') {
+        toAdjective(term, 'lowercase-prenominal');
+        return
+      }
+      // 'sie sind sehr [reich]'
+      if (isPredicate(i)) {
+        toAdjective(term, 'lowercase-predicate');
+      }
+    });
+  };
+
+  // 'das' with no noun to point at is a pronoun - 'ist [das] dein Hund?', 'wie viel kostet [das]?'
+  const demonstratives = new Set(['das', 'dies', 'dieses']);
+  const pronouns = function (terms, world) {
+    const setTag = world.methods.one.setTag;
+    terms.forEach((term, i) => {
+      if (!demonstratives.has(term.normal) || !term.tags.has('Determiner')) {
+        return
+      }
+      const next = terms[i + 1];
+      const isLast = !next || /[,;:!?–]/.test(term.post || '');
+      let isPronoun = isLast || next.tags.has('Determiner') || next.tags.has('Possessive');
+      // 'ich finde das [gut]', 'ich mag das nicht so gern' - but not 'ich nehme das alte'
+      if (!isPronoun && !(next.tags.has('Adjective') && inflected.test(next.normal))) {
+        let k = i + 1;
+        const describes = (t) => t.tags.has('Adjective') || t.tags.has('Adverb') || t.tags.has('Negative');
+        while (terms[k] && describes(terms[k]) && !boundary.test(terms[k - 1].post || '')) {
+          k += 1;
+        }
+        const end = terms[k];
+        const stops = !end || boundary.test(terms[k - 1].post || '') || end.tags.has('Verb') || end.tags.has('Conjunction') || end.tags.has('Preposition');
+        isPronoun = k > i + 1 && stops;
+      }
+      if (isPronoun) {
+        term.tags.clear();
+        setTag([term], 'Pronoun', world, false, 'das-pronoun');
+      }
+    });
+  };
+
+  // 'ich gebe [ihr] Blumen' - the noun is the thing given, so 'ihr' is who gets it
+  const giving = new Set([
+    'gebe', 'gibst', 'gibt', 'geben', 'gebt', 'gab', 'gaben', 'schenke', 'schenkst', 'schenkt', 'schenken', 'schenkte', 'schenkten',
+    'zeige', 'zeigst', 'zeigt', 'zeigen', 'zeigte', 'zeigten', 'bringe', 'bringst', 'bringt', 'bringen', 'brachte', 'brachten',
+    'schicke', 'schickst', 'schickt', 'schicken', 'schickte', 'schickten', 'kaufe', 'kaufst', 'kauft', 'kaufen', 'kaufte', 'kauften',
+    'leihe', 'leihst', 'leiht', 'leihen', 'lieh', 'liehen', 'erzähle', 'erzählst', 'erzählt', 'erzählen', 'erzählte', 'erzählten',
+    'schreibe', 'schreibst', 'schreibt', 'schreiben', 'schrieb', 'schrieben',
+  ]);
+  // verbs that hand something over, so there is someone to get it
+  const transfer = /^(geb|gib|gab|schenk|bring|brach|schick|kauf|leih|lieh)/;
+  const yourVerb = toSet('habt seid wollt könnt müsst dürft sollt wisst mögt werdet wart hattet');
+  const objectStart = toSet('den dem einen einem diesen diesem');
+  const dativeIhr = function (terms, world) {
+    const setTag = world.methods.one.setTag;
+    const toPronoun = (term) => {
+      term.tags.clear();
+      setTag([term], 'Pronoun', world, false, 'dative-ihr');
+    };
+    terms.forEach((term, i) => {
+      const prev = terms[i - 1];
+      const next = terms[i + 1];
+      if (term.normal !== 'ihr' || !term.tags.has('Possessive') || !prev || !next || !isNoun$1(next)) {
+        return
+      }
+      // a verb that can only be about 'you all' - 'habt [ihr] Hunger?'
+      if (yourVerb.has(prev.normal) || (prev.tags.has('SecondPersonPlural') && !prev.tags.has('ThirdPerson') && !prev.tags.has('Imperative'))) {
+        toPronoun(term);
+        return
+      }
+      // 'ihr' is never possessive before a plural or a feminine noun - that is 'ihre Blumen', 'ihre Katze'
+      if (next.tags.has('Plural') || next.tags.has('FemaleNoun')) {
+        toPronoun(term);
+        return
+      }
+      // the subject is already there, so the noun is an object - 'ich gebe [ihr] Blumen'
+      const subject = terms[i - 2];
+      if (!prev.tags.has('Verb') || !subject || !(subject.tags.has('Noun') || subject.tags.has('Pronoun'))) {
+        return
+      }
+      // 'den Kuchen isst ihr Bruder'
+      let start = i - 2;
+      while (start > 0 && !boundary.test(terms[start - 1].post || '')) {
+        start -= 1;
+      }
+      if (objectStart.has(terms[start].normal)) {
+        return
+      }
+      // a masculine object would be 'ihren Kuchen'
+      if (next.tags.has('MaleNoun')) {
+        toPronoun(term);
+        return
+      }
+      // a neuter noun could be either - 'sie zeigt ihr Zimmer', 'ich gebe ihr Geld'
+      const isEnd = !terms[i + 2] || boundary.test(next.post || '');
+      if (next.tags.has('NeuterNoun')) {
+        if (transfer.test(prev.normal) && isEnd && subject.normal !== 'sie') {
+          toPronoun(term);
+        }
+        return
+      }
+      // not 'ich gebe ihr Buch zurück'
+      if (giving.has(prev.normal) && isEnd) {
+        toPronoun(term);
+      }
+    });
+  };
+
+  // 'zu' before a description is 'too' - 'zu heiß', 'zu früh', 'zu viel'
+  const quantity = new Set(['viel', 'viele', 'wenig', 'wenige', 'sehr', 'oft', 'lange']);
+  const tooMuch = function (terms, world) {
+    const setTag = world.methods.one.setTag;
+    terms.forEach((term, i) => {
+      const next = terms[i + 1];
+      if (term.normal !== 'zu' || !term.tags.has('Preposition') || !next || /[,;:!?–]/.test(term.post || '')) {
+        return
+      }
+      if (!next.tags.has('Adjective') && !next.tags.has('Adverb')) {
+        return
+      }
+      // 'zu großen Teilen'
+      const after = terms[i + 2];
+      const hasNoun = after && isNoun$1(after) && !/[,;:!?–]/.test(next.post || '');
+      if (hasNoun && !quantity.has(next.normal)) {
+        return
+      }
+      term.tags.clear();
+      setTag([term], 'Adverb', world, false, 'zu-too');
+    });
+  };
+
+  // an adjective that describes how something is done, not what something is like - 'das Fleisch brät [langsam]'
+  const adverbial = function (terms, world) {
+    const setTag = world.methods.one.setTag;
+    getClauses$1(terms).forEach((clause) => {
+      const verbs = clause.filter(isVerb);
+      if (verbs.length === 0) {
+        return
+      }
+      const copular = isCopular(clause);
+      const isShine = verbs.some((term) => scheinen.has(term.normal));
+      clause.forEach((term, i) => {
+        if (!term.tags.has('Adjective')) {
+          return
+        }
+        if (copular && !(isShine && brightness.has(term.normal))) {
+          return
+        }
+        // 'sie fühlt sich [müde]', 'ich finde das [gut]'
+        if (!copular && isPredicative(clause, i)) {
+          return
+        }
+        // 'der [alte]', 'das [Gute]'
+        const prev = clause[i - 1];
+        if (prev && (prev.tags.has('Determiner') || prev.tags.has('Possessive'))) {
+          return
+        }
+        // 'sie hat [lange] Haare', 'ein [schöner] alter Baum'
+        let k = i + 1;
+        while (clause[k] && clause[k].tags.has('Adjective')) {
+          k += 1;
+        }
+        if (clause[k] && isNoun$1(clause[k]) && inflected.test(term.normal)) {
+          return
+        }
+        term.tags.clear();
+        setTag([term], 'Adverb', world, false, 'adverbial-adj');
+      });
+    });
+  };
+
+  const context = function (doc) {
+    const world = doc.world;
+    doc.docs.forEach((terms) => {
+      unknownVerb(terms, world);
+      participleVerb(terms, world);
+      bisClause(terms, world);
+      separated(terms, world);
+      inflectedAdjective(terms, world);
+      bisschen(terms, world);
+      lowerCase(terms, world);
+      relative(terms, world);
+      pronouns(terms, world);
+      dativeIhr(terms, world);
+      tooMuch(terms, world);
+      quantifier(terms, world);
+      coordinated(terms, world);
+      beforeAdjective(terms, world);
+      adverbial(terms, world);
+    });
+  };
+
+  // these are run in order - each list is one sweep of the document, and a function is one step.
+  // all the rules in a list look at the same tags, so a rule that needs the result of another one goes in a later list.
+
   const separablePrefixes = '(ab|an|auf|aus|bei|ein|fest|fort|her|heraus|hervor|hin|hinzu|los|mit|nach|nieder|vor|voraus|weg|weiter|zu|zurecht|zurück|zusammen|zuteil)';
 
-  const postTagger$1 = function (doc) {
-    // eine as 1 or the
-    doc.match('eine #Value').tag('TextValue', 'eine-value');
-    // 'mit einer Million Menschen'
-    doc.match('[einer] (million|milliarde|billion|billiarde)', 0).tag('TextValue', 'einer-million');
-    // 6.30 Uhr
-    doc.match('#Value uhr').tag('Time', 'time-Uhr');
-    // a value before a currency is money - '12,5 Euro'
-    doc.match('[#Value] #Currency', 0).tag('Money', 'value-currency');
+  // 'ja' inside a clause is a particle, not a 'yes' - 'das ist ja schön'
+  const jaParticle = function (doc) {
+    doc.match('ja').forEach(m => {
+      const before = m.before('.$');
+      if (before.found && !/[,;:!.–-]/.test(before.post())) {
+        m.tag('Adverb', 'ja-particle');
+      }
+    });
+  };
 
-    // prenominal possessive is a determiner - 'mein Bruder', 'seine kleine Schwester'
-    doc.match('[(mein|dein|sein|ihr|unser|euer)] #Adjective? #Noun', 0).tag('Determiner', 'possessive-det');
-    doc.match('[#Possessive] #Adjective? #Noun', 0).tag('Determiner', 'possessive-det');
+  // greetings of two words - 'Guten Morgen!', 'Auf Wiedersehen'
+  const greetings = ['guten (morgen|tag|abend)', 'gute nacht', 'auf wiedersehen'];
+  const tagGreetings = function (doc) {
+    greetings.forEach(str => {
+      doc.match(str).forEach(m => {
+        // 'an einem guten Tag'
+        if (!m.before('(#Determiner|#Preposition|#Possessive|#Pronoun)$').found) {
+          m.unTag('Preposition', 'greeting').tag('Expression', 'greeting');
+        }
+      });
+    });
+  };
 
-    // 'weiß' beside a pronoun is wissen, not white - 'das weiß ich'
-    doc.match('[weiß] #Pronoun', 0).tag('PresentTense', 'weiß-pronoun');
-    doc.match('#Pronoun [weiß]', 0).tag('PresentTense', 'pronoun-weiß');
+  // 'am Morgen', 'jeden Morgen' is the morning, and only 'morgen' is tomorrow
+  const morgenDate = function (doc) {
+    doc.docs.forEach(terms => {
+      terms.forEach((term, i) => {
+        if (term.text !== 'Morgen' || !term.tags.has('Date')) {
+          return
+        }
+        // at the start of a sentence it is capitalized either way - 'Morgen fahren wir'
+        if (i === 0) {
+          const next = terms[i + 1];
+          const after = terms[i + 2];
+          // 'Morgen für Morgen', 'Morgen und Abend'
+          const isRepeat = next && after && next.normal === 'für' && after.normal === 'morgen';
+          const isList = next && after && /^(und|oder)$/.test(next.normal) && /^[A-ZÄÖÜ]/.test(after.text) && after.tags.has('Noun') && !after.tags.has('Date');
+          if (!isRepeat && !isList) {
+            return
+          }
+        }
+        term.tags.delete('Date');
+        term.tags.add('Noun');
+      });
+    });
+  };
 
-    // a verb between a determiner and a noun is an inflected adjective - 'das schnelle Auto'
-    doc.match('#Determiner [(#Verb && !#Infinitive && /e[nrsm]?$/)] (#Noun && !#Pronoun)', 0).tag('Adjective', 'det-adj-noun');
-
-    // a determiner with no noun after it is a pronoun - 'das ist gut', 'alle außer ihm'
-    doc.match('[#Determiner] (#Verb|#Preposition)', 0).tag('Pronoun', 'det-pronoun');
-
-    // modal verbs - the infinitive goes to the end of the clause:
-    // dürfen (may), können (can), mögen (like), müssen (must), sollen (should), wollen (want)
-    doc.match('[{dürfen}] * #Infinitive', 0).tag('Modal', 'dürfen-verb');
-    doc.match('[{können}] * #Infinitive', 0).tag('Modal', 'können-verb');
-    doc.match('[{mögen}] * #Infinitive', 0).tag('Modal', 'mögen-verb');
-    doc.match('[{müssen}] * #Infinitive', 0).tag('Modal', 'müssen-verb');
-    doc.match('[{sollen}] * #Infinitive', 0).tag('Modal', 'sollen-verb');
-    doc.match('[{wollen}] * #Infinitive', 0).tag('Modal', 'wollen-verb');
-
-    // auxiliary + participle at the end of the clause (Satzklammer):
-    // 'sie hat gestern ein Buch gelesen', 'er ist nach Hause gegangen'
-    doc.match('[{haben}] * #Participle', 0).tag('Auxiliary', 'haben-participle');
-    doc.match('[{haben}] * #Infinitive', 0).tag('Auxiliary', 'haben-infinitive');
-    doc.match('[{sein}] * #Participle', 0).ifNo('#Determiner').tag('Auxiliary', 'sein-participle');
-    // werden + infinitive is the future tense - 'wir werden nach Berlin fahren'
-    doc.match('[{werden}] * #Infinitive', 0).tag('Auxiliary', 'werden-future');
-    // werden + participle is the passive - 'das Buch wird gelesen'
-    doc.match('[{werden}] * #Participle', 0).tag('Auxiliary', 'werden-passive');
-
-    // 'Geh nach Hause!', 'Gib mir das Buch.'
-    tagImperatives(doc);
-    // 'er [brach] sein Versprechen', 'ich [bitte] dich'
-    homographVerbs(doc);
-
-    // a separable verb-prefix, at the end of the clause - 'ich stehe um sieben Uhr auf'
+  // a separable verb-prefix, at the end of the clause - 'ich stehe um sieben Uhr auf'
+  const separablePrefix = function (doc) {
     doc.match('#Verb * [#Preposition]$', 0).match(separablePrefixes).tag('Particle', 'separable-prefix');
+  };
+
+  // rules for one word, by the word or tag on either side of it - these are in ../leftRight
+  const leftRight = function (doc) {
+    const { methods, model } = doc.world;
+    // each clause, between the commas
+    const clauses = methods.two.quickSplit(doc.docs);
+    methods.two.leftRight(clauses, model.two.leftRight, doc.world);
+  };
+
+  var pipeline = [
+    [
+      // eine as 1 or the
+      { match: 'eine #Value', tag: 'TextValue', reason: 'eine-value' },
+      // 6.30 Uhr
+      { match: '#Value uhr', tag: 'Time', reason: 'time-Uhr' },
+      // a value before a currency is money - '12,5 Euro'
+      { match: '[#Value] #Currency', group: 0, tag: 'Money', reason: 'value-currency' },
+      // 'welcher' at the start of a question - 'Welche Farbe magst du?', 'In welcher Stadt wohnst du?'
+      { match: '^#Preposition? [(welcher|welche|welches|welchem|welchen)]', group: 0, tag: 'QuestionWord', reason: 'welche-question' },
+    ],
+    jaParticle,
+    // 'Guten Morgen!', 'Auf Wiedersehen'
+    tagGreetings,
+    morgenDate,
+    [
+      // prenominal possessive is a determiner - 'mein Bruder', 'seine kleine Schwester'
+      // 'sein' is also 'to be', and 'ihr' is also a pronoun - so these two are only possessive before a noun
+      { match: '[(mein|dein|sein|ihr|unser|euer)] #Adjective? #Noun', group: 0, tag: ['Determiner', 'Possessive'], reason: 'possessive-det' },
+      // a verb between a determiner and a noun is an inflected adjective - 'das schnelle Auto'
+      { match: '#Determiner [(#Verb && !#Infinitive && /e[nrsm]?$/)] (#Noun && !#Pronoun)', group: 0, tag: 'Adjective', reason: 'det-adj-noun' },
+    ],
+    [
+      { match: '[#Possessive] #Adjective? #Noun', group: 0, tag: 'Determiner', reason: 'possessive-det' },
+    ],
+    [
+      // 'weiß' beside a pronoun is wissen, not white - 'das weiß ich'
+      { match: '[weiß] #Pronoun', group: 0, tag: 'PresentTense', reason: 'weiß-pronoun' },
+      { match: '#Pronoun [weiß]', group: 0, tag: 'PresentTense', reason: 'pronoun-weiß' },
+    ],
+    // 'das ist gut', 'mit einer Million Menschen'
+    leftRight,
+    [
+      // modal verbs - the infinitive goes to the end of the clause:
+      // dürfen (may), können (can), mögen (like), müssen (must), sollen (should), wollen (want)
+      { match: '[{dürfen}] * #Infinitive', group: 0, tag: 'Modal', reason: 'dürfen-verb' },
+      { match: '[{können}] * #Infinitive', group: 0, tag: 'Modal', reason: 'können-verb' },
+      { match: '[{mögen}] * #Infinitive', group: 0, tag: 'Modal', reason: 'mögen-verb' },
+      { match: '[{müssen}] * #Infinitive', group: 0, tag: 'Modal', reason: 'müssen-verb' },
+      { match: '[{sollen}] * #Infinitive', group: 0, tag: 'Modal', reason: 'sollen-verb' },
+      { match: '[{wollen}] * #Infinitive', group: 0, tag: 'Modal', reason: 'wollen-verb' },
+    ],
+    [
+      // auxiliary + participle at the end of the clause (Satzklammer):
+      // 'sie hat gestern ein Buch gelesen', 'er ist nach Hause gegangen'
+      { match: '[{haben}] * #Participle', group: 0, tag: 'Auxiliary', reason: 'haben-participle' },
+      { match: '[{haben}] * #Infinitive', group: 0, tag: 'Auxiliary', reason: 'haben-infinitive' },
+    ],
+    // 'die Tür ist geschlossen' - a participle that is a predicate adjective
+    participleAdjectives,
+    [
+      // (the possessive 'sein' is a determiner)
+      { match: '[{sein}] * #Participle', group: 0, notIf: '^#Determiner', tag: 'Auxiliary', reason: 'sein-participle' },
+      // werden + participle is the passive - 'das Buch wird gelesen'
+      { match: '[{werden}] * #Participle', group: 0, tag: 'Auxiliary', reason: 'werden-passive' },
+    ],
+    [
+      // werden + infinitive is the future tense - 'wir werden nach Berlin fahren'
+      { match: '[{werden}] * #Infinitive', group: 0, tag: 'Auxiliary', reason: 'werden-future' },
+    ],
+    // 'Geh nach Hause!', 'Gib mir das Buch.'
+    tagImperatives,
+    // 'er [brach] sein Versprechen', 'ich [bitte] dich'
+    homographVerbs,
+    // 'ich stehe um sieben Uhr auf'
+    separablePrefix,
+    // 'sie [strickt]', 'wir laden sie [ein]', 'er ist [klein]', 'er fährt [langsam]'
+    context,
+  ];
+
+  let steps = null;
+
+  // turn each list of rules into a net, only once
+  const compile = function (world) {
+    return pipeline.map(step => (typeof step === 'function' ? step : world.methods.one.buildNet(step, world)))
+  };
+
+  const postTagger$1 = function (view) {
+    const { world, docs } = view;
+    const { methods } = world;
+    steps = steps || compile(world);
+    steps.forEach(step => {
+      // our hand-written steps
+      if (typeof step === 'function') {
+        step(view);
+        return
+      }
+      // find all the matches of this net, then tag them
+      const found = methods.one.bulkMatch(docs, step, methods);
+      methods.one.bulkTagger(found, docs, world);
+    });
+    view.uncache();
+    return view
   };
 
   // the whole tagging process, for re-tagging text after a change
@@ -15942,7 +17329,7 @@ designate
     api,
   };
 
-  var version = '0.1.2';
+  var version = '0.2.0';
 
   // german word-rules for .clauses() - the method itself comes from compromise/shared
   const clauses = {
@@ -15984,6 +17371,7 @@ designate
   nlp.plugin(tagger$1);
   // tags '1.234,56' and '5,30€' from their raw text
   nlp.plugin(europeanNumbers);
+  nlp.plugin(leftRight$1);
   nlp.plugin(postTagger);
   nlp.plugin(splitter);
   nlp.plugin(numbers);

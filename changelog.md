@@ -1,6 +1,6 @@
-### Unreleased
+### 0.2.0 [Nov 2026]
 
-- **[breaking]** - `nlp.TypedPlugin` type is removed
+- **[change]** - `nlp.TypedPlugin` type is removed
 - **[change]** - typescript types rewritten from the real api - core `View` types now come from `compromise`, and the document type is `DeView`
 - **[new]** - types for `nlp.fromSpec()`, `nlp.testSpec()` and `nlp.compile()`
 - **[change]** - remove `nlp.lazy()` from types and docs - it lives in a plugin now
