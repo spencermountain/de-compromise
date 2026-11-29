@@ -52,6 +52,14 @@ dok.match('#Noun').out('array')
 // [ 'wir', 'Helden', 'Tag.' ]
 ```
 
+### Dokumentation
+
+- [Einführung](./docs/index.md)
+- [Tagset](./docs/tagset.md)
+- [Suchmuster-Syntax](./docs/match.md)
+- [API](./docs/api.md)
+- [Mitmachen](./docs/contributing.md)
+
 ### Parsing von Zahlen / Number parsing
 
 es kann Zahlen in natürlicher Sprache analysieren und formatieren
@@ -127,16 +135,31 @@ console.log(doc.verbs().conjugate())
 */
 ```
 
+und die Zeitform eines Satzes ändern, in der gleichen Person:
+
+```js
+let doc = nlp('Ich rufe dich an, weil sie nach Hause geht.')
+doc.verbs().toPastTense()
+doc.text()
+// 'Ich rief dich an, weil sie nach Hause ging.'
+
+doc.verbs().toFutureTense()
+doc.text()
+// 'Ich werde dich anrufen, weil sie nach Hause gehen wird.'
+
+doc.verbs().toPresentTense()
+doc.text()
+// 'Ich rufe dich an, weil sie nach Hause geht.'
+```
+
+`.toPastTense()` verwendet das Präteritum - Verben im Perfekt sind schon in der Vergangenheit, und bleiben unverändert.
+
 see [en-compromise/api](https://github.com/spencermountain/compromise#api) for full API documentation.
 
 Bitte beitreten, um zu helfen! - please join to help!
 
 <!-- spacer -->
 <img height="85px" src="https://user-images.githubusercontent.com/399657/68221862-17ceb980-ffb8-11e9-87d4-7b30b6488f16.png"/>
-
-<h2 align="center">
-  <a href="https://rawgit.com/nlp-compromise/de-compromise/master/demo/index.html">Demo</a>
-</h2>
 
 ### Beitragen / Contributing
 

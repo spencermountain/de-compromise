@@ -51,4 +51,5 @@ export default [
   'unter',// – “under”
   'vor',// – “in front of”
   'zwischen',// – “between”
+  'pro',// – “per”
 ]

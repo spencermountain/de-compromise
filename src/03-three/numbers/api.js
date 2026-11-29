@@ -1,5 +1,9 @@
 import parse from './parse/index.js'
 import format from './format/index.js'
+import { toNum, replace, splitValues, asDigits, mutate, tagValue } from './lib.js'
+
+// floating-point noise - 0.1 + 0.2 - but a whole number is already exact
+const tidy = num => (Number.isInteger(num) ? num : Number(num.toPrecision(15)))
 
 // return the nth elem of a doc
 export const getNth = (doc, n) => (typeof n === 'number' ? doc.eq(n) : doc)
@@ -12,21 +16,25 @@ const api = function (View) {
       this.viewType = 'Numbers'
     }
     parse(n) {
-      return getNth(this, n).map(parse)
+      return getNth(this, n).map(parse, [])
     }
     get(n) {
-      return getNth(this, n).map(parse).map(o => o.num)
+      return getNth(this, n)
+        .map(parse, [])
+        .map((o) => o.num)
     }
     json(n) {
+      // a number selects the nth match, anything else is json options
+      const opts = typeof n === 'number' ? undefined : n
       const doc = getNth(this, n)
-      return doc.map(p => {
-        const json = p.toView().json(n)[0]
+      return doc.map((p) => {
+        const json = p.toView().json(opts)[0]
         const parsed = parse(p)
         json.number = {
           prefix: parsed.prefix,
           num: parsed.num,
           suffix: parsed.suffix,
-          hasComma: parsed.hasComma,
+          hasComma: parsed.hasComma
         }
         return json
       }, [])
@@ -46,38 +54,47 @@ const api = function (View) {
 
     /** convert to numeric form like '8' or '8th' */
     toNumber() {
-      const m = this.if('#TextValue')
-      const res = m.map(val => {
+      const changed = []
+      mutate(this, (val) => {
+        if (!val.has('#TextValue')) {
+          return val
+        }
         const obj = parse(val)
         if (obj.num === null) {
           return val
         }
+        changed.push(val)
         const fmt = val.has('#Ordinal') ? 'Ordinal' : 'Cardinal'
         const str = format(obj, fmt)
         if (str) {
-          val.replaceWith(str, { tags: true })
+          replace(val, str, obj.hasComma)
           val.tag('NumericValue')
         }
         return val
       })
-      return new Numbers(res.document, res.pointer)
+      // return only the numbers that were text
+      return new Numbers(
+        this.document,
+        changed.map((val) => val.fullPointer[0])
+      )
     }
     /** convert to numeric form like 'eight' or 'eighth' */
     toText() {
-      const m = this
-      const res = m.map(val => {
-        if (val.has('#TextValue')) {
+      const res = mutate(this, (val) => {
+        // already in words - but not '5 Millionen'
+        if (val.has('#TextValue') && !val.has('#NumericValue')) {
           return val
         }
         const obj = parse(val)
-        if (obj.num === null) {
+        // there are no words for '3,5' - leave it in digits
+        if (obj.num === null || !Number.isInteger(obj.num)) {
           return val
         }
         const fmt = val.has('#Ordinal') ? 'TextOrdinal' : 'TextCardinal'
         const str = format(obj, fmt)
         if (str) {
-          val.replaceWith(str, { tags: true })
-          val.tag('TextValue')
+          replace(val, str, obj.hasComma)
+          tagValue(val, 'TextValue')
         }
         return val
       })
@@ -85,8 +102,7 @@ const api = function (View) {
     }
     /** convert ordinal to cardinal form, like 'eight', or '8' */
     toCardinal() {
-      const m = this
-      const res = m.map(val => {
+      const res = mutate(this, (val) => {
         if (!val.has('#Ordinal')) {
           return val
         }
@@ -97,8 +113,8 @@ const api = function (View) {
         const fmt = val.has('#TextValue') ? 'TextCardinal' : 'Cardinal'
         const str = format(obj, fmt)
         if (str) {
-          val.replaceWith(str, { tags: true })
-          val.tag('Cardinal')
+          replace(val, str, obj.hasComma)
+          tagValue(val, 'Cardinal')
         }
         return val
       })
@@ -106,20 +122,20 @@ const api = function (View) {
     }
     /** convert cardinal to ordinal form, like 'eighth', or '8th' */
     toOrdinal() {
-      const m = this
-      const res = m.map(val => {
+      const res = mutate(this, (val) => {
         if (val.has('#Ordinal')) {
           return val
         }
         const obj = parse(val)
-        if (obj.num === null) {
+        // ... and there is no '3,5.'
+        if (obj.num === null || !Number.isInteger(obj.num)) {
           return val
         }
         const fmt = val.has('#TextValue') ? 'TextOrdinal' : 'Ordinal'
         const str = format(obj, fmt)
         if (str) {
-          val.replaceWith(str, { tags: true })
-          val.tag('Ordinal')
+          replace(val, str, obj.hasComma)
+          tagValue(val, 'Ordinal')
         }
         return val
       })
@@ -159,28 +175,28 @@ const api = function (View) {
       if (n === undefined) {
         return this // don't bother
       }
-      if (typeof n === 'string') {
-        n = parse(n).num
+      n = toNum(this, n)
+      if (n === null) {
+        return this // not a number
       }
-      const m = this
-      const res = m.map((val) => {
+      const res = mutate(this, (val) => {
         const obj = parse(val)
         obj.num = n
         if (obj.num === null) {
           return val
         }
         let fmt = val.has('#Ordinal') ? 'Ordinal' : 'Cardinal'
-        if (val.has('#TextValue')) {
+        const toDigits = val.has('#TextValue') && !Number.isInteger(obj.num)
+        if (val.has('#TextValue') && !toDigits) {
           fmt = val.has('#Ordinal') ? 'TextOrdinal' : 'TextCardinal'
         }
-        let str = format(obj, fmt)
-        // re-group thousands - '1.234.567'
-        if (obj.hasComma && fmt === 'Cardinal') {
-          str = obj.num.toLocaleString('de-DE')
-        }
+        const str = format(obj, fmt)
         if (str) {
           val = val.not('#Currency')
-          val.replaceWith(str, { tags: true })
+          replace(val, str, obj.hasComma)
+          if (toDigits) {
+            asDigits(val)
+          }
           // handle plural/singular unit
           // agreeUnits(agree, val, obj)
         }
@@ -189,26 +205,27 @@ const api = function (View) {
       return new Numbers(res.document, res.pointer)
     }
     add(n) {
+      n = toNum(this, n)
       if (!n) {
         return this // don't bother
       }
-      if (typeof n === 'string') {
-        n = parse(n).num
-      }
-      const m = this
-      const res = m.map((val) => {
+      const res = mutate(this, (val) => {
         const obj = parse(val)
         if (obj.num === null) {
           return val
         }
-        obj.num += n
+        obj.num = tidy(obj.num + n)
         let fmt = val.has('#Ordinal') ? 'Ordinal' : 'Cardinal'
-        if (obj.isText) {
+        const toDigits = obj.isText && !Number.isInteger(obj.num)
+        if (obj.isText && !toDigits) {
           fmt = val.has('#Ordinal') ? 'TextOrdinal' : 'TextCardinal'
         }
         const str = format(obj, fmt)
         if (str) {
-          val.replaceWith(str, { tags: true })
+          replace(val, str, obj.hasComma)
+          if (toDigits) {
+            asDigits(val)
+          }
           // handle plural/singular unit
           // agreeUnits(agree, val, obj)
         }
@@ -217,16 +234,20 @@ const api = function (View) {
       return new Numbers(res.document, res.pointer)
     }
     /** decrease each number by n*/
-    subtract(n, agree) {
-      return this.add(n * -1, agree)
+    subtract(n) {
+      n = toNum(this, n)
+      if (!n) {
+        return this // don't bother
+      }
+      return this.add(n * -1)
     }
     /** increase each number by 1 */
-    increment(agree) {
-      return this.add(1, agree)
+    increment() {
+      return this.add(1)
     }
     /** decrease each number by 1 */
-    decrement(agree) {
-      return this.add(-1, agree)
+    decrement() {
+      return this.add(-1)
     }
     // overloaded - keep Numbers class
     update(pointer) {
@@ -242,11 +263,17 @@ const api = function (View) {
   Numbers.prototype.equals = Numbers.prototype.isEqual
 
   View.prototype.numbers = function (n) {
-    let m = this.match('#Value+')
-    // most numbers are 1-term
-    // but very-large numbers get broken up 'zwei Millionen eins'
-    if (!m.has('(million|millionen|milliarde)')) {
-      m = m.terms()
+    let m = splitValues(this.match('#Value+'))
+    // a written-out sign belongs to its number - 'minus fünf Grad'
+    // (but 'zehn minus fünf' is a subtraction)
+    if (this.has('minus')) {
+      m = m.not('minus').map((val) => {
+        const sign = val.lookBehind('minus$')
+        if (sign.found && !sign.lookBehind('#Value$').found) {
+          return val.growLeft('minus')
+        }
+        return val
+      })
     }
     // make sure splitter has run
     m.compute('splitter')

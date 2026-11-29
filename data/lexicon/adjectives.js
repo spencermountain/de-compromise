@@ -2830,5 +2830,10 @@ export default [
   "übertrieben",
   "überwindbar",
   "überzeugt",
-  "übriggeblieben"
+  "übriggeblieben",
+  "frisch",
+  "täglich",
+  "wöchentlich",
+  "monatlich",
+  "jährlich"
 ]
