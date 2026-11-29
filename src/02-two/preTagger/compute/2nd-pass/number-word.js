@@ -26,7 +26,8 @@ const numberWord = function (terms, i, world) {
     return null
   }
   let hasEnding = false
-  if (parts.length > 2 && isEnding.test(parts[parts.length - 1])) {
+  // 'einhundertzweite|n', and a plain 'erste|n', 'dritte|r'
+  if (isEnding.test(parts[parts.length - 1])) {
     parts.pop()
     hasEnding = true
   }

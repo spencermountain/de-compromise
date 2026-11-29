@@ -143,8 +143,8 @@ test('aliases match real sentences:', function (t) {
     ['Dr. Müller', '#Titel #Nomen'],
     ['etc', '#Abkürzung'],
     // verbs
-    ['Ich laufe schnell', '#Pronomen #Präsens #Adjektiv'],
-    ['Ich ging gestern', '#Pronomen #Vergangenheit #Adverb'],
+    ['Ich laufe schnell', '#Pronomen #Präsens #Adverb'],
+    ['Ich ging gestern', '#Pronomen #Vergangenheit #Datum'],
     ['Ich bin gegangen', '#Pronomen #Hilfsverb #Partizip'],
     ['Ich bin gegangen', '#Pronomen #ErstePerson #Vergangenheit'],
     ['Er hat gesungen', '#Pronomen #DrittePerson #Partizip'],

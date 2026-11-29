@@ -5,6 +5,7 @@ import tagset from './01-one/tagset/plugin.js'
 import tokenizer from './01-one/tokenizer/plugin.js'
 import splitter from './01-one/splitter/plugin.js'
 import tagger from './02-two/preTagger/plugin.js'
+import leftRight from './02-two/leftRight/plugin.js'
 import postTagger from './02-two/postTagger/plugin.js'
 import numbers from './03-three/numbers/plugin.js'
 import verbs from './03-three/verbs/plugin.js'
@@ -19,6 +20,7 @@ nlp.plugin(lexicon)
 nlp.plugin(tagger)
 // tags '1.234,56' and '5,30€' from their raw text
 nlp.plugin(europeanNumbers)
+nlp.plugin(leftRight)
 nlp.plugin(postTagger)
 nlp.plugin(splitter)
 nlp.plugin(numbers)

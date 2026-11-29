@@ -8,7 +8,8 @@ const prefixes = [
 const finite = ['PresentTense', 'PastTense']
 const persons = ['FirstPerson', 'SecondPerson', 'ThirdPerson', 'FirstPersonPlural', 'SecondPersonPlural', 'ThirdPersonPlural']
 
-const toArray = (tags) => (typeof tags === 'string' ? [tags] : tags || [])
+// a word like 'constructor' finds something on the object itself, that is not a tag
+const toArray = (tags) => [tags].flat().filter((tag) => typeof tag === 'string')
 
 const separable = function (terms, i, world) {
   const term = terms[i]

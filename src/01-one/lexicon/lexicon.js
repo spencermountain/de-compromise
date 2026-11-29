@@ -92,7 +92,27 @@ Object.keys(unpacked).forEach(tag => {
     }
   })
 })
-// console.log(lexicon['zweite'])
+// 3rd pass - the regular endings of our adjectives - 'frisch' → 'frische', 'frischen', 'frischer' ..
+// these come last, so that a verb or a noun with the same spelling keeps its tag - 'ich [reiche]', 'das [Alter]'
+const endings = ['e', 'er', 'en', 'es', 'em']
+unpacked.Adjective.forEach(w => {
+  // 'müde' → 'müder', 'dunkel' → 'dunkle', 'teuer' → 'teure'
+  const stems = [w.replace(/e$/, '')]
+  if (/[^aeiouäöü](el|er)$/.test(w)) {
+    stems.push(w.replace(/e([lr])$/, '$1'))
+  }
+  // 'dritt' and 'zweit' are numbers - 'im dritten Stock'
+  if (lexicon[stems[0] + 'e'] === 'TextOrdinal') {
+    return
+  }
+  stems.forEach(stem => {
+    endings.forEach(end => {
+      if (!lexicon[stem + end]) {
+        lexicon[stem + end] = 'Adjective'
+      }
+    })
+  })
+})
 // names of people and places, shared by every language - our own words win
 Object.keys(properNouns).forEach(tag => {
   Object.keys(unpack(properNouns[tag])).forEach(w => {

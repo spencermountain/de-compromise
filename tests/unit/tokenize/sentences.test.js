@@ -19,7 +19,7 @@ test('perfect-tense bracket', function (t) {
   let doc = nlp('Wir haben gestern einen Film gesehen')
   t.ok(doc.match('haben').has('#Auxiliary'), here + 'haben is auxiliary')
   t.ok(doc.match('gesehen').has('#Participle'), here + 'clause-final gesehen is a participle')
-  t.ok(doc.match('gestern').has('#Adverb'), here + 'gestern is an adverb')
+  t.ok(doc.match('gestern').has('#Date'), here + 'gestern is a date')
   doc = nlp('Hast du meine Schlüssel gesehen?')
   t.ok(doc.match('hast').has('#Verb'), here + 'verb-first hast is a verb')
   t.ok(doc.match('gesehen').has('#Verb'), here + 'question-final gesehen is a verb')
@@ -41,7 +41,7 @@ test('subordinate clauses', function (t) {
 test('verb-second word order', function (t) {
   // fronted adverb pushes the subject after the verb
   const doc = nlp('Morgen fahren wir nach München')
-  t.ok(doc.match('morgen').has('#Adverb'), here + 'fronted morgen is an adverb')
+  t.ok(doc.match('morgen').has('#Date'), here + 'fronted morgen is a date')
   t.ok(doc.match('fahren').has('#Verb'), here + 'fahren is a verb')
   t.ok(doc.match('wir').has('#Pronoun'), here + 'postverbal wir is a pronoun')
   t.end()

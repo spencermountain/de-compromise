@@ -5,7 +5,8 @@ import parseImperative from '../../01-one/lexicon/methods/verbs/imperative.js'
 
 const subjects = new Set(['ich', 'du', 'er', 'wir', 'ihr', 'man'])
 const politeWords = new Set(['bitte', 'also', 'nun', 'los'])
-const toArray = (tags) => (typeof tags === 'string' ? [tags] : tags || [])
+// a word like 'constructor' finds something on the object itself, that is not a tag
+const toArray = (tags) => [tags].flat().filter((tag) => typeof tag === 'string')
 
 const isInfinitive = function (str, lexicon) {
   return Object.prototype.hasOwnProperty.call(lexicon, str) && toArray(lexicon[str]).includes('Infinitive')
@@ -44,6 +45,12 @@ const tagImperatives = function (doc) {
     const next = terms[i + 1]
     const str = term.normal
     if (!str || term.tags.has('Imperative') || politeWords.has(str)) {
+      return
+    }
+    // an earlier step found something else here - 'Liebe Grüße', 'Statt des Autos'
+    // - but an adjective that was only guessed, for a word we do not know, is no finding - 'Zeig mir das Foto'
+    const isGuess = term.tags.has('Adjective') && !Object.prototype.hasOwnProperty.call(lexicon, str)
+    if ((term.tags.has('Adjective') && !isGuess) || term.tags.has('Preposition') || term.tags.has('Conjunction')) {
       return
     }
     // 'Gehen [Sie] nach Hause!'

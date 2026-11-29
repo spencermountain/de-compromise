@@ -1,4 +1,4 @@
-// some verb-forms are also an adjective or an adverb - 'er [brach] sein Versprechen', 'ich [bitte] dich'
+// some verb-forms are also an adjective, an adverb or an interjection - 'er [brach] sein Versprechen', 'ich [bitte] dich', 'ich [danke] dir'
 // right after a subject-pronoun, in a clause with no other verb, a form that agrees with it is the verb.
 
 const subjects = {
@@ -20,7 +20,8 @@ const persons = {
   secondPlural: 'SecondPersonPlural',
   thirdPlural: 'ThirdPersonPlural',
 }
-const toArray = (tags) => (typeof tags === 'string' ? [tags] : tags || [])
+// a word like 'constructor' finds something on the object itself, that is not a tag
+const toArray = (tags) => [tags].flat().filter((tag) => typeof tag === 'string')
 
 const homographVerbs = function (doc) {
   const world = doc.world
@@ -30,7 +31,7 @@ const homographVerbs = function (doc) {
   doc.docs.forEach((terms) => {
     terms.forEach((term, i) => {
       const prev = terms[i - 1]
-      if (!prev || !subjects.hasOwnProperty(prev.normal) || !(term.tags.has('Adjective') || term.tags.has('Adverb'))) {
+      if (!prev || !subjects.hasOwnProperty(prev.normal) || !(term.tags.has('Adjective') || term.tags.has('Adverb') || term.tags.has('Expression'))) {
         return
       }
       // the clause already has its verb - 'er ist brach', 'ich habe bitte ..'

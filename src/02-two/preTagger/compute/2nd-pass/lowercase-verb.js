@@ -9,7 +9,8 @@ const persons = {
   secondPlural: 'SecondPersonPlural',
   thirdPlural: 'ThirdPersonPlural',
 }
-const toArray = (tags) => (typeof tags === 'string' ? [tags] : tags || [])
+// a word like 'constructor' finds something on the object itself, that is not a tag
+const toArray = (tags) => [tags].flat().filter((tag) => typeof tag === 'string')
 
 const lowercaseVerb = function (terms, i, world) {
   const term = terms[i]
